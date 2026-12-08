@@ -18,7 +18,7 @@ export function SiteFooter({ fullName, contact }: SiteFooterProps) {
 
   return (
     <footer className="mt-auto border-t border-border">
-      <div className="site-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-sm text-muted-foreground">
+      <div className="site-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 text-sm text-muted-foreground sm:py-5">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span>{fullName}</span>
           {email ? (
@@ -45,7 +45,7 @@ export function SiteFooter({ fullName, contact }: SiteFooterProps) {
           ))}
         </div>
         <a
-          href="#konten-utama"
+          href="#awal-halaman"
           className="inline-flex min-h-[44px] items-center text-primary underline underline-offset-4 hover:text-primary/80 print:hidden"
         >
           Kembali ke atas

@@ -77,8 +77,7 @@ Tanggal               Judul ciptaan · Nomor pencatatan
 ## 4. Wireframe ponsel
 
 ~~~text
-Nama lengkap
-Beranda · Profil · Penelitian & Karya
+Nama lengkap                       Tombol menu
 ────────────────────────────────────
 Beranda             Profil              Karya
 Nama dan peran      Biografi            Indeks kategori
@@ -91,24 +90,24 @@ Kepakaran
 Karya pilihan
 ~~~
 
-Ketiga kolom di atas menunjukkan tiga layar terpisah. Tiap layar hanya satu kolom. Izinkan menu berpindah baris sebelum mempertimbangkan Sheet. Foto resmi diutamakan jika tersedia. Gravir Minangkabau hanya usulan dekoratif yang perlu ditinjau, tanpa fungsi sebagai pengganti potret.
+Ketiga kolom di atas menunjukkan tiga layar terpisah. Di bawah 768 px, tombol Menu membuka daftar tautan di bawah baris nama dan mendorong konten ke bawah. Mulai 768 px, tautan tampil langsung di header. Menu lipat memakai elemen HTML `details` dan `summary` sehingga tetap dapat dibuka tanpa JavaScript. Foto resmi diutamakan bila sudah disetujui.
 
 ## 5. Interaksi dan aksesibilitas
 
 - Navigasi utama menggunakan tautan, aria-current pada halaman aktif dan garis bawah sebagai petunjuk tambahan. Sediakan tautan lewati navigasi.
-- Pertahankan judul kategori terlihat sesudah navigasi fragmen. Judul kategori tujuan menjadi marun. Entri karya tujuan menampilkan latar kertas sedikit lebih gelap dan garis marun tipis di tepi kiri. Semua kategori tetap terbaca lewat pencarian peramban dan cetak.
+- Tautan daftar isi memindahkan fokus ke kategori yang dipilih. Judul tujuan menjadi marun dan bergaris bawah. Entri karya tujuan menampilkan latar kertas sedikit lebih gelap dan garis marun tipis di tepi kiri. Semua kategori tetap terbaca lewat pencarian peramban dan cetak.
 - Tautan biasa memiliki penanda selain warna. Fokus tidak tertutup dan urutan Tab mengikuti urutan isi. Target sentuh 44 × 44 px bila memungkinkan.
 - Rasio kontras minimal 4,5 banding 1 untuk teks biasa dan 3 banding 1 untuk teks besar serta penanda kontrol yang bermakna. Periksa [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 - Ikon dekoratif diabaikan pembaca layar. Gunakan teks alternatif foto yang menambahkan informasi. Jika foto mengulang identitas di sampingnya, gunakan alt kosong.
-- Transisi singkat pada warna tautan sudah cukup. Hormati prefers-reduced-motion. Pada cetak, gunakan teks gelap di kertas putih, hilangkan navigasi, pertahankan konteks judul dan cegah pemisahan entri pendek antarhalaman.
+- Chevron pada tombol Menu berputar selama 150 ms untuk menandai keadaan terbuka. Panah “Telusuri karya” bergeser 2 px saat diarahkan kursor. Tombol memberi umpan balik singkat saat ditekan dan indikator fokus tampil langsung. Preferensi pengurangan gerak meniadakan transisi. Pada cetak, gunakan teks gelap di kertas putih, hilangkan navigasi, pertahankan konteks judul dan cegah pemisahan entri pendek antarhalaman.
 
 ## 6. Spesifikasi skenario Plan 02 (390 px & 1440 px)
 
 | Layar | Keputusan tata letak 1440 px & 390 px | Penanganan kondisi batas |
 |---|---|---|
-| **Beranda (`/`)** | Nama menjadi judul utama, diikuti peran dalam serif miring, afiliasi, biografi dan aksi. Desktop menempatkan bingkai potret 4:5 di kanan. Kepakaran disusun sebagai daftar bersekat garis tipis, dan karya pilihan berada di atas latar kertas yang sedikit lebih gelap. | **Tanpa foto:** monogram `N` memakai Source Serif 4 miring dan latar `#F3EFE6`. Pada ponsel, monogram mengecil dan berada di samping peran dan afiliasi. Bila tersedia, foto resmi tampil setelah aksi pada ponsel. **Tanpa email:** bagian kontak disembunyikan sesuai F06. |
+| **Beranda (`/`)** | Potret 4:5 berada di kanan identitas. Pada ponsel, potret mengecil agar nama, peran, dan afiliasi tetap satu kelompok. Biografi dan aksi memakai seluruh lebar di bawah identitas. Karya pilihan tampil sebelum Bidang kepakaran dan memakai Card shadcn dengan garis tipis dan radius 14 px. | **Tanpa foto:** monogram `N` berada di kiri peran dan afiliasi pada ponsel. **Tanpa email:** bagian kontak disembunyikan sesuai F06. |
 | **Profil (`/profil`)** | Judul “Profil akademik” membedakan halaman dari Beranda. Nama dan afiliasi tetap terbaca dalam biografi. Daftar kronologis memakai kolom tahun `10.5rem` dan kolom rincian pada desktop. Pada ponsel, tahun tampil di atas entri. | **Jabatan tumpang tindih:** tiap jabatan tampil pada baris tersendiri bersama institusinya. **Tahun akhir kosong:** gunakan `Mulai <tahun>` sampai periode dikonfirmasi. |
-| **Penelitian & Karya (`/karya`)** | Indeks kategori `#penelitian`, `#buku` dan `#hak-cipta` tampil di atas arsip. Lebar kolom tahun atau tanggal mengikuti Profil. | **Judul panjang:** tampil utuh dengan pembungkusan teks. **Buku tanpa tahun pasti:** diletakkan di akhir kategori dengan label “Tahun belum dikonfirmasi”. **Tiga ciptaan bertanggal sama:** tiap baris menampilkan tanggal, judul lengkap dan nomor pencatatan sebagai satu kesatuan. |
+| **Penelitian & Karya (`/karya`)** | Daftar isi ringkas setelah pengantar menaut ke `#penelitian`, `#buku` dan `#hak-cipta`. Panel mengikuti lebar isi dan dapat membungkus di layar sempit. Lebar kolom tahun atau tanggal mengikuti Profil. | **Judul panjang:** tampil utuh dengan pembungkusan teks. **Buku tanpa tahun pasti:** diletakkan di akhir kategori dengan label “Tahun belum dikonfirmasi”. **Tiga ciptaan bertanggal sama:** tiap baris menampilkan tanggal, judul lengkap dan nomor pencatatan sebagai satu kesatuan. |
 | **Cetak (A4)** | Kontainer melebar penuh (`max-width: 100%`), latar `#FFFFFF`, teks `#000000`/`#252522`. | Sembunyikan tautan lewati navigasi, header navigasi, subnavigasi jangkar, dan tombol "Kembali ke atas". Terapkan `break-after: avoid` pada `h1, h2, h3` agar judul bagian tidak terpisah dari entri pertama, serta `break-inside: avoid` pada setiap baris entri. |
 
 ## 7. Pemilihan komponen (Plan 02)
@@ -117,7 +116,7 @@ Pemeriksaan dilakukan pada berkas lokal (`components.json` berjenis `base-rhea` 
 
 | Kebutuhan | Kandidat | Keputusan | Alasan |
 |---|---|---|---|
-| **Navigasi utama** | `NavigationMenu`, `Sheet` | **HTML `<nav>` + `<a>` / `<Link>`** | Tiga tautan pendek (`Beranda`, `Profil`, `Penelitian & Karya`) muat pada 390 px dengan `flex-wrap` dan target sentuh `min-height: 44px`. `Sheet` tidak diperlukan dan menghindari JS klien tambahan. |
+| **Navigasi utama** | Tautan langsung, Collapsible shadcn, `details` | **Menu lipat HTML pada layar sempit** | Tombol dan tautan setinggi minimal 44 px. Dengan JavaScript, memilih tautan atau beralih ke desktop menutup menu. Escape menutup menu dari dalam panel dan mengembalikan fokus ke tombol Menu. |
 | **Aksi utama** | `Button` (`button.tsx` lokal) | **Gunakan `buttonVariants` pada `<Link>` / `<a>`** | Mempertahankan semantik tautan untuk perpindahan halaman tanpa tombol bersarang di dalam tautan. `Button` dipakai bila ada aksi non-navigasi (mis. salin email jika tersedia). |
 | **Pemisah bagian** | `Separator` | **Utilitas `border-b border-border`** | Cukup dengan border semantik Tailwind, tidak perlu dependensi komponen tambahan. |
 | **Daftar & kategori** | `Badge`, `Accordion` | **Heading + daftar HTML semantik (`<section>`, `<ol>`/`<ul>`)** | Semua entri harus langsung terbaca oleh pencarian halaman (`Ctrl+F`) dan tercetak utuh pada A4 (F04, F07). |

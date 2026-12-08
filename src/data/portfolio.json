@@ -22,7 +22,12 @@
         "description": "Pemanfaatan media gambar dan film pendek dalam pembelajaran menulis."
       }
     ],
-    "photo": null
+    "photo": {
+      "src": "/novelti.webp",
+      "alt": "",
+      "width": 640,
+      "height": 800
+    }
   },
   "contact": {
     "email": null,
@@ -78,11 +83,10 @@
     {
       "id": "book-menulis-teks-eksposisi",
       "title": "Menulis Teks Eksposisi Menggunakan Media Gambar dan Youtube",
-      "publisher": null,
-      "isbn": null,
-      "publicationYear": null,
-      "url": null,
-      "note": "Tahun terbit menunggu verifikasi halaman hak cipta atau katalog penerbit."
+      "publisher": "Deepublish",
+      "isbn": "978-623-02-5623-3",
+      "publicationYear": 2022,
+      "url": "https://deepublishstore.com/produk/buku-menulis-teks-eksposisi/"
     }
   ],
   "copyrights": []

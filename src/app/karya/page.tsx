@@ -23,12 +23,27 @@ export default function KaryaPage() {
   const research = getSortedResearch(data.research);
   const books = getSortedBooks(data.books);
   const copyrights = getSortedCopyrights(data.copyrights);
+  const archiveSections = [
+    { id: "penelitian", label: "Penelitian", count: research.length },
+    { id: "buku", label: "Buku", count: books.length },
+    { id: "hak-cipta", label: "Hak cipta", count: copyrights.length },
+  ];
+  const availableSection = archiveSections.find(({ count }) => count > 0);
+  const availableLink = availableSection && (
+    <>
+      {" "}
+      <a href={`#${availableSection.id}`} className="entry-link">
+        Lihat kategori {availableSection.label}
+      </a>
+      .
+    </>
+  );
 
   return (
     <main
       id="konten-utama"
       tabIndex={-1}
-      className="site-container flex-1 py-9 md:py-14"
+      className="site-container flex-1 py-7 sm:py-10 md:py-14"
     >
       <section>
         <h1 className="page-title">Penelitian &amp; Karya</h1>
@@ -37,32 +52,27 @@ export default function KaryaPage() {
         </p>
 
         <nav
-          aria-label="Kategori karya"
-          className="mt-6 flex flex-wrap gap-x-5 gap-y-0.5 border-y border-border bg-card px-3 py-1 md:gap-x-7 md:px-5 print:hidden"
+          aria-labelledby="daftar-isi-karya"
+          className="mt-6 flex w-fit max-w-full flex-wrap items-center gap-x-5 rounded-xl border border-border bg-card px-4 py-2 print:hidden"
         >
-          <a
-            href="#penelitian"
-            className="entry-link inline-flex min-h-11 items-center font-medium"
-          >
-            Penelitian
-          </a>
-          <a
-            href="#buku"
-            className="entry-link inline-flex min-h-11 items-center font-medium"
-          >
-            Buku
-          </a>
-          <a
-            href="#hak-cipta"
-            className="entry-link inline-flex min-h-11 items-center font-medium"
-          >
-            Hak cipta
-          </a>
+          <p id="daftar-isi-karya" className="text-sm font-semibold text-muted-foreground">
+            Daftar isi
+          </p>
+          <ul className="flex flex-wrap gap-x-4">
+            {archiveSections.map(({ id, label, count }) => (
+              <li key={id}>
+                <a href={`#${id}`} className="entry-link inline-flex min-h-11 items-center font-medium">
+                  {label}
+                  {count === 0 ? <span className="ml-1 text-sm font-normal text-muted-foreground"> (belum ada)</span> : null}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
       </section>
 
-      <section id="penelitian" className="mt-10 scroll-mt-8">
-        <h2 className="section-title">Pengalaman penelitian</h2>
+      <section id="penelitian" aria-labelledby="judul-penelitian" tabIndex={-1} className="mt-10 scroll-mt-8">
+        <h2 id="judul-penelitian" className="section-title">Pengalaman penelitian</h2>
         {research.length > 0 ? (
           <ul className="entry-list">
             {research.map((item) => {
@@ -113,12 +123,13 @@ export default function KaryaPage() {
         ) : (
           <p className="mt-4 text-muted-foreground">
             Belum ada entri penelitian yang dapat ditampilkan.
+            {availableLink}
           </p>
         )}
       </section>
 
-      <section id="buku" className="mt-10 scroll-mt-8 md:mt-14">
-        <h2 className="section-title">Buku</h2>
+      <section id="buku" aria-labelledby="judul-buku" tabIndex={-1} className="mt-10 scroll-mt-8 md:mt-14">
+        <h2 id="judul-buku" className="section-title">Buku</h2>
         {books.length > 0 ? (
           <ul className="entry-list">
             {books.map((item) => {
@@ -136,6 +147,7 @@ export default function KaryaPage() {
                   key={item.id}
                   id={item.id}
                   className="entry-row scroll-mt-8"
+                  tabIndex={-1}
                 >
                   <span className="entry-meta">
                     {formatSingleYear(item.publicationYear)}
@@ -160,6 +172,13 @@ export default function KaryaPage() {
                         {details}
                       </p>
                     ) : null}
+                    <a
+                      href={`/karya/#${item.id}`}
+                      aria-label={`Tautan entri: ${item.title}`}
+                      className="entry-link inline-flex min-h-11 items-center text-sm print:hidden"
+                    >
+                      Tautan entri
+                    </a>
                   </div>
                 </li>
               );
@@ -168,12 +187,13 @@ export default function KaryaPage() {
         ) : (
           <p className="mt-4 text-muted-foreground">
             Belum ada buku yang dapat ditampilkan.
+            {availableLink}
           </p>
         )}
       </section>
 
-      <section id="hak-cipta" className="mt-10 scroll-mt-8 md:mt-14">
-        <h2 className="section-title">Pencatatan hak cipta</h2>
+      <section id="hak-cipta" aria-labelledby="judul-hak-cipta" tabIndex={-1} className="mt-10 scroll-mt-8 md:mt-14">
+        <h2 id="judul-hak-cipta" className="section-title">Pencatatan hak cipta</h2>
         {copyrights.length > 0 ? (
           <ul className="entry-list">
             {copyrights.map((item) => {
@@ -215,6 +235,7 @@ export default function KaryaPage() {
         ) : (
           <p className="mt-4 text-muted-foreground">
             Belum ada entri hak cipta yang dapat ditampilkan.
+            {availableLink}
           </p>
         )}
       </section>

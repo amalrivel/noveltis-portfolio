@@ -27,7 +27,7 @@ Ikuti [aturan proyek](../AGENTS.md). Periksa komponen lokal terlebih dahulu. Bil
 
 | Kebutuhan | Kandidat | Keputusan awal |
 |---|---|---|
-| Navigasi | Navigation Menu, Sheet | Tiga tautan HTML terlihat. Sheet hanya jika uji lebar sempit gagal setelah penataan ulang. |
+| Navigasi | Tautan langsung, Collapsible shadcn, `details` | Tautan langsung di desktop dan menu lipat HTML di bawah 768 px. |
 | Aksi utama | Button | Pertahankan semantik tautan untuk perpindahan halaman. Hindari tombol bersarang di dalam tautan. |
 | Pemisah | Separator | Gunakan border untuk garis dekoratif. |
 | Kategori | Badge, Accordion | Mulai dengan teks dan heading biasa agar semua entri terbaca serta tercetak. |
@@ -37,6 +37,9 @@ Jika adaptasi dan komposisi tidak mencukupi, jelaskan fungsi, alternatif yang di
 
 ## Review desain
 
+- [x] Tindak lanjuti permintaan navigasi lipat. Menu membuka tautan langsung di bawah nama situs. Gunakan [Plan 05](PLAN-05-quality.md) untuk bukti navigasi dan fokus.
+- [x] Tindak lanjuti anotasi pada lebar 590 px. Satukan potret dengan kelompok identitas dan tata tautan kategori sebagai daftar isi. Bukti ada di [Plan 05](PLAN-05-quality.md).
+- [x] Tindak lanjuti tiga anotasi Beranda pada 9 Desember 2026. Gunakan Sheet di bawah 768 px, kelompokkan monogram dengan peran dan afiliasi, lalu terapkan radius 14 px pada Card Karya pilihan. Bukti uji ada di [Plan 05](PLAN-05-quality.md).
 - [ ] Minta pembaca mengamati beranda selama 10 detik lalu menyebut nama dan kepakaran tanpa petunjuk.
 - [ ] Minta pembaca menemukan ISBN dan periode rektor dari ponsel. Catat klik, kesalahan dan teks yang membingungkan.
 - [ ] Simpan rancangan final tiga halaman pada dua lebar, daftar komponen terpilih dan keputusan revisi. Perbarui DESIGN.md sebelum [Plan 03](PLAN-03-foundation.md).

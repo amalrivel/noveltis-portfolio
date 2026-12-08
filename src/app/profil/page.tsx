@@ -27,7 +27,7 @@ export default function ProfilPage() {
     <main
       id="konten-utama"
       tabIndex={-1}
-      className="site-container flex-1 py-9 md:py-14"
+      className="site-container flex-1 py-7 sm:py-10 md:py-14"
     >
       <section>
         <h1 className="page-title">Profil akademik</h1>

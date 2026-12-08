@@ -14,11 +14,11 @@ export function SiteHeader({ fullName }: SiteHeaderProps) {
       >
         Lewati ke konten utama
       </a>
-      <header className="border-t-[3px] border-t-primary border-b border-b-border print:hidden">
-        <div className="site-container flex flex-wrap items-center justify-between gap-x-6 gap-y-0.5 py-1 sm:py-3">
+      <header id="awal-halaman" tabIndex={-1} className="border-t-[3px] border-t-primary border-b border-b-border print:hidden">
+        <div className="site-container relative grid grid-cols-[minmax(0,1fr)_5rem] items-center gap-x-4 py-2 sm:py-3 md:grid-cols-[minmax(0,1fr)_auto]">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center font-serif text-xl font-semibold tracking-tight text-foreground hover:text-primary"
+            className="inline-flex min-h-11 items-center justify-self-start font-serif text-lg font-semibold tracking-tight text-foreground hover:text-primary sm:text-xl"
           >
             {fullName}
           </Link>

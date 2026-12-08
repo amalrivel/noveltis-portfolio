@@ -105,7 +105,11 @@
   }
 
   .section-title {
-    @apply text-[1.75rem] leading-tight font-semibold tracking-tight md:text-[2.125rem];
+    font-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    text-wrap: balance;
   }
 
   .entry-list {
@@ -113,11 +117,11 @@
   }
 
   .entry-row {
-    @apply grid grid-cols-1 gap-1 px-1 py-4 md:grid-cols-[10.5rem_minmax(0,1fr)] md:gap-7;
+    @apply grid grid-cols-1 gap-1.5 px-1 py-4 md:grid-cols-[13.5rem_minmax(0,1fr)] md:items-baseline md:gap-7;
   }
 
   .entry-meta {
-    @apply text-[0.9375rem] leading-snug font-medium text-muted-foreground tabular-nums md:pt-1;
+    @apply text-[0.9375rem] leading-snug font-medium text-muted-foreground tabular-nums;
   }
 
   .entry-title {
@@ -137,6 +141,8 @@
 
   main section:target > .section-title {
     color: var(--primary);
+    text-decoration: underline 2px;
+    text-underline-offset: 0.25em;
   }
 }
 
