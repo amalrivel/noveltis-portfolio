@@ -1,0 +1,213 @@
+import rawPortfolio from "@/data/portfolio.json";
+import type {
+  BookEntry,
+  CareerEntry,
+  CopyrightEntry,
+  EducationEntry,
+  FeaturedWorkItem,
+  PortfolioData,
+  ResearchEntry,
+  TrainingEntry,
+} from "@/types/portfolio";
+
+const UNKNOWN_TIME_LABEL = "Tahun belum dikonfirmasi";
+
+function assertValidEntries<T extends { id: string }>(
+  groupName: string,
+  entries: T[],
+  getTitle: (item: T) => string,
+  seenIds: Set<string>
+): void {
+  for (const entry of entries) {
+    if (!entry.id || typeof entry.id !== "string") {
+      throw new Error(`Invalid missing id in group "${groupName}".`);
+    }
+    if (seenIds.has(entry.id)) {
+      throw new Error(`Duplicate id "${entry.id}" found in group "${groupName}".`);
+    }
+    seenIds.add(entry.id);
+
+    const title = getTitle(entry);
+    if (!title || typeof title !== "string" || title.trim().length === 0) {
+      throw new Error(`Missing required title for "${entry.id}" in group "${groupName}".`);
+    }
+  }
+}
+
+/**
+ * Validates required fields, unique IDs, and featured references at build time.
+ */
+export function getValidatedPortfolio(): PortfolioData {
+  const data = rawPortfolio as PortfolioData;
+  const seenIds = new Set<string>();
+
+  assertValidEntries("education", data.education, (item) => `${item.degree} ${item.institution}`, seenIds);
+  assertValidEntries("career", data.career, (item) => item.role, seenIds);
+  assertValidEntries("training", data.training, (item) => item.title, seenIds);
+
+  const workIds = new Set<string>();
+  const registerWorkIds = <T extends { id: string; title: string }>(group: string, list: T[]) => {
+    assertValidEntries(group, list, (item) => item.title, seenIds);
+    for (const item of list) {
+      workIds.add(item.id);
+    }
+  };
+
+  registerWorkIds("research", data.research);
+  registerWorkIds("books", data.books);
+  registerWorkIds("copyrights", data.copyrights);
+
+  for (const featuredId of data.featuredWorkIds) {
+    if (!workIds.has(featuredId)) {
+      throw new Error(`Featured work reference "${featuredId}" does not match any work entry.`);
+    }
+  }
+
+  return data;
+}
+
+/**
+ * Sorts a copy of items descending by numeric sort key, keeping unknown values at the end
+ * and preserving original source order on ties.
+ */
+export function sortByNewest<T>(items: T[], getSortKey: (item: T) => number | null): T[] {
+  return items
+    .map((item, index) => ({ item, index, key: getSortKey(item) }))
+    .sort((a, b) => {
+      if (a.key === null && b.key === null) return a.index - b.index;
+      if (a.key === null) return 1;
+      if (b.key === null) return -1;
+      if (b.key !== a.key) return b.key - a.key;
+      return a.index - b.index;
+    })
+    .map((entry) => entry.item);
+}
+
+/**
+ * Formats a start/end year range without assuming an active "sekarang" status unless confirmed.
+ */
+export function formatYearRange(
+  startYear?: number | null,
+  endYear?: number | null,
+  isCurrent?: boolean
+): string {
+  if (typeof startYear === "number" && typeof endYear === "number") {
+    return `${startYear}–${endYear}`;
+  }
+  if (typeof startYear === "number") {
+    return isCurrent ? `${startYear}–sekarang` : `Mulai ${startYear}`;
+  }
+  if (typeof endYear === "number") {
+    return `Selesai ${endYear}`;
+  }
+  return UNKNOWN_TIME_LABEL;
+}
+
+export function formatSingleYear(year?: number | null): string {
+  return typeof year === "number" ? String(year) : UNKNOWN_TIME_LABEL;
+}
+
+/**
+ * Parses an ISO date string (YYYY-MM-DD) into a numeric timestamp for sorting, or null if invalid.
+ */
+export function parseDateTimestamp(dateStr?: string | null): number | null {
+  if (!dateStr) return null;
+  const parsed = Date.parse(dateStr);
+  return Number.isNaN(parsed) ? null : parsed;
+}
+
+export function formatIndonesianDate(dateStr?: string | null): string {
+  const ts = parseDateTimestamp(dateStr);
+  if (ts === null) return UNKNOWN_TIME_LABEL;
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(ts));
+}
+
+/**
+ * Allows only safe http/https URLs for external links from data.
+ */
+export function getSafeExternalUrl(rawUrl?: string | null): string | null {
+  if (!rawUrl) return null;
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function getSortedEducation(entries: EducationEntry[]): EducationEntry[] {
+  return sortByNewest(entries, (item) => item.endYear ?? item.startYear ?? null);
+}
+
+export function getSortedCareer(entries: CareerEntry[]): CareerEntry[] {
+  return sortByNewest(entries, (item) => item.endYear ?? item.startYear ?? null);
+}
+
+export function getSortedTraining(entries: TrainingEntry[]): TrainingEntry[] {
+  return sortByNewest(entries, (item) => item.year ?? null);
+}
+
+export function getSortedResearch(entries: ResearchEntry[]): ResearchEntry[] {
+  // Keep activity year and publication year distinct; prefer activity year for chronological order.
+  return sortByNewest(entries, (item) => item.activityYear ?? item.publicationYear ?? null);
+}
+
+export function getSortedBooks(entries: BookEntry[]): BookEntry[] {
+  return sortByNewest(entries, (item) => item.publicationYear ?? null);
+}
+
+export function getSortedCopyrights(entries: CopyrightEntry[]): CopyrightEntry[] {
+  return sortByNewest(entries, (item) => parseDateTimestamp(item.registrationDate));
+}
+
+/**
+ * Resolves up to 3 featured work items in editorial order by stable ID.
+ */
+export function getFeaturedWorks(data: PortfolioData): FeaturedWorkItem[] {
+  const lookup = new Map<string, FeaturedWorkItem>();
+
+  for (const item of data.research) {
+    lookup.set(item.id, {
+      id: item.id,
+      category: "penelitian",
+      categoryLabel: "Penelitian",
+      title: item.title,
+      periodLabel: formatSingleYear(item.activityYear ?? item.publicationYear),
+      subtitle: item.note,
+    });
+  }
+
+  for (const item of data.books) {
+    lookup.set(item.id, {
+      id: item.id,
+      category: "buku",
+      categoryLabel: "Buku",
+      title: item.title,
+      periodLabel: formatSingleYear(item.publicationYear),
+      subtitle: [item.publisher, item.isbn ? `ISBN ${item.isbn}` : null].filter(Boolean).join(" · ") || item.note,
+    });
+  }
+
+  for (const item of data.copyrights) {
+    lookup.set(item.id, {
+      id: item.id,
+      category: "hak-cipta",
+      categoryLabel: "Hak cipta",
+      title: item.title,
+      periodLabel: formatIndonesianDate(item.registrationDate),
+      subtitle: item.registrationNumber ? `Nomor pencatatan: ${item.registrationNumber}` : undefined,
+    });
+  }
+
+  return data.featuredWorkIds
+    .slice(0, 3)
+    .map((id) => lookup.get(id))
+    .filter((item): item is FeaturedWorkItem => Boolean(item));
+}

@@ -15,3 +15,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Portfolio conventions
+Read docs/PRD.md and the relevant PLAN before edits. Reuse local UI first, then search the official shadcn registry and examples via MCP. Adapt or compose existing components. Ask before building any new standalone custom UI, explaining alternatives and maintenance. Semantic HTML and Next.js page composition are allowed.
+Use Tailwind tokens, Server Components by default, DRY, KISS and YAGNI. Extract reused logic into focused files. Use English identifiers and English comments for core functions, special cases and limitations. Use PascalCase components/types, camelCase functions/variables, UPPER_SNAKE_CASE constants and kebab-case files. Indonesian visitor copy.
+Keep raw CV and private data out of the repository. Require owner review before publication. Check lint, types, tests, export and visual changes. Update plan checklists with evidence and blockers.
+
+## Session handoff
+- Start project work with docs/STATUS.md and git status --short. Check the relevant diff, PRD requirements, active plan and affected files. Verify stale claims against the working tree. Preserve unrelated edits.
+- Before ending or handing off work that changes progress, decisions, verification or blockers, refresh docs/STATUS.md in Indonesian. Replace outdated entries. Skip routine Q&A and no-change sessions.
+- Keep one short snapshot with date, active scope, verified results, partial or untested work, blockers and owners, and the next concrete action. Link to the plan for details. Never copy private data, credentials or chat transcripts.
+- Keep acceptance evidence in the relevant plan, durable requirements in the PRD and design decisions in DESIGN.md. For parallel work, the integrating agent reconciles the snapshot after reviewing each contribution.

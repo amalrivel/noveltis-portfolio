@@ -1,0 +1,89 @@
+{
+  "profile": {
+    "fullName": "Dr. Novelti, M.Hum.",
+    "role": "Dosen Bahasa Indonesia",
+    "affiliation": "Universitas Muhammadiyah Sumatera Barat",
+    "shortBio": "Menekuni pembelajaran bahasa dan sastra, literasi, serta pengembangan media pembelajaran sejak memulai karier sebagai dosen pada 1990.",
+    "fullBio": "Dr. Novelti, M.Hum. adalah dosen Bahasa Indonesia di Universitas Muhammadiyah Sumatera Barat. Menempuh pendidikan sarjana hingga doktoral dari IKIP Padang, Universitas Gadjah Mada, hingga Universitas Negeri Padang, beliau menekuni pembelajaran bahasa dan sastra, literasi, serta pengembangan media pembelajaran, dan pernah mengemban amanah sebagai Rektor pada periode 2015–2019.",
+    "expertise": [
+      {
+        "id": "exp-pembelajaran",
+        "label": "Pembelajaran Bahasa dan Sastra",
+        "description": "Pengembangan strategi pembelajaran bahasa dan sastra Indonesia."
+      },
+      {
+        "id": "exp-literasi",
+        "label": "Literasi",
+        "description": "Penguatan keterampilan membaca dan menulis teks akademik."
+      },
+      {
+        "id": "exp-media",
+        "label": "Pengembangan Media Pembelajaran",
+        "description": "Pemanfaatan media gambar dan film pendek dalam pembelajaran menulis."
+      }
+    ],
+    "photo": null
+  },
+  "contact": {
+    "email": null,
+    "academicLinks": []
+  },
+  "featuredWorkIds": [
+    "book-menulis-teks-eksposisi"
+  ],
+  "education": [
+    {
+      "id": "edu-s3-unp",
+      "degree": "S3",
+      "institution": "Universitas Negeri Padang",
+      "startYear": null,
+      "endYear": null
+    },
+    {
+      "id": "edu-s2-ugm",
+      "degree": "S2",
+      "institution": "Universitas Gadjah Mada",
+      "startYear": null,
+      "endYear": null
+    },
+    {
+      "id": "edu-s1-ikip",
+      "degree": "S1",
+      "institution": "IKIP Padang",
+      "startYear": null,
+      "endYear": null
+    }
+  ],
+  "career": [
+    {
+      "id": "car-rektor-umsb",
+      "role": "Rektor",
+      "institution": "Universitas Muhammadiyah Sumatera Barat",
+      "startYear": 2015,
+      "endYear": 2019,
+      "isCurrent": false
+    },
+    {
+      "id": "car-dosen-umsb",
+      "role": "Dosen Bahasa Indonesia",
+      "institution": "Universitas Muhammadiyah Sumatera Barat",
+      "startYear": 1990,
+      "endYear": null,
+      "isCurrent": false
+    }
+  ],
+  "training": [],
+  "research": [],
+  "books": [
+    {
+      "id": "book-menulis-teks-eksposisi",
+      "title": "Menulis Teks Eksposisi Menggunakan Media Gambar dan Youtube",
+      "publisher": null,
+      "isbn": null,
+      "publicationYear": null,
+      "url": null,
+      "note": "Tahun terbit menunggu verifikasi halaman hak cipta atau katalog penerbit."
+    }
+  ],
+  "copyrights": []
+}

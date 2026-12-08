@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Keep unapproved editorial data local until review.
+/docs/portfolio.draft.json
+
+# Impeccable local consent and detector cache
+/.impeccable/config.local.json
+/.impeccable/hook.cache.json
