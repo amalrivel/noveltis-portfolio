@@ -64,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         <SiteHeader fullName={profile.fullName} />
-        <div className="flex flex-1 flex-col">{children}</div>
+        <div className="flex flex-1 flex-col print:block">{children}</div>
         <SiteFooter fullName={profile.fullName} contact={contact} />
       </body>
     </html>

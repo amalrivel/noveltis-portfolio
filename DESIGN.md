@@ -1,6 +1,6 @@
 # Arah desain · Akademik hangat
 
-**Status** — Arah Akademik hangat diterapkan pada tiga halaman dan diperhalus pada 8 Desember 2026. Uji pembaca dan persetujuan rilis masih menunggu. Bukti teknis ada di [Plan 05](docs/PLAN-05-quality.md).
+**Status** — Arah Akademik hangat diterapkan pada tiga halaman dan diperiksa ulang pada 9 Desember 2026. Uji pembaca dan persetujuan desain masih terbuka. Bukti teknis ada di [Plan 05](docs/PLAN-05-quality.md).
 
 ## 1. Identitas
 
@@ -22,6 +22,7 @@ Pemetaan menggunakan variabel CSS shadcn dan tema Tailwind. Hasil uji kontras WC
 - `primary` (`#792E38`) pada `background` (`#FAF8F3`): **8,75:1** (lulus AA/AAA)
 - `primary-foreground` (`#FFFFFF`) pada `primary` (`#792E38`): **9,29:1** (lulus AA/AAA)
 - `muted-foreground` (`#625E58`) pada `background` (`#FAF8F3`): **6,07:1** (lulus AA)
+- `muted-foreground` (`#625E58`) pada `card` (`#F3EFE6`): **5,61:1** (lulus AA)
 - `border` (`#DCD6CC`) pada `background` (`#FAF8F3`): **1,36:1** (hanya garis dekoratif, tidak dipakai sebagai satu-satunya penanda kontrol atau batas klik)
 
 Gunakan indikator fokus `outline: 2px solid #792E38` dengan `outline-offset: 3px` agar tetap terlihat jelas pada latar terang maupun di sekitar tombol marun.
@@ -108,16 +109,17 @@ Ketiga kolom di atas menunjukkan tiga layar terpisah. Di bawah 768 px, tombol Me
 | **Beranda (`/`)** | Potret 4:5 berada di kanan identitas. Pada ponsel, potret mengecil agar nama, peran, dan afiliasi tetap satu kelompok. Biografi dan aksi memakai seluruh lebar di bawah identitas. Karya pilihan tampil sebelum Bidang kepakaran dan memakai Card shadcn dengan garis tipis dan radius 14 px. | **Tanpa foto:** monogram `N` berada di kiri peran dan afiliasi pada ponsel. **Tanpa email:** bagian kontak disembunyikan sesuai F06. |
 | **Profil (`/profil`)** | Judul “Profil akademik” membedakan halaman dari Beranda. Nama dan afiliasi tetap terbaca dalam biografi. Daftar kronologis memakai kolom tahun `10.5rem` dan kolom rincian pada desktop. Pada ponsel, tahun tampil di atas entri. | **Jabatan tumpang tindih:** tiap jabatan tampil pada baris tersendiri bersama institusinya. **Tahun akhir kosong:** gunakan `Mulai <tahun>` sampai periode dikonfirmasi. |
 | **Penelitian & Karya (`/karya`)** | Daftar isi ringkas setelah pengantar menaut ke `#penelitian`, `#buku` dan `#hak-cipta`. Panel mengikuti lebar isi dan dapat membungkus di layar sempit. Lebar kolom tahun atau tanggal mengikuti Profil. | **Judul panjang:** tampil utuh dengan pembungkusan teks. **Buku tanpa tahun pasti:** diletakkan di akhir kategori dengan label “Tahun belum dikonfirmasi”. **Tiga ciptaan bertanggal sama:** tiap baris menampilkan tanggal, judul lengkap dan nomor pencatatan sebagai satu kesatuan. |
-| **Cetak (A4)** | Kontainer melebar penuh (`max-width: 100%`), latar `#FFFFFF`, teks `#000000`/`#252522`. | Sembunyikan tautan lewati navigasi, header navigasi, subnavigasi jangkar, dan tombol "Kembali ke atas". Terapkan `break-after: avoid` pada `h1, h2, h3` agar judul bagian tidak terpisah dari entri pertama, serta `break-inside: avoid` pada setiap baris entri. |
+| **Cetak (A4)** | Margin 15 mm, konten selebar area cetak, latar putih dan teks gelap. Gunakan kolom tanggal 7 rem di kiri rincian. | Sembunyikan kontrol navigasi, tautan entri, dan tombol salin. Alirkan baris sebagai blok dan hindari pemenggalan di dalam entri. Judul bagian mengikuti entri pertama saat halaman berpindah. |
 
 ## 7. Pemilihan komponen (Plan 02)
 
-Pemeriksaan dilakukan pada berkas lokal (`components.json` berjenis `base-rhea` / Base UI + Tailwind 4, dan [button.tsx](src/components/ui/button.tsx)). Server MCP shadcn/ui belum terpasang pada sesi ini, sehingga evaluasi mengacu pada komponen lokal dan spesifikasi registry shadcn/ui:
+Pemeriksaan mencakup `components.json` berjenis `base-rhea`, Button dan Card lokal, serta contoh Card dan Collapsible di registry shadcn/ui melalui MCP. Menu tetap memakai `details` agar berfungsi tanpa JavaScript.
 
 | Kebutuhan | Kandidat | Keputusan | Alasan |
 |---|---|---|---|
 | **Navigasi utama** | Tautan langsung, Collapsible shadcn, `details` | **Menu lipat HTML pada layar sempit** | Tombol dan tautan setinggi minimal 44 px. Dengan JavaScript, memilih tautan atau beralih ke desktop menutup menu. Escape menutup menu dari dalam panel dan mengembalikan fokus ke tombol Menu. |
 | **Aksi utama** | `Button` (`button.tsx` lokal) | **Gunakan `buttonVariants` pada `<Link>` / `<a>`** | Mempertahankan semantik tautan untuk perpindahan halaman tanpa tombol bersarang di dalam tautan. `Button` dipakai bila ada aksi non-navigasi (mis. salin email jika tersedia). |
+| **Karya pilihan** | Card lokal | **Card dengan radius 14 px** | Mengelompokkan tiga karya dan memberi jalur langsung ke entri arsip. |
 | **Pemisah bagian** | `Separator` | **Utilitas `border-b border-border`** | Cukup dengan border semantik Tailwind, tidak perlu dependensi komponen tambahan. |
 | **Daftar & kategori** | `Badge`, `Accordion` | **Heading + daftar HTML semantik (`<section>`, `<ol>`/`<ul>`)** | Semua entri harus langsung terbaca oleh pencarian halaman (`Ctrl+F`) dan tercetak utuh pada A4 (F04, F07). |
 | **Bingkai foto** | `AspectRatio` | **CSS `aspect-[4/5]` + dimensi eksplisit** | Cukup untuk menjaga ruang gambar tanpa wrapper klien. |

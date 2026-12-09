@@ -20,6 +20,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 Read docs/PRD.md and the relevant PLAN before edits. Reuse local UI first, then search the official shadcn registry and examples via MCP. Adapt or compose existing components. Ask before building any new standalone custom UI, explaining alternatives and maintenance. Semantic HTML and Next.js page composition are allowed.
 Use Tailwind tokens, Server Components by default, DRY, KISS and YAGNI. Extract reused logic into focused files. Use English identifiers and English comments for core functions, special cases and limitations. Use PascalCase components/types, camelCase functions/variables, UPPER_SNAKE_CASE constants and kebab-case files. Indonesian visitor copy.
 Keep raw CV and private data out of the repository. Require owner review before publication. Check lint, types, tests, export and visual changes. Update plan checklists with evidence and blockers.
+Follow the [Next.js markup and navigation conventions](docs/PLAN-04-development.md#konvensi-nextjs-app-router) for route links, native fragments, images and JSON-LD.
 
 ## Session handoff
 - Start project work with docs/STATUS.md and git status --short. Check the relevant diff, PRD requirements, active plan and affected files. Verify stale claims against the working tree. Preserve unrelated edits.

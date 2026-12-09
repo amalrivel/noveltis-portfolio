@@ -4,22 +4,32 @@
     "role": "Dosen Bahasa Indonesia",
     "affiliation": "Universitas Muhammadiyah Sumatera Barat",
     "shortBio": "Menekuni pembelajaran bahasa dan sastra, literasi, serta pengembangan media pembelajaran sejak memulai karier sebagai dosen pada 1990.",
-    "fullBio": "Dr. Novelti, M.Hum. adalah dosen Bahasa Indonesia di Universitas Muhammadiyah Sumatera Barat. Menempuh pendidikan sarjana hingga doktoral dari IKIP Padang, Universitas Gadjah Mada, hingga Universitas Negeri Padang, beliau menekuni pembelajaran bahasa dan sastra, literasi, serta pengembangan media pembelajaran, dan pernah mengemban amanah sebagai Rektor pada periode 2015–2019.",
+    "fullBio": "Dr. Novelti, M.Hum. adalah akademisi bidang ilmu pendidikan bahasa di Universitas Muhammadiyah Sumatera Barat. Beliau berkarier sebagai dosen sejak 1990 dan pernah menjabat sebagai Rektor pada 2015–2019. Karya dan pengalaman penelitiannya mencakup pembelajaran bahasa dan sastra, literasi, pengembangan model pembelajaran, multimedia, serta pemanfaatan teknologi digital dan kecerdasan buatan dalam pendidikan. Riwayat karier per 2026 juga mencatat peran beliau sebagai Ketua Senat FKIP, Asesor BAN-PT, dan Penguji UKIN PPG.",
     "expertise": [
       {
         "id": "exp-pembelajaran",
-        "label": "Pembelajaran Bahasa dan Sastra",
-        "description": "Pengembangan strategi pembelajaran bahasa dan sastra Indonesia."
+        "label": "Pendidikan bahasa dan sastra",
+        "description": "Strategi pembelajaran bahasa dan sastra Indonesia."
+      },
+      {
+        "id": "exp-linguistik",
+        "label": "Linguistik dan dialektologi",
+        "description": "Kajian ragam bahasa Minangkabau dari sudut geografi dialek."
       },
       {
         "id": "exp-literasi",
-        "label": "Literasi",
-        "description": "Penguatan keterampilan membaca dan menulis teks akademik."
+        "label": "Literasi dan pendidikan karakter",
+        "description": "Penguatan kemampuan membaca dan menulis serta pendidikan karakter."
       },
       {
         "id": "exp-media",
-        "label": "Pengembangan Media Pembelajaran",
-        "description": "Pemanfaatan media gambar dan film pendek dalam pembelajaran menulis."
+        "label": "Model dan media pembelajaran",
+        "description": "Pengembangan model belajar dengan media gambar, audio visual, dan film pendek."
+      },
+      {
+        "id": "exp-teknologi",
+        "label": "Teknologi digital dan AI dalam pendidikan",
+        "description": "Pemanfaatan perangkat digital dan kecerdasan buatan untuk pembelajaran."
       }
     ],
     "photo": {
@@ -27,67 +37,435 @@
       "alt": "",
       "width": 640,
       "height": 800
-    }
+    },
+    "academicRank": "Lektor Kepala 700 / IV C",
+    "rankEffectiveDate": "2011-04-01",
+    "occupation": "Dosen PNS LLDikti Wilayah X dpk pada Universitas Muhammadiyah Sumatera Barat",
+    "studyProgram": "Ilmu Pendidikan",
+    "concentration": "Ilmu Pendidikan Bahasa"
   },
   "contact": {
     "email": null,
     "academicLinks": []
   },
   "featuredWorkIds": [
+    "book-inovasi-pembelajaran-menulis",
+    "research-16",
     "book-menulis-teks-eksposisi"
   ],
   "education": [
     {
-      "id": "edu-s3-unp",
-      "degree": "S3",
-      "institution": "Universitas Negeri Padang",
-      "startYear": null,
-      "endYear": null
+      "id": "edu-sd",
+      "degree": "SD",
+      "institution": "SDN 1 Padang Sibusuk",
+      "startYear": 1971,
+      "endYear": 1977
     },
     {
-      "id": "edu-s2-ugm",
-      "degree": "S2",
-      "institution": "Universitas Gadjah Mada",
-      "startYear": null,
-      "endYear": null
+      "id": "edu-smp",
+      "degree": "SMP",
+      "institution": "SMPN Padang Sibusuk",
+      "startYear": 1977,
+      "endYear": 1981
+    },
+    {
+      "id": "edu-sma",
+      "degree": "SMA",
+      "institution": "SMAN Sawahlunto",
+      "startYear": 1981,
+      "endYear": 1984
     },
     {
       "id": "edu-s1-ikip",
       "degree": "S1",
       "institution": "IKIP Padang",
-      "startYear": null,
-      "endYear": null
+      "startYear": 1984,
+      "endYear": 1989,
+      "field": "Pendidikan Bahasa dan Sastra Indonesia",
+      "thesis": "Penggunaan Kalimat Efektif dalam Penulisan Berita Kilat di Surat Kabar Kompas",
+      "advisors": [
+        "Drs. Rostam Alwis",
+        "Drs. Syamsir Arifin"
+      ]
+    },
+    {
+      "id": "edu-s2-ugm",
+      "degree": "S2",
+      "institution": "Universitas Gadjah Mada (UGM Yogyakarta)",
+      "startYear": 1993,
+      "endYear": 1995,
+      "field": "Linguistik",
+      "thesis": "Bahasa Minangkabau di Daerah Kabupaten Sawahlunto-Sijunjung: Kajian Geografi Dialek",
+      "advisors": [
+        "Dr. Inyo Yos Fernandez",
+        "Prof. Dr. Bernd Nothofer"
+      ]
+    },
+    {
+      "id": "edu-s3-unp",
+      "degree": "S3",
+      "institution": "Universitas Negeri Padang (UNP)",
+      "startYear": 2014,
+      "endYear": 2018,
+      "field": "Ilmu Pendidikan",
+      "thesis": "Pengembangan Model Pembelajaran Teks Deskripsi Berbantuan Media Audio Visual pada Mata Pelajaran Bahasa Indonesia di SMP",
+      "advisors": [
+        "Prof. Dr. Syahrul R, M.Pd",
+        "Prof. Dr. Ermanto, M.Hum.",
+        "Prof. Dr. Agustina, M.Hum."
+      ]
     }
   ],
   "career": [
+    {
+      "id": "car-dosen-umsb",
+      "role": "Dosen LLDikti Wilayah X dpk",
+      "institution": "Universitas Muhammadiyah Sumatera Barat",
+      "startYear": 1990,
+      "endYear": null,
+      "note": "Tercatat aktif dalam riwayat karier per 2026."
+    },
+    {
+      "id": "car-sekretaris-prodi",
+      "role": "Sekretaris Prodi Pendidikan Bahasa dan Sastra Indonesia",
+      "institution": "FKIP Universitas Muhammadiyah Sumatera Barat",
+      "startYear": 2000,
+      "endYear": 2004
+    },
+    {
+      "id": "car-ketua-prodi",
+      "role": "Ketua Prodi Pendidikan Bahasa dan Sastra Indonesia",
+      "institution": "FKIP Universitas Muhammadiyah Sumatera Barat",
+      "startYear": 2004,
+      "endYear": 2012,
+      "note": "Dua periode"
+    },
+    {
+      "id": "car-dekan-fkip",
+      "role": "Dekan FKIP",
+      "institution": "Universitas Muhammadiyah Sumatera Barat",
+      "startYear": 2010,
+      "endYear": 2014
+    },
+    {
+      "id": "car-wakil-rektor-i",
+      "role": "Wakil Rektor I",
+      "institution": "Universitas Muhammadiyah Sumatera Barat",
+      "startYear": 2013,
+      "endYear": 2014
+    },
+    {
+      "id": "car-pj-rektor",
+      "role": "Pj. Rektor",
+      "institution": "Universitas Muhammadiyah Sumatera Barat",
+      "startYear": 2014,
+      "endYear": 2015
+    },
     {
       "id": "car-rektor-umsb",
       "role": "Rektor",
       "institution": "Universitas Muhammadiyah Sumatera Barat",
       "startYear": 2015,
-      "endYear": 2019,
-      "isCurrent": false
+      "endYear": 2019
     },
     {
-      "id": "car-dosen-umsb",
-      "role": "Dosen Bahasa Indonesia",
-      "institution": "Universitas Muhammadiyah Sumatera Barat",
-      "startYear": 1990,
+      "id": "car-ketua-senat-fkip",
+      "role": "Ketua Senat FKIP",
+      "institution": "UM Sumbar",
+      "startYear": 2021,
       "endYear": null,
-      "isCurrent": false
+      "note": "Tercatat aktif dalam riwayat karier per 2026."
+    },
+    {
+      "id": "car-asesor-ban-pt",
+      "role": "Asesor BAN-PT",
+      "institution": "BAN-PT",
+      "startYear": 2023,
+      "endYear": null,
+      "note": "Tercatat aktif dalam riwayat karier per 2026."
+    },
+    {
+      "id": "car-penguji-ukin-ppg",
+      "role": "Penguji UKIN PPG",
+      "institution": null,
+      "startYear": 2023,
+      "endYear": null,
+      "note": "Tercatat aktif dalam riwayat karier per 2026."
     }
   ],
-  "training": [],
-  "research": [],
+  "training": [
+    {
+      "id": "training-lemhannas-2019",
+      "title": "Peserta PPSA XXII Lemhannas RI",
+      "year": 2019
+    },
+    {
+      "id": "training-lemhannas-2020",
+      "title": "PUP TAPLAI Kebangsaan Angk. I Lemhannas RI",
+      "year": 2020
+    }
+  ],
+  "research": [
+    {
+      "id": "research-01",
+      "title": "Analisis Kemampuan Menulis Cerpen Menggunakan Model Simulasi Siswa Kelas VII SMPN Padangpanjang",
+      "cvYear": 2015
+    },
+    {
+      "id": "research-02",
+      "title": "Media Animation Development Based on Literary Text in Learning Indonesian at Public Junior High School 5 (SMP Negeri) 5 Padangpanjang.",
+      "cvYear": 2016,
+      "note": "Dipresentasikan pada ACER-N 2016."
+    },
+    {
+      "id": "research-03",
+      "title": "Developing a Model of Instruction on Text-Based Literature Assisted Text-Based Descriptions.",
+      "cvYear": 2017,
+      "venue": "International Conference on Indonesian Islam, Education and Science 2017",
+      "publicationYear": 2017,
+      "pages": "635–640",
+      "url": "https://siperaga.uinsalatiga.ac.id/media/images/pdf/seminar/42-552.pdf#page=19"
+    },
+    {
+      "id": "research-04",
+      "title": "Building Reading Literacy Culture Through Multiculturalism Approach on Grade VII Students of State Secondary School 5 Padangpanjang.",
+      "cvYear": 2018,
+      "publicationYear": 2018,
+      "venue": "The Social Sciences",
+      "volume": "13",
+      "issue": "5",
+      "pages": "1020–1025",
+      "printIssn": "1818-5800",
+      "url": "https://eprints.umsb.ac.id/1833/"
+    },
+    {
+      "id": "research-05",
+      "title": "Developing a Model of Instructional on Text-Based Literature Assisted Text-Based Descriptions",
+      "cvYear": 2018,
+      "note": "Dipresentasikan pada ICLLE 2018."
+    },
+    {
+      "id": "research-06",
+      "title": "Text Learning Model Description Using Literature Text.",
+      "cvYear": 2019,
+      "venue": "Opción",
+      "publicationYear": 2019,
+      "volume": "35",
+      "issue": "Khusus 21",
+      "pages": "1296–1311",
+      "printIssn": "1012-1587",
+      "electronicIssn": "2477-9385",
+      "url": "https://dialnet.unirioja.es/descarga/articulo/8348565.pdf#page=2"
+    },
+    {
+      "id": "research-07",
+      "title": "Development of the Descriptive Writing Learning Model Using the Audio Visual Media",
+      "cvYear": 2019,
+      "venue": "International Journal of Recent Technology and Engineering",
+      "publicationYear": 2019,
+      "publicationDate": "2019-09-30",
+      "volume": "8",
+      "issue": "3",
+      "pages": "3488–3497",
+      "electronicIssn": "2277-3878",
+      "doi": "10.35940/ijrte.C5248.098319",
+      "url": "https://www.ijrte.org/portfolio-item/c5248098319/"
+    },
+    {
+      "id": "research-08",
+      "title": "Development of Indonesian Language Learning Devices Using Interactive Multimedia in Middle School",
+      "cvYear": 2020,
+      "venue": "Prosiding ICLLE 2020",
+      "publisher": "Atlantis Press",
+      "series": "ASSEHR 485",
+      "publicationYear": 2020,
+      "publicationDate": "2020-11-10",
+      "pages": "268–274",
+      "isbn": "978-94-6239-271-7",
+      "issn": "2352-5398",
+      "doi": "10.2991/assehr.k.201109.045",
+      "url": "https://www.atlantis-press.com/proceedings/iclle-20/125946007"
+    },
+    {
+      "id": "research-09",
+      "title": "Implementation of the Cooperative Model of Think Pair Share on Writing Exposition Text",
+      "cvYear": 2021,
+      "venue": "Prosiding ICETeP 2020",
+      "publisher": "Atlantis Press",
+      "series": "ASSEHR 532",
+      "publicationYear": 2021,
+      "publicationDate": "2021-03-01",
+      "pages": "332–337",
+      "isbn": "978-94-6239-345-5",
+      "issn": "2352-5398",
+      "doi": "10.2991/assehr.k.210227.056",
+      "url": "https://www.atlantis-press.com/proceedings/icetep-20/125953411"
+    },
+    {
+      "id": "research-10",
+      "title": "Pelatihan Pemanfaatan Teknologi Google Drive dan Blogs bagi Pengawas Sekolah Dasar",
+      "cvYear": 2021,
+      "publicationYear": 2021,
+      "publicationDate": "2021-04-05",
+      "venue": "Dinamisia: Jurnal Pengabdian Kepada Masyarakat",
+      "volume": "5",
+      "issue": "2",
+      "pages": "330–334",
+      "doi": "10.31849/dinamisia.v5i2.5348",
+      "url": "https://journal.unilak.ac.id/index.php/dinamisia/article/view/5348"
+    },
+    {
+      "id": "research-11",
+      "title": "Learning Indonesian, English, German Language-Literary Based on Digital Insights in Indonesian High School: Phenomenology Studies.",
+      "cvYear": 2022,
+      "publicationYear": 2022,
+      "venue": "Multicultural Education (menurut CV)",
+      "volume": "08",
+      "issue": "02",
+      "pages": "99–109",
+      "issn": "1068-3844",
+      "note": "Rincian bibliografi mengikuti CV. Halaman artikel penerbit belum dapat dikonfirmasi."
+    },
+    {
+      "id": "research-12",
+      "title": "Learning Indonesian Language in Elementary School: A Study of Literacy Problems and Their Solutions in Strengthening Character.",
+      "cvYear": 2022,
+      "publicationYear": 2022,
+      "venue": "Multicultural Education (menurut CV)",
+      "volume": "08",
+      "issue": "03",
+      "pages": "21–33",
+      "issn": "1068-3844",
+      "note": "Rincian bibliografi mengikuti CV. Halaman artikel penerbit belum dapat dikonfirmasi."
+    },
+    {
+      "id": "research-13",
+      "title": "Learning to Write Biography Texts by Using Cooperative Model of Number Head Together (NHT).",
+      "cvYear": 2022,
+      "publicationYear": 2022,
+      "venue": "Proceedings of the 3rd International Conference on Educational Science and Teacher Profession (ICETeP 2021)",
+      "publisher": "Atlantis Press",
+      "series": "ASSEHR 680",
+      "pages": "175–187",
+      "issn": "2352-5398",
+      "isbn": "978-2-494069-19-0",
+      "doi": "10.2991/978-2-494069-19-0_20",
+      "url": "https://www.atlantis-press.com/proceedings/icetep-21/125977209",
+      "publicationDate": "2022-12-05",
+      "note": "Prosiding memuat tahun hak cipta 2023."
+    },
+    {
+      "id": "research-14",
+      "title": "The effectiveness of CTL on the students’ news writing skill.",
+      "cvYear": 2023,
+      "publicationYear": 2022,
+      "venue": "Amca Journal of Education and Behavioral Change",
+      "volume": "2",
+      "issue": "2",
+      "pages": "79–83",
+      "electronicIssn": "2776-1185",
+      "doi": "10.51773/ajeb.v2i2.121",
+      "url": "https://journal.amca2012.org/index.php/ajeb/article/view/121",
+      "publicationDate": "2022-10-15"
+    },
+    {
+      "id": "research-15",
+      "title": "An Analysis of Phonological Errors of Children with Intellectual Disabilities in Special Schools and its Correlation with Islamic Education.",
+      "cvYear": 2023,
+      "publicationYear": 2023,
+      "venue": "Al-Tadzkiyyah: Jurnal Pendidikan Islam",
+      "volume": "14",
+      "issue": "1",
+      "doi": "10.24042/atjpi.v14i1.16803",
+      "url": "https://ejournal.radenintan.ac.id/index.php/tadzkiyyah/article/view/16803",
+      "publicationDate": "2023-07-01"
+    },
+    {
+      "id": "research-16",
+      "title": "An instructional model text mapping with poetry text description",
+      "cvYear": 2024,
+      "publicationYear": 2024,
+      "publicationDate": "2024-05-03",
+      "venue": "Humanities and Social Sciences Letters",
+      "volume": "12",
+      "issue": "2",
+      "pages": "365–382",
+      "electronicIssn": "2312-4318",
+      "printIssn": "2312-5659",
+      "doi": "10.18488/73.v12i2.3740",
+      "url": "https://archive.conscientiabeam.com/index.php/73/article/view/3740"
+    },
+    {
+      "id": "research-17",
+      "title": "Pelatihan Teknis Pemanfaatan Artificial Intelligences Chat Gpt dan Canva bagi Guru SMK dalam Membuat Media Pembelajaran Berbasis Masa Kini.",
+      "cvYear": 2025,
+      "publicationYear": 2024,
+      "venue": "Journal of Human and Education (JAHE)",
+      "doi": "10.31004/jh.v4i6.2084",
+      "url": "https://www.jahe.or.id/index.php/jahe/article/view/2084",
+      "publicationDate": "2024-12-31",
+      "volume": "4",
+      "issue": "6",
+      "pages": "1332–1339"
+    },
+    {
+      "id": "research-18",
+      "title": "Strategi Implementasi Artificial Intelligence (AI) Dalam Manajemen Pendidikan : Studi Kasus dan Best Practice.",
+      "cvYear": 2026,
+      "publicationYear": 2026,
+      "venue": "RIGGS: Journal of Artificial Intelligence and Digital Business",
+      "volume": "4",
+      "issue": "4",
+      "pages": "11249–11256",
+      "doi": "10.31004/riggs.v4i4.5191",
+      "url": "https://journal.ilmudata.co.id/index.php/RIGGS/article/view/5191",
+      "publicationDate": "2026-01-15"
+    }
+  ],
   "books": [
     {
       "id": "book-menulis-teks-eksposisi",
+      "url": "https://deepublishstore.com/produk/buku-menulis-teks-eksposisi/",
+      "authors": "Novelti",
       "title": "Menulis Teks Eksposisi Menggunakan Media Gambar dan Youtube",
-      "publisher": "Deepublish",
+      "publisher": "Deepublish CV Budi Utama",
+      "city": "Yogyakarta",
       "isbn": "978-623-02-5623-3",
       "publicationYear": 2022,
-      "url": "https://deepublishstore.com/produk/buku-menulis-teks-eksposisi/"
+      "cvYear": 2023
+    },
+    {
+      "id": "book-inovasi-pembelajaran-menulis",
+      "url": "https://deepublishstore.com/produk/buku-inovasi-pembelajaran-menulis-mengoptimalkan-project/",
+      "authors": "Novelti dan Shinta Safira",
+      "title": "Inovasi Pembelajaran Menulis: Mengoptimalkan Project Based Learning Menggunakan Media Film Pendek",
+      "publisher": "Deepublish CV Budi Utama",
+      "city": "Yogyakarta",
+      "isbn": "978-634-01-0005-1",
+      "publicationYear": 2025
     }
   ],
-  "copyrights": []
+  "copyrights": [
+    {
+      "id": "copyright-ec00201851277",
+      "title": "Petunjuk untuk Guru Model Pembelajaran Teks Deskripsi Orimecatalis Presi",
+      "registrationNumber": "EC00201851277",
+      "registrationDate": "2018-10-24",
+      "documentType": "Surat Pencatatan Ciptaan"
+    },
+    {
+      "id": "copyright-ec00201851287",
+      "title": "Buku Model Orimecatalis Presi",
+      "registrationNumber": "EC00201851287",
+      "registrationDate": "2018-10-24",
+      "documentType": "Surat Pencatatan Ciptaan"
+    },
+    {
+      "id": "copyright-ec00201851288",
+      "title": "Buku Siswa Model Pembelajaran Teks Deskripsi Orimecatalis Presi",
+      "registrationNumber": "EC00201851288",
+      "registrationDate": "2018-10-24",
+      "documentType": "Surat Pencatatan Ciptaan"
+    }
+  ]
 }

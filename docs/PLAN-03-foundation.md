@@ -41,7 +41,7 @@ src/
   data/portfolio.json     data publik
   lib/academic-works.ts   urutan dan pemilihan lintas halaman
   types/portfolio.ts      hanya bila tipe lintas berkas dibutuhkan
-public/images/            foto yang disetujui
+public/novelti.webp       potret untuk pratinjau lokal
 ~~~
 
 Jangan membuat direktori kosong. Cek perubahan dari instalasi sebelum melanjutkan. Pisahkan masalah jaringan atau izin lingkungan dari kesalahan aplikasi. Catat versi Bun, hasil perintah, folder keluaran dan bukti akses langsung dalam laporan fondasi. Lanjutkan ke [Plan 04](PLAN-04-development.md) setelah pemeriksaan berhasil.

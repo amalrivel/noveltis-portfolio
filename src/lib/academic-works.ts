@@ -37,8 +37,7 @@ function assertValidEntries<T extends { id: string }>(
 /**
  * Validates required fields, unique IDs, and featured references at build time.
  */
-export function getValidatedPortfolio(): PortfolioData {
-  const data = rawPortfolio as PortfolioData;
+export function getValidatedPortfolio(data: PortfolioData = rawPortfolio): PortfolioData {
   const seenIds = new Set<string>();
 
   assertValidEntries("education", data.education, (item) => `${item.degree} ${item.institution}`, seenIds);
@@ -57,10 +56,23 @@ export function getValidatedPortfolio(): PortfolioData {
   registerWorkIds("books", data.books);
   registerWorkIds("copyrights", data.copyrights);
 
+  for (const { id, cvYear, publicationYear } of data.research) {
+    for (const [field, year] of Object.entries({ cvYear, publicationYear })) {
+      if (year != null && (!Number.isInteger(year) || year < 1000 || year > 9999)) {
+        throw new Error(`Invalid ${field} for "${id}". Expected a four-digit year.`);
+      }
+    }
+  }
+
+  const featuredIds = new Set<string>();
   for (const featuredId of data.featuredWorkIds) {
     if (!workIds.has(featuredId)) {
       throw new Error(`Featured work reference "${featuredId}" does not match any work entry.`);
     }
+    if (featuredIds.has(featuredId)) {
+      throw new Error(`Duplicate featured work reference "${featuredId}".`);
+    }
+    featuredIds.add(featuredId);
   }
 
   return data;
@@ -123,6 +135,7 @@ export function formatIndonesianDate(dateStr?: string | null): string {
     day: "numeric",
     month: "short",
     year: "numeric",
+    timeZone: "UTC",
   }).format(new Date(ts));
 }
 
@@ -155,8 +168,8 @@ export function getSortedTraining(entries: TrainingEntry[]): TrainingEntry[] {
 }
 
 export function getSortedResearch(entries: ResearchEntry[]): ResearchEntry[] {
-  // Keep activity year and publication year distinct; prefer activity year for chronological order.
-  return sortByNewest(entries, (item) => item.activityYear ?? item.publicationYear ?? null);
+  // The CV year governs archive order even if the publication appeared in a different year.
+  return sortByNewest(entries, (item) => item.cvYear ?? item.publicationYear ?? null);
 }
 
 export function getSortedBooks(entries: BookEntry[]): BookEntry[] {
@@ -179,8 +192,8 @@ export function getFeaturedWorks(data: PortfolioData): FeaturedWorkItem[] {
       category: "penelitian",
       categoryLabel: "Penelitian",
       title: item.title,
-      periodLabel: formatSingleYear(item.activityYear ?? item.publicationYear),
-      subtitle: item.note,
+      periodLabel: formatSingleYear(item.publicationYear ?? item.cvYear),
+      subtitle: item.venue ?? item.note,
     });
   }
 

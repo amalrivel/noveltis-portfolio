@@ -46,7 +46,9 @@ export default function HomePage() {
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
 
       <section className={cn(
@@ -75,7 +77,7 @@ export default function HomePage() {
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 md:mt-7">
             <Link
-              href="/karya"
+              href="/karya/"
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "min-h-11 gap-2 rounded-md text-base focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-ring",
@@ -88,7 +90,7 @@ export default function HomePage() {
               />
             </Link>
             <Link
-              href="/profil"
+              href="/profil/"
               className="entry-link inline-flex min-h-11 items-center font-medium"
             >
               Lihat profil
@@ -120,7 +122,7 @@ export default function HomePage() {
             <h2 id="karya-pilihan" className="section-title">Karya pilihan</h2>
           </CardTitle>
           <Link
-            href="/karya"
+            href="/karya/"
             className="entry-link inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium whitespace-nowrap sm:gap-2 sm:text-base"
           >
             Semua karya
@@ -141,7 +143,7 @@ export default function HomePage() {
                   </span>
                   <div>
                     <h3 className="entry-title">
-                      {/* Native fragment navigation updates :target even after visiting another category. */}
+                      {/* Native navigation gives the archive entry focus and activates :target. */}
                       <a
                         href={`/karya/#${work.id}`}
                         className="entry-link"
@@ -161,7 +163,7 @@ export default function HomePage() {
           ) : (
             <p className="text-muted-foreground">
               Daftar karya dapat ditelusuri pada halaman{" "}
-              <Link href="/karya" className="text-primary underline underline-offset-4">
+              <Link href="/karya/" className="text-primary underline underline-offset-4">
                 Penelitian &amp; Karya
               </Link>
               .

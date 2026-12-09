@@ -4,7 +4,7 @@
 
 - [x] Bangun layout bersama dengan bahasa id, tautan lewati navigasi, penanda halaman aktif, footer dan kontak bersyarat. (Bukti: `src/app/layout.tsx`, `src/components/layout/site-header.tsx`, `src/components/layout/site-nav.tsx`, `src/components/layout/site-footer.tsx`, `src/components/layout/copy-email-button.tsx`)
 - [x] Beranda menampilkan biografi singkat, kepakaran dan pilihan yang merujuk ID karya dari sumber data yang sama. (Bukti: `src/app/page.tsx` terhubung ke `src/data/portfolio.json` via `getFeaturedWorks`)
-- [x] Profil memuat pendidikan, karier dan pelatihan dari terbaru. Jelaskan jabatan tanpa mengasumsikan status aktif. (Bukti: `src/app/profil/page.tsx` dan `formatYearRange` yang menulis `Mulai <tahun>` bila `endYear` kosong dan `isCurrent` belum dikonfirmasi)
+- [x] Profil memuat jabatan akademik, enam jenjang pendidikan, karier dan pelatihan. Periode jabatan terbuka memakai tahun mulai dengan status menurut riwayat 2026. (Bukti: `src/app/profil/page.tsx`, `src/data/portfolio.json`, dan [Plan 05](PLAN-05-quality.md))
 - [x] Sediakan /karya#penelitian, /karya#buku dan /karya#hak-cipta. Urutkan tiap kategori dari terbaru, letakkan tahun belum diketahui di akhir. Tampilkan semua entri tanpa pagination. (Bukti: `src/app/karya/page.tsx` dan `sortByNewest` di `src/lib/academic-works.ts`)
 - [x] Buat metadata unik, tampilan responsif dan CSS cetak yang menyembunyikan kontrol serta menjaga keutuhan entri. (Bukti: metadata unik + `alternates.canonical` per halaman, `src/app/sitemap.ts`, JSON-LD `Person` di `/`, `print:hidden` dan `@media print` di `src/app/globals.css`)
 - [x] Ekstrak logika bersama ke src/lib, data ke src/data dan komponen shadcn ke src/components/ui. Ikuti AGENTS.md untuk komentar dan persetujuan. (Bukti: `src/lib/academic-works.ts`, `src/types/portfolio.ts`, `src/data/portfolio.json`, `src/components/ui/button.tsx`)
@@ -31,6 +31,20 @@ Ketiga URL dapat dibuka langsung, disegarkan dan dicetak. Perubahan satu entri d
 3. Tampilkan pilihan sesuai urutan editorial melalui ID stabil. Hindari membuat slug dari posisi array yang dapat berubah. Jika pilihan kosong, tetap sediakan tautan arsip.
 4. Pisahkan nilai tidak diketahui dari data yang disengketakan. Informasi yang ditahan tidak boleh masuk hasil build. Jangan tampilkan null, undefined atau tautan kosong.
 5. Untuk tautan eksternal gunakan alamat terverifikasi dengan protokol web yang aman. Jangan render HTML mentah dari data CV.
+
+## Konvensi Next.js App Router
+
+Rujuk panduan dalam `node_modules/next/dist/docs/app/` yang sesuai dengan versi proyek. Audit ini menggunakan Next.js 16.5.1.
+
+| Kebutuhan | Pola di proyek |
+|---|---|
+| Perpindahan halaman | Gunakan `Link` dari `next/link`. Tulis `/profil/` dan `/karya/` sesuai `trailingSlash: true` dan struktur direktori hasil ekspor. `SiteNav` memakai `usePathname` untuk menandai tujuan aktif dengan `aria-current="page"`. [Link](https://nextjs.org/docs/app/api-reference/components/link) · [trailingSlash](https://nextjs.org/docs/app/api-reference/config/next-config-js/trailingSlash) |
+| Lompat di halaman | Gunakan `<a href="#id">` untuk lewati navigasi, daftar isi, tautan entri, dan kembali ke atas. Beri elemen tujuan ID stabil dan `tabIndex={-1}` bila perlu menerima fokus. |
+| Lompat ke karya pilihan dari Beranda | Gunakan `<a href="/karya/#id">` sebagai pengecualian. Pada uji Next.js 16.5.1, `Link` menggulir ke ID, sementara fokus tetap di `body` dan CSS `:target` tidak aktif. Navigasi fragmen bawaan memfokuskan entri dan mengaktifkan sorotan. Uji ulang keduanya sebelum mengganti pola ini. [Link ke ID](https://nextjs.org/docs/app/api-reference/components/link#scrolling-to-an-id) |
+| Tautan eksternal dan email | Gunakan `<a>` untuk URL penerbit, profil luar situs, dan `mailto:`. Tautan web dari data harus lolos `getSafeExternalUrl`. Tautan yang membuka tab baru memakai `rel="noopener noreferrer"`. |
+| Markup dan metadata | Gunakan HTML semantik untuk isi halaman. Letakkan `<html lang="id">` dan `<body>` pada root layout, serta judul, deskripsi, dan canonical pada Metadata API. Halaman dan layout memakai Server Components secara default. Batasi `"use client"` pada bagian yang membutuhkan interaksi atau API browser. [Root layout](https://nextjs.org/docs/app/api-reference/file-conventions/layout#root-layout) · [Server dan Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components) |
+| Foto | Gunakan `Image` dari `next/image` dengan dimensi dan teks alternatif yang sesuai. Potret WebP disiapkan sebelum build dan dilayani langsung oleh ekspor statis melalui `images.unoptimized`. [Image](https://nextjs.org/docs/app/api-reference/components/image#unoptimized) |
+| Data terstruktur | Render `<script type="application/ld+json">` di halaman. Setelah `JSON.stringify`, ubah karakter `<` menjadi escape `\u003c` sebelum menyisipkan nilai ke HTML. [JSON-LD](https://nextjs.org/docs/app/guides/json-ld) |
 
 ## Review kode sebelum QA
 

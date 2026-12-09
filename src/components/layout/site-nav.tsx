@@ -8,16 +8,12 @@ import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { href: "/", label: "Beranda" },
-  { href: "/profil", label: "Profil" },
-  { href: "/karya", label: "Penelitian & Karya" },
+  { href: "/profil/", label: "Profil" },
+  { href: "/karya/", label: "Penelitian & Karya" },
 ] as const;
 
 function isRouteActive(pathname: string, href: string): boolean {
-  const normalizedPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
-  if (href === "/") {
-    return normalizedPath === "/";
-  }
-  return normalizedPath === href;
+  return pathname.replace(/\/+$/, "") === href.replace(/\/+$/, "");
 }
 
 export function SiteNav() {

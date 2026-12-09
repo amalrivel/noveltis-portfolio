@@ -17,6 +17,11 @@ export interface ProfileData {
   affiliation: string;
   shortBio: string;
   fullBio: string;
+  academicRank: string;
+  rankEffectiveDate: string;
+  occupation: string;
+  studyProgram: string;
+  concentration: string;
   expertise: ExpertiseItem[];
   photo?: ProfilePhoto | null;
 }
@@ -34,6 +39,8 @@ export interface EducationEntry {
   degree: string;
   institution: string;
   field?: string;
+  thesis?: string;
+  advisors?: string[];
   startYear?: number | null;
   endYear?: number | null;
 }
@@ -41,7 +48,7 @@ export interface EducationEntry {
 export interface CareerEntry {
   id: string;
   role: string;
-  institution: string;
+  institution?: string | null;
   startYear?: number | null;
   endYear?: number | null;
   isCurrent?: boolean;
@@ -58,8 +65,19 @@ export interface TrainingEntry {
 export interface ResearchEntry {
   id: string;
   title: string;
-  activityYear?: number | null;
+  cvYear?: number | null;
   publicationYear?: number | null;
+  publicationDate?: string;
+  venue?: string;
+  publisher?: string;
+  series?: string;
+  volume?: string;
+  issue?: string;
+  pages?: string;
+  issn?: string;
+  electronicIssn?: string;
+  printIssn?: string;
+  isbn?: string;
   doi?: string | null;
   url?: string | null;
   note?: string;
@@ -68,8 +86,11 @@ export interface ResearchEntry {
 export interface BookEntry {
   id: string;
   title: string;
+  authors?: string;
   publisher?: string | null;
+  city?: string;
   isbn?: string | null;
+  cvYear?: number;
   publicationYear?: number | null;
   url?: string | null;
   note?: string;
@@ -80,6 +101,7 @@ export interface CopyrightEntry {
   title: string;
   registrationNumber?: string | null;
   registrationDate?: string | null;
+  documentType?: string;
   url?: string | null;
 }
 

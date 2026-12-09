@@ -48,7 +48,7 @@ export default function KaryaPage() {
       <section>
         <h1 className="page-title">Penelitian &amp; Karya</h1>
         <p className="mt-4 max-w-[68ch] text-[1.0625rem] leading-relaxed md:text-lg">
-          Daftar disusun dari terbaru per kategori dengan mempertahankan judul asli. Entri tanpa tahun terkonfirmasi diletakkan di bagian akhir kategori.
+          Arsip ini memuat pengalaman penelitian, buku, dan pencatatan hak cipta. Tahun pada kolom penelitian mengikuti catatan CV. Rincian penerbitan dicantumkan jika tersedia.
         </p>
 
         <nav
@@ -61,7 +61,7 @@ export default function KaryaPage() {
           <ul className="flex flex-wrap gap-x-4">
             {archiveSections.map(({ id, label, count }) => (
               <li key={id}>
-                <a href={`#${id}`} className="entry-link inline-flex min-h-11 items-center font-medium">
+                <a href={`#${id}`} className="entry-link inline-flex min-h-11 min-w-11 items-center justify-center font-medium">
                   {label}
                   {count === 0 ? <span className="ml-1 text-sm font-normal text-muted-foreground"> (belum ada)</span> : null}
                 </a>
@@ -77,23 +77,34 @@ export default function KaryaPage() {
           <ul className="entry-list">
             {research.map((item) => {
               const safeUrl = getSafeExternalUrl(item.url);
-              const yearMeta = [
-                item.activityYear ? `Tahun kegiatan: ${item.activityYear}` : null,
-                item.publicationYear ? `Terbit: ${item.publicationYear}` : null,
+              const publicationDetails = [
+                item.venue,
+                item.publisher,
+                item.series,
+                item.volume ? `Vol. ${item.volume}` : null,
+                item.issue ? `No. ${item.issue}` : null,
+                item.pages ? `hlm. ${item.pages}` : null,
+                item.publicationDate || item.publicationYear
+                  ? `Terbit ${item.publicationDate ? formatIndonesianDate(item.publicationDate) : item.publicationYear}`
+                  : null,
+              ].filter(Boolean).join(" · ");
+              const identifiers = [
+                item.issn ? `ISSN ${item.issn}` : null,
+                item.electronicIssn ? `e-ISSN ${item.electronicIssn}` : null,
+                item.printIssn ? `p-ISSN ${item.printIssn}` : null,
+                item.isbn ? `ISBN ${item.isbn}` : null,
                 item.doi ? `DOI: ${item.doi}` : null,
-                item.note ?? null,
-              ]
-                .filter(Boolean)
-                .join(" · ");
+              ].filter(Boolean).join(" · ");
 
               return (
                 <li
                   key={item.id}
                   id={item.id}
                   className="entry-row scroll-mt-8"
+                  tabIndex={-1}
                 >
                   <span className="entry-meta">
-                    {formatSingleYear(item.activityYear ?? item.publicationYear)}
+                    {formatSingleYear(item.cvYear ?? item.publicationYear)}
                   </span>
                   <div>
                     <h3 className="entry-title">
@@ -110,11 +121,11 @@ export default function KaryaPage() {
                         item.title
                       )}
                     </h3>
-                    {yearMeta ? (
-                      <p className="mt-1 text-sm text-muted-foreground md:text-base">
-                        {yearMeta}
+                    {[publicationDetails, identifiers, item.note].filter(Boolean).map((detail) => (
+                      <p key={detail} className="mt-1 text-sm wrap-anywhere text-muted-foreground md:text-base">
+                        {detail}
                       </p>
-                    ) : null}
+                    ))}
                   </div>
                 </li>
               );
@@ -135,8 +146,9 @@ export default function KaryaPage() {
             {books.map((item) => {
               const safeUrl = getSafeExternalUrl(item.url);
               const details = [
-                item.publisher ?? null,
+                [item.publisher, item.city].filter(Boolean).join(", "),
                 item.isbn ? `ISBN ${item.isbn}` : null,
+                item.cvYear && item.cvYear !== item.publicationYear ? `Tahun dalam CV ${item.cvYear}` : null,
                 item.note ?? null,
               ]
                 .filter(Boolean)
@@ -167,13 +179,16 @@ export default function KaryaPage() {
                         item.title
                       )}
                     </h3>
+                    {item.authors ? (
+                      <p className="mt-1 text-sm text-muted-foreground md:text-base">{item.authors}</p>
+                    ) : null}
                     {details ? (
                       <p className="mt-1 text-sm text-muted-foreground md:text-base">
                         {details}
                       </p>
                     ) : null}
                     <a
-                      href={`/karya/#${item.id}`}
+                      href={`#${item.id}`}
                       aria-label={`Tautan entri: ${item.title}`}
                       className="entry-link inline-flex min-h-11 items-center text-sm print:hidden"
                     >
@@ -222,9 +237,12 @@ export default function KaryaPage() {
                         item.title
                       )}
                     </h3>
-                    {item.registrationNumber ? (
+                    {item.documentType || item.registrationNumber ? (
                       <p className="mt-1 text-sm text-muted-foreground md:text-base">
-                        Nomor pencatatan: {item.registrationNumber}
+                        {[
+                          item.documentType,
+                          item.registrationNumber ? `Nomor pencatatan ${item.registrationNumber}` : null,
+                        ].filter(Boolean).join(" · ")}
                       </p>
                     ) : null}
                   </div>
