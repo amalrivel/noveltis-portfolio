@@ -112,6 +112,19 @@
     text-wrap: balance;
   }
 
+  .home-section {
+    @apply mt-10 grid gap-4 border-t border-border pt-6 md:mt-14 md:grid-cols-[minmax(0,15.5rem)_minmax(0,1fr)] md:gap-10 md:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)];
+  }
+
+  .article-body {
+    @apply space-y-5 leading-relaxed;
+    :is(h2, h3, h4) { @apply mt-8 text-2xl leading-snug font-semibold; }
+    a { @apply text-primary underline underline-offset-4; }
+    ul { @apply list-disc pl-6; }
+    ol { @apply list-decimal pl-6; }
+    blockquote { @apply border-l-2 border-primary pl-5 font-serif text-xl italic; }
+  }
+
   .entry-list {
     @apply mt-4 divide-y divide-border border-y border-border;
   }

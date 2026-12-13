@@ -26,14 +26,6 @@ export interface ProfileData {
   photo?: ProfilePhoto | null;
 }
 
-export interface ContactData {
-  email?: string | null;
-  academicLinks?: Array<{
-    label: string;
-    url: string;
-  }>;
-}
-
 export interface EducationEntry {
   id: string;
   degree: string;
@@ -107,7 +99,6 @@ export interface CopyrightEntry {
 
 export interface PortfolioData {
   profile: ProfileData;
-  contact: ContactData;
   featuredWorkIds: string[];
   education: EducationEntry[];
   career: CareerEntry[];

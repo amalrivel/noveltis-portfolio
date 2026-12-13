@@ -1,5 +1,7 @@
 # Plan 03 — Fondasi teknis
 
+> **Arsip Desember 2026.** Dokumen ini merekam rencana dan hasil saat itu. Untuk pekerjaan baru, lihat [arah produk](../../PRODUCT.md) dan [status terkini](../STATUS.md).
+
 [PRD dan urutan kerja](PRD.md)
 
 - [x] Baca AGENTS.md dan panduan lokal Next.js tentang App Router, metadata serta static export. (Bukti: `node_modules/next/dist/docs/app/guides/static-exports.md` dan `partialPrefetching.md`)

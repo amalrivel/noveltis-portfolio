@@ -1,4 +1,4 @@
-# Dr. Novelti, M.Hum. · Konteks produk
+# Portofolio Dr. Novelti, M.Hum.
 
 <!-- impeccable:product-schema 1 -->
 
@@ -6,61 +6,28 @@
 
 web
 
-**Tujuan utama** — Membantu pengunjung menelusuri rekam akademik seorang dosen Bahasa Indonesia di Sumatera Barat. Website berfungsi sebagai rujukan pribadi yang dapat dibagikan dan dicetak. Informasi kelembagaan tetap mengikuti sumber resmi yang bersangkutan.
+## Tujuan
 
-## Prioritas pengunjung
+Situs ini memperkenalkan Dr. Novelti sebagai dosen Bahasa Indonesia di Sumatera Barat. Pengunjung perlu bisa menjelaskan siapa beliau, bidang yang beliau tekuni, dan alasan untuk menghubungi beliau setelah membaca Beranda. Pengalaman mengajar, perjalanan karier, dan karya mendukung gambaran tersebut.
 
-1. Peneliti dan mahasiswa memerlukan judul yang tepat, tahun yang jelas dan jalur singkat ke karya.
-2. Institusi memerlukan identitas, bidang keahlian dan periode jabatan yang mudah diperiksa.
-3. Penyelenggara acara memerlukan jalur kontak profesional yang sudah diizinkan.
-4. Pembaca umum memerlukan pengantar singkat sebelum melihat kronologi lengkap.
+Bagi Amal, proyek ini juga menjadi tempat belajar membangun dan memelihara situs, termasuk mengelola tulisan melalui CMS.
 
-Arsip karya menjadi prioritas utama. Riwayat pendidikan dan karier memberi konteks pendukung bagi pembaca yang ingin memeriksa rekam akademik.
+## Pengunjung dan isi
 
-## Posisi produk
+- **Beranda** memperkenalkan Dr. Novelti lewat potret, peran, afiliasi, biografi singkat, dan karya pilihan.
+- **Profil** membantu calon mitra dan institusi mengenal pendidikan, pengalaman profesional, serta perjalanan kepemimpinan beliau.
+- **Penelitian & Karya** membantu mahasiswa dan akademisi menemukan penelitian, buku, dan hak cipta. Pembaca dapat membagikan tautan langsung ke entri atau mencetaknya.
+- **Tulisan** memuat artikel dan pemikiran Dr. Novelti. Beranda menampilkan hingga tiga tulisan terbaru yang sudah terbit.
+- **Kontak** di Beranda menyediakan email profesional dan tautan LinkedIn, Google Scholar, serta SINTA tanpa formulir. Menu Kontak muncul setelah ada kanal yang diisi.
 
-Rujukan akademik pribadi Dr. Novelti, M.Hum. yang menghubungkan rekam karier dengan arsip penelitian, buku, dan pencatatan hak cipta. Setiap entri mempertahankan judul asli dan mencantumkan rincian rujukan yang sudah diverifikasi jika tersedia.
+## Pengelolaan
 
-## Konteks penggunaan
+Amal mengelola situs sebagai administrator. Ibu dapat menulis dan menerbitkan artikel sebagai penulis. Payload CMS terintegrasi dengan Next.js dan menggunakan SQLite lokal untuk tulisan, informasi media, akun, dan kontak. Utamakan hosting tanpa biaya dengan penyimpanan persisten.
 
-- Pembaca menggunakan Beranda untuk mengenali bidang kepakaran dan membuka karya pilihan. Dari Penelitian & Karya, pembaca dapat melompat ke kategori dan membagikan tautan langsung.
-- Institusi menggunakan Profil untuk memeriksa pendidikan dan periode jabatan. Pengunjung juga dapat menggunakan versi cetak untuk menyimpan bahan rujukan.
-- Pengelola meninjau sumber, memperbarui data lokal yang sudah dikurasi, lalu membangun ulang situs. Alur verifikasi dan persetujuan tercatat di [Plan 01](docs/PLAN-01-content.md) dan [Plan 06](docs/PLAN-06-launch.md).
+## Sumber dan gaya bahasa
 
-## Kemampuan dan batasan
+Gunakan bahasa Indonesia yang profesional dan mudah dipahami. Tulis biografi dalam orang ketiga. Tunjukkan keahlian melalui pengalaman dan karya konkret.
 
-- Situs web statis berbahasa Indonesia dengan tiga halaman, Beranda, Profil, dan Penelitian & Karya. Konten serta navigasi inti harus dapat digunakan tanpa JavaScript.
-- Kontak profesional dan aset identitas hanya boleh dipublikasikan setelah persetujuan pemilik konten. Persetujuan rilis dan alamat kontak publik masih terbuka.
+CV yang sudah dikonfirmasi menjadi acuan utama [data akademik](src/data/portfolio.json). Gunakan sumber tambahan bila ada informasi yang perlu dilengkapi atau diperjelas. Pertahankan judul asli, bedakan tahun kegiatan dari tahun terbit, dan hindari menyebut semua penelitian sebagai publikasi.
 
-## Bukti yang tersedia
-
-- [Data portofolio](src/data/portfolio.json) menyediakan materi pratinjau untuk identitas, pendidikan, karier, karya, dan potret. [Plan 01](docs/PLAN-01-content.md) mencatat hasil kurasi serta rujukan bibliografi yang belum sepenuhnya dimasukkan ke data situs.
-- [Plan 05](docs/PLAN-05-quality.md) menyimpan hasil pengujian teknis. Uji dengan pembaca sasaran dan audit rilis masih terbuka.
-
-## Prinsip produk
-
-1. Beri pembaca jalur singkat dari Beranda ke kategori dan entri yang dapat dirujuk.
-2. Bedakan tahun kegiatan, tahun terbit, dan periode jabatan agar pembaca dapat mengutipnya dengan tepat.
-3. Gunakan satu sumber data untuk karya pilihan dan arsip agar judul dan metadata tetap konsisten.
-4. Tampilkan hanya data yang didukung sumber dan diizinkan untuk publikasi.
-
-## Aksesibilitas dan inklusi
-
-Targetkan WCAG 2.2 tingkat AA. Pastikan semua tujuan navigasi dapat dibuka melalui keyboard, fokus terlihat, halaman aktif dapat dikenali, dan tautan langsung membawa pembaca ke entri yang tepat.
-
-## Prinsip editorial
-
-- Tulis dalam bahasa Indonesia formal yang mudah dipahami. Gunakan orang ketiga secara konsisten pada biografi.
-- Dahulukan fakta yang membantu pembaca. Hindari pujian tanpa bukti, jumlah sitasi tanpa sumber dan klaim bahwa semua penelitian telah terbit.
-- Pertahankan gelar, ejaan nama dan judul karya. Jelaskan singkatan di dalam narasi jika perlu. Jangan menerjemahkan judul untuk menggantikan judul asli.
-- Gunakan rentang tahun untuk periode yang pasti. Gunakan “Mulai 2021” jika hanya awal jabatan yang diketahui. Gunakan “sekarang” hanya setelah konfirmasi.
-- Konten yang belum siap dapat disembunyikan tanpa menyisakan tombol mati atau ruang kosong.
-- Jangan menjadikan situs sebagai direktori data pribadi. Simpan bukti persetujuan dan dokumen sumber di luar repo publik.
-
-## Pembagian keputusan
-
-Ibu menentukan kebenaran fakta, pilihan karya, izin foto dan alamat yang dipublikasikan. Pengelola mengurus implementasi, domain dan perubahan data. Pembuatan komponen mandiri dari awal memerlukan konfirmasi pengguna. Persetujuan desain tidak mencakup publikasi.
-
-## Cara menggunakan dokumen
-
-Mulai dari [PRD](docs/PRD.md) untuk target dan ruang lingkup, [Plan 01](docs/PLAN-01-content.md) untuk sesi bersama Ibu, [DESIGN.md](DESIGN.md) untuk rancangan dan [AGENTS.md](AGENTS.md) untuk aturan kode. Apabila keputusan berubah, perbarui dokumen yang memiliki keputusan tersebut dan rujuk dari dokumen lain.
+Simpan CV mentah dan data pribadi di luar repo. Persetujuan data CV terpisah dari izin publikasi situs, foto, dan kontak.

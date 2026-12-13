@@ -1,5 +1,7 @@
 # Plan 04 — Implementasi halaman
 
+> **Arsip Desember 2026.** Dokumen ini merekam rencana dan hasil saat itu. Untuk pekerjaan baru, lihat [arah produk](../../PRODUCT.md) dan [status terkini](../STATUS.md).
+
 [PRD dan urutan kerja](PRD.md)
 
 - [x] Bangun layout bersama dengan bahasa id, tautan lewati navigasi, penanda halaman aktif, footer dan kontak bersyarat. (Bukti: `src/app/layout.tsx`, `src/components/layout/site-header.tsx`, `src/components/layout/site-nav.tsx`, `src/components/layout/site-footer.tsx`, `src/components/layout/copy-email-button.tsx`)

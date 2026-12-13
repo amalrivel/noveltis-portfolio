@@ -10,13 +10,16 @@ const NAV_ITEMS = [
   { href: "/", label: "Beranda" },
   { href: "/profil/", label: "Profil" },
   { href: "/karya/", label: "Penelitian & Karya" },
+  { href: "/tulisan/", label: "Tulisan" },
 ] as const;
 
 function isRouteActive(pathname: string, href: string): boolean {
+  if (href === "/tulisan/" && pathname.startsWith(href)) return true;
   return pathname.replace(/\/+$/, "") === href.replace(/\/+$/, "");
 }
 
-export function SiteNav() {
+export function SiteNav({ showContact }: { showContact: boolean }) {
+  const items = showContact ? [...NAV_ITEMS, { href: "/#kontak", label: "Kontak" }] : NAV_ITEMS;
   const pathname = usePathname() ?? "/";
   const mobileMenu = useRef<HTMLDetailsElement>(null);
   const menuTrigger = useRef<HTMLElement>(null);
@@ -46,30 +49,39 @@ export function SiteNav() {
     menu.open = false;
   }
 
+  function renderItems(mobile: boolean) {
+    return items.map(({ href, label }) => {
+      const active = isRouteActive(pathname, href);
+      const className = mobile
+        ? cn("flex min-h-11 items-center rounded-md px-3 text-base motion-safe:transition-colors",
+            active ? "bg-card font-semibold text-primary underline underline-offset-4" : "hover:bg-card hover:text-primary")
+        : cn("inline-flex min-h-11 items-center border-b-2 text-base motion-safe:transition-colors",
+            active ? "border-primary font-semibold text-primary" : "border-transparent hover:text-primary");
+
+      // Native fragment navigation focuses the target even when arriving from another route.
+      if (href === "/#kontak") {
+        return (
+          <a key={href} href={href} className={className} onClick={closeMobileMenu}>
+            {label}
+          </a>
+        );
+      }
+      return (
+        <Link key={href} href={href} className={className} aria-current={active ? "page" : undefined}
+          onNavigate={closeMobileMenu}>
+          {label}
+        </Link>
+      );
+    });
+  }
+
   return (
     <>
       <nav
         className="hidden items-center gap-x-6 md:flex"
         aria-label="Navigasi utama"
       >
-        {NAV_ITEMS.map((item) => {
-          const active = isRouteActive(pathname, item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "inline-flex min-h-11 items-center border-b-2 text-base transition-colors motion-reduce:transition-none",
-                active
-                  ? "border-primary font-semibold text-primary"
-                  : "border-transparent text-foreground hover:text-primary"
-              )}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
+        {renderItems(false)}
       </nav>
 
       <details
@@ -96,25 +108,7 @@ export function SiteNav() {
           aria-label="Navigasi utama"
           className="mt-3 grid gap-1 border-t border-border pt-2 pb-1"
         >
-          {NAV_ITEMS.map((item) => {
-            const active = isRouteActive(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                onNavigate={closeMobileMenu}
-                className={cn(
-                  "flex min-h-11 items-center rounded-md px-3 text-base motion-safe:transition-colors",
-                  active
-                    ? "bg-card font-semibold text-primary underline underline-offset-4"
-                    : "text-foreground hover:bg-card hover:text-primary",
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+          {renderItems(true)}
         </nav>
       </details>
     </>

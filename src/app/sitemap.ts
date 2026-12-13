@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
 
-export const dynamic = "force-static";
+import { getPosts } from "@/lib/cms";
+
+export const dynamic = "force-dynamic";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://novelti.example").replace(/\/+$/, "");
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPosts();
   return [
     {
       url: `${siteUrl}/`,
@@ -21,5 +24,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    { url: `${siteUrl}/tulisan/` },
+    ...posts.map((post) => ({
+      url: `${siteUrl}/tulisan/${post.slug}/`,
+      lastModified: post.updatedAt,
+    })),
   ];
 }

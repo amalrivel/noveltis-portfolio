@@ -1,11 +1,9 @@
-# Serah terima proyek · 9 Desember 2026
+# Status proyek · 13 Desember 2026
 
-**Posisi saat ini** — [Plan 02](PLAN-02-design.md) telah diterapkan dan diperiksa pada ketiga halaman. Kolom tahun desktop mengikuti spesifikasi, target sentuh daftar isi berukuran minimal 44 × 44 px, dan tata letak cetak A4 menjaga entri tetap utuh. Enam tangkapan layar akhir dan dua pratinjau PDF tersedia pada lampiran lokal tinjauan. [Plan 01](PLAN-01-content.md) tetap menjadi rujukan data dan sumber akademik.
+**Sudah tersedia** — [Payload dan SQLite lokal](../README.md) mengelola Kontak, Tulisan, Media dan Pengguna. Data akademik tetap di JSON. Situs perlu server Next.js. Ekspor statis lama tidak berlaku.
 
-**Terverifikasi** — Lint sumber, TypeScript, tiga uji data, dan ekspor statis lulus. Chromium memeriksa reflow 320/390/1440 px, menu dan fokus, jalur dua langkah ke Buku, periode rektor, varian foto/email/tahun, serta cetak Profil tiga halaman dan Karya empat halaman. Konfigurasi worker untuk build lokal dan data contoh sementara sudah dipulihkan. [Bukti pengujian](PLAN-05-quality.md#catatan-pengujian)
+**Terverifikasi** — Lint sumber, TypeScript, tiga uji akademik, uji CMS dan build lulus. Build lokal memakai `NEXT_LOCAL_WORKERS=1` karena koneksi Turbopack diblokir. Chrome memeriksa draf, artikel, gambar, sitemap dan fokus Kontak pada 320/390/768/1440 px.
 
-**Audit Next.js 16.5.1** — URL antarrute mengikuti format kanonis dengan `Link`. Tautan fragmen bawaan mempertahankan fokus dan sorotan entri. Serialisasi JSON-LD mengikuti panduan Next.js. Pengecualian fragmen dan pola markup dicatat di [Plan 04](PLAN-04-development.md#konvensi-nextjs-app-router) dan diuji di [Plan 05](PLAN-05-quality.md).
+**Akun pertama** — Patch Bun untuk `@payloadcms/next@3.96.0` mencegah permintaan `form-state` mendahului cookie login. Uji Chrome di SQLite sementara lulus tanpa 401 meski respons ditunda. Konfirmasi sandi salah dan pendaftaran kedua ditolak. Uji ulang kebutuhan patch saat memperbarui Payload.
 
-**Masih terbuka** — Pengelola mengumpulkan hasil uji pembaca dan persetujuan desain desktop serta ponsel. Pemilik konten meninjau narasi, karya pilihan, potret, kontak, dan izin publikasi. Uji pembaca layar, Lighthouse dan hosting masih terbuka. [Pertanyaan verifikasi konten](PLAN-01-content.md#laporan-verifikasi-dan-pertanyaan-terbuka)
-
-**Langkah berikutnya** — Gunakan lampiran tinjauan untuk persetujuan desain dan jalankan skenario pembaca di [Plan 02](PLAN-02-design.md#review-desain). Lanjutkan QA rilis di [Plan 05](PLAN-05-quality.md).
+**Berikutnya** — Amal membuat administrator pertama, menambahkan Ibu sebagai Penulis, lalu mengisi kontak yang disetujui. Sebelum rilis, tinjau izin isi dan foto, pengiriman email, hosting gratis dengan penyimpanan persisten, uji pembaca, pembaca layar dan Lighthouse.

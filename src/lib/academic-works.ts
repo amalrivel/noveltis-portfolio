@@ -35,7 +35,7 @@ function assertValidEntries<T extends { id: string }>(
 }
 
 /**
- * Validates required fields, unique IDs, and featured references at build time.
+ * Validate the shared academic data before a page reads it.
  */
 export function getValidatedPortfolio(data: PortfolioData = rawPortfolio): PortfolioData {
   const seenIds = new Set<string>();

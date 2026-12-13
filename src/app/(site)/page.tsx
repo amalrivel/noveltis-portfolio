@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { CopyEmailButton } from "@/components/layout/copy-email-button";
+import { getContact, getPosts } from "@/lib/cms";
 import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
@@ -21,9 +23,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
   const data = getValidatedPortfolio();
-  const { profile, contact } = data;
+  const { profile } = data;
+  const [contact, posts] = await Promise.all([getContact(), getPosts(3)]);
   const featuredWorks = getFeaturedWorks(data);
 
   const personJsonLd = {
@@ -35,7 +38,7 @@ export default function HomePage() {
       "@type": "Organization",
       name: profile.affiliation,
     },
-    ...(contact.email ? { email: `mailto:${contact.email}` } : {}),
+    ...(contact?.email ? { email: `mailto:${contact.email}` } : {}),
   };
 
   return (
@@ -104,12 +107,12 @@ export default function HomePage() {
             alt={profile.photo.alt}
             width={profile.photo.width}
             height={profile.photo.height}
-            className="col-start-2 row-span-2 row-start-1 aspect-[4/5] w-[clamp(5rem,23vw,8.5rem)] self-center rounded-xl border border-border object-cover md:row-span-3 md:w-full"
+            className="col-start-2 row-span-2 row-start-1 aspect-4/5 w-[clamp(5rem,23vw,8.5rem)] self-center rounded-xl border border-border object-cover md:row-span-3 md:w-full"
           />
         ) : (
           <div
             aria-hidden="true"
-            className="relative col-start-1 row-start-2 mt-3 grid size-11 place-items-center rounded-lg border border-border bg-card font-serif text-[1.75rem] leading-none text-primary italic md:col-start-2 md:row-span-3 md:row-start-1 md:mt-0 md:aspect-[4/5] md:h-auto md:w-full md:self-center md:rounded-xl md:text-[6.5rem] lg:text-[7.5rem] md:before:absolute md:before:inset-3 md:before:rounded-lg md:before:border md:before:border-primary/25"
+            className="relative col-start-1 row-start-2 mt-3 grid size-11 place-items-center rounded-lg border border-border bg-card font-serif text-[1.75rem] leading-none text-primary italic md:col-start-2 md:row-span-3 md:row-start-1 md:mt-0 md:aspect-4/5 md:h-auto md:w-full md:self-center md:rounded-xl md:text-[6.5rem] lg:text-[7.5rem] md:before:absolute md:before:inset-3 md:before:rounded-lg md:before:border md:before:border-primary/25"
           >
             N
           </div>
@@ -172,7 +175,7 @@ export default function HomePage() {
         </CardContent>
       </Card>
 
-      <section className="mt-10 grid gap-4 border-t border-border pt-6 md:mt-14 md:grid-cols-[minmax(0,15.5rem)_minmax(0,1fr)] md:gap-10 md:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)]">
+      <section className="home-section">
         <h2 className="section-title">Bidang kepakaran</h2>
         <ul className="divide-y divide-border">
           {profile.expertise.map((item) => (
@@ -187,6 +190,53 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+      {posts.length > 0 && (
+        <section className="home-section">
+          <h2 className="section-title">Tulisan terbaru</h2>
+          <div>
+            <ul className="divide-y divide-border">
+              {posts.map((post) => (
+                <li key={post.id} className="entry-title py-3 first:pt-0">
+                  <Link className="entry-link" href={`/tulisan/${post.slug}/`}>{post.title}</Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/tulisan/" className="entry-link inline-flex min-h-11 items-center gap-2">
+              Semua tulisan <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {contact && (
+        <section id="kontak" tabIndex={-1} className="home-section scroll-mt-6">
+          <h2 className="section-title">Kontak</h2>
+          <div className="min-w-0">
+            {contact.email && (
+              <>
+                <p className="text-lg">Untuk undangan atau kerja sama akademik, hubungi Dr. Novelti melalui email.</p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <a href={`mailto:${contact.email}`} className="entry-link inline-flex min-h-11 items-center text-lg font-semibold wrap-anywhere">
+                    {contact.email}
+                  </a>
+                  <CopyEmailButton email={contact.email} />
+                </div>
+              </>
+            )}
+            {contact.links.length > 0 && (
+              <ul className="flex flex-wrap gap-x-6" aria-label="Profil profesional">
+                {contact.links.map(({ label, url }) => (
+                  <li key={label}>
+                    <a href={url} className="entry-link inline-flex min-h-11 items-center gap-1">
+                      {label} <ArrowUpRight aria-hidden="true" className="size-4" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

@@ -28,7 +28,7 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
       size="sm"
       onClick={handleCopy}
       aria-label={copied ? "Alamat email tersalin" : "Salin alamat email"}
-      className="print:hidden"
+      className="min-h-11 print:hidden"
     >
       {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
       <span>{copied ? "Tersalin" : "Salin email"}</span>
