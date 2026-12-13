@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portofolio Dr. Novelti, M.Hum.
 
-## Getting Started
+Next.js menyajikan [situs](src/app/%28site%29) dan [dashboard Payload](src/app/%28payload%29) dalam satu aplikasi. Halaman publik membaca konten melalui Local API dengan hak akses pengunjung.
 
-First, run the development server:
+## Mulai di komputer lokal
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Gunakan Node.js dan Bun. Versi yang diuji adalah Node 26.13.1 dan Bun 1.4.5. Jalankan `bun install`. Jika belum ada `PAYLOAD_SECRET` di `.env`, buat berkas baru dengan perintah berikut. Opsi `wx` mencegah penimpaan.
+
+```sh
+node -e "require('fs').writeFileSync('.env','PAYLOAD_SECRET='+require('crypto').randomBytes(32).toString('hex')+'\n',{flag:'wx'})"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Jalankan `bun run dev` untuk menyiapkan SQLite. Buka [situs](http://127.0.0.1:3000/) dan [dashboard](http://127.0.0.1:3000/admin/) sesuai port terminal. Buat akun pertama sebagai administrator sebelum membuka akses ke jaringan.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mengelola isi
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Pengguna** — Amal membuat akun Ibu dengan peran Penulis. Penulis dapat menyunting dan menerbitkan tulisan serta mengunggah gambar. Hanya administrator dapat menghapus entri dan mengatur pengguna atau kontak.
+- **Kontak** — Simpan email profesional dan URL profil yang disetujui. Kanal kosong disembunyikan.
+- **Tulisan** — Simpan draf atau publikasikan agar tulisan muncul di situs. Gambar Media dapat diakses publik sejak diunggah, termasuk sampul draf.
+- **Data akademik** — Sunting [portfolio.json](src/data/portfolio.json). Pertahankan ID dan atur pilihan Beranda lewat `featuredWorkIds`.
 
-## Learn More
+Cadangkan `portfolio.db` saat aplikasi berhenti, folder `media/` dan rahasia lokal secara privat. Hosting memerlukan penyimpanan persisten. Pengiriman email pemulihan akun belum dikonfigurasi.
 
-To learn more about Next.js, take a look at the following resources:
+## Pemeriksaan
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`bun run lint src` · `bunx tsc --noEmit` · `bun test` · `bun run test:cms` (SQLite sementara) · `bun run build`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Setelah mengubah [konfigurasi CMS](src/payload.config.ts), jalankan `bun run payload generate:types` dan `bun run payload generate:importmap`.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Arah produk](PRODUCT.md) · [Desain](DESIGN.md) · [Status](docs/STATUS.md) · [Panduan agent](AGENTS.md) · [Arsip](docs/archive/) · [Sumber bibliografi](docs/archive/PLAN-01-content.md#bukti-bibliografi)

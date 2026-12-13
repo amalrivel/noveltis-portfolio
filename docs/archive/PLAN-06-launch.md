@@ -1,5 +1,7 @@
 # Plan 06 — Peluncuran dan pemeliharaan
 
+> **Arsip Desember 2026.** Dokumen ini merekam rencana dan hasil saat itu. Untuk pekerjaan baru, lihat [arah produk](../../PRODUCT.md) dan [status terkini](../STATUS.md).
+
 [PRD dan urutan kerja](PRD.md)
 
 - [ ] Buat preview terbatas di Vercel. Pastikan akses dilindungi karena noindex saja tidak mencegah orang membuka URL.

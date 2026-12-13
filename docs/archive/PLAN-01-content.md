@@ -1,6 +1,8 @@
 # Plan 01 — Kurasi konten
 
-[PRD](PRD.md) · [Data terkurasi](../src/data/portfolio.json) · [Plan 02](PLAN-02-design.md)
+> **Arsip Desember 2026.** Dokumen ini merekam rencana dan hasil saat itu. Untuk pekerjaan baru, lihat [arah produk](../../PRODUCT.md) dan [status terkini](../STATUS.md).
+
+[PRD](PRD.md) · [Data terkurasi](../../src/data/portfolio.json) · [Plan 02](PLAN-02-design.md)
 
 ## Hasil · 9 Desember 2026
 

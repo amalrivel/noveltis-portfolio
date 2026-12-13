@@ -1,5 +1,7 @@
 # Plan 05 — Pengujian
 
+> **Arsip Desember 2026.** Dokumen ini merekam rencana dan hasil saat itu. Untuk pekerjaan baru, lihat [arah produk](../../PRODUCT.md) dan [status terkini](../STATUS.md).
+
 [PRD dan urutan kerja](PRD.md)
 
 Catat tanggal, versi build, hasil aktual dan temuan untuk setiap pemeriksaan.

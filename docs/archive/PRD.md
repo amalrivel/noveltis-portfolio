@@ -1,5 +1,7 @@
 # PRD & Development Roadmap v1.2 — Dr. Novelti, M.Hum.
 
+> **Arsip Desember 2026.** Dokumen ini merekam rencana dan hasil saat itu. Untuk pekerjaan baru, lihat [arah produk](../../PRODUCT.md) dan [status terkini](../STATUS.md).
+
 | Informasi | Keterangan |
 |---|---|
 | Revisi dokumen | 9 Desember 2026 · v1.2 |
@@ -65,22 +67,22 @@ Jumlah tersebut adalah dasar rekonsiliasi dengan CV. Jumlah publik mengikuti has
 
 ### Desain dan struktur proyek
 
-Gunakan satu tema editorial akademik dengan latar kertas hangat, aksen marun, Source Serif 4 untuk judul dan Source Sans 3 untuk isi. Gunakan token semantik Tailwind, pertahankan fokus keyboard dan hormati preferensi pengurangan gerak. Spesifikasi warna, ukuran, tata letak dan cetak ada di [DESIGN.md](../DESIGN.md).
+Gunakan satu tema editorial akademik dengan latar kertas hangat, aksen marun, Source Serif 4 untuk judul dan Source Sans 3 untuk isi. Gunakan token semantik Tailwind, pertahankan fokus keyboard dan hormati preferensi pengurangan gerak. Spesifikasi warna, ukuran, tata letak dan cetak ada di [DESIGN.md](../../DESIGN.md).
 
-Pengelola memperbarui [data portofolio](../src/data/portfolio.json) untuk mengubah konten. Halaman dan metadata berada di `src/app`, navigasi bersama di `src/components/layout`, komponen shadcn/ui di `src/components/ui`, tipe konten di `src/types`, dan logika pemilihan serta pengurutan karya di `src/lib`. Potret pratinjau tersimpan sebagai `public/novelti.webp`.
+Pengelola memperbarui [data portofolio](../../src/data/portfolio.json) untuk mengubah konten. Halaman dan metadata berada di `src/app`, navigasi bersama di `src/components/layout`, komponen shadcn/ui di `src/components/ui`, tipe konten di `src/types`, dan logika pemilihan serta pengurutan karya di `src/lib`. Potret pratinjau tersimpan sebagai `public/novelti.webp`.
 
 ### Aturan pengembangan
 
 1. Baca PRD, rencana tahap terkait, dan panduan versi Next.js yang terpasang sebelum mengubah kode.
 2. Periksa komponen lokal, lalu registry resmi shadcn/ui dan contohnya melalui MCP. Gunakan kembali, adaptasi, atau kombinasikan komponen yang sesuai. HTML semantik dan komposisi halaman diperbolehkan. Sebelum membuat komponen UI mandiri dari awal, jelaskan fungsi, alternatif dan biaya pemeliharaannya lalu minta persetujuan pengguna.
-3. Terapkan DRY, KISS dan YAGNI. Simpan data akademik di satu sumber, pisahkan logika yang dipakai bersama, dan tambahkan dependensi hanya untuk kebutuhan yang sudah disepakati. Gunakan penamaan dan komentar kode berbahasa Inggris sesuai [AGENTS.md](../AGENTS.md). Tulis konten pengunjung dalam bahasa Indonesia.
-4. Periksa lint, tipe, pengujian dan ekspor statis. Perubahan visual juga memerlukan pemeriksaan di peramban. Tandai checklist setelah verifikasi, simpan bukti di rencana terkait dan perbarui [status proyek](STATUS.md).
+3. Terapkan DRY, KISS dan YAGNI. Simpan data akademik di satu sumber, pisahkan logika yang dipakai bersama, dan tambahkan dependensi hanya untuk kebutuhan yang sudah disepakati. Gunakan penamaan dan komentar kode berbahasa Inggris sesuai [AGENTS.md](../../AGENTS.md). Tulis konten pengunjung dalam bahasa Indonesia.
+4. Periksa lint, tipe, pengujian dan ekspor statis. Perubahan visual juga memerlukan pemeriksaan di peramban. Tandai checklist setelah verifikasi, simpan bukti di rencana terkait dan perbarui [status proyek](../STATUS.md).
 
 ## 6. Tahap pengembangan dan posisi proyek
 
 | Tahap | Hasil hingga 9 Desember 2026 | Pekerjaan berikutnya |
 |---|---|---|
-| 00 · Dokumentasi | [Konteks produk](../PRODUCT.md), PRD, desain, aturan kerja dan enam rencana tersedia. | Perbarui dokumen terkait saat keputusan berubah. |
+| 00 · Dokumentasi | [Konteks produk](../../PRODUCT.md), PRD, desain, aturan kerja dan enam rencana tersedia. | Perbarui dokumen terkait saat keputusan berubah. |
 | [01 · Konten](PLAN-01-content.md) | Data dari lampiran masuk ke ekspor lokal, termasuk enam jenjang pendidikan, 18 penelitian, dua buku dan tiga pencatatan hak cipta. | Ibu meninjau narasi, pilihan karya, potret dan kontak untuk publikasi. Pertanyaan sumber tercatat di Plan 01. |
 | [02 · Desain](PLAN-02-design.md) | Tata letak desktop dan ponsel diterapkan pada ketiga halaman. | Uji dengan pembaca yang diminta mencari ISBN dan periode rektor. Catat hasil serta persetujuan desain. |
 | [03 · Fondasi](PLAN-03-foundation.md) | Font lokal, token Tailwind, shadcn/ui dan ekspor statis sudah dikonfigurasi. | Gunakan fondasi ini untuk membangun kandidat rilis. |
