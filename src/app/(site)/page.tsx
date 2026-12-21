@@ -10,6 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { getFeaturedWorks, getValidatedPortfolio } from "@/lib/academic-works";
+import { formatPostDate, getPublishedPosts } from "@/lib/posts";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -21,7 +22,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { docs: latestPosts } = await getPublishedPosts({ limit: 3 });
   const data = getValidatedPortfolio();
   const { profile, contact } = data;
   const featuredWorks = getFeaturedWorks(data);
@@ -187,6 +189,26 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+      {latestPosts.length > 0 && (
+        <section className="mt-10 border-t border-border pt-6 md:mt-14">
+          <div className="flex flex-wrap items-center justify-between gap-x-4">
+            <h2 className="section-title">Tulisan terbaru</h2>
+            <Link href="/tulisan/" className="entry-link inline-flex min-h-11 items-center">Semua tulisan</Link>
+          </div>
+          <ul className="entry-list">
+            {latestPosts.map((post) => (
+              <li key={post.id} className="entry-row">
+                {post.publishedAt && (
+                  <time className="entry-meta" dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
+                )}
+                <h3 className="entry-title">
+                  <Link className="entry-link" href={`/tulisan/${encodeURIComponent(post.slug)}/`}>{post.title}</Link>
+                </h3>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

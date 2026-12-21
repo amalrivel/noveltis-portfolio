@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { href: "/", label: "Beranda" },
   { href: "/profil/", label: "Profil" },
   { href: "/karya/", label: "Penelitian & Karya" },
+  { href: "/tulisan/", label: "Tulisan" },
 ] as const;
 
 function isRouteActive(pathname: string, href: string): boolean {
