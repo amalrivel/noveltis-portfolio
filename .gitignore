@@ -1,7 +1,8 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
+/package-lock.json
 /.pnp
 .pnp.*
 .yarn/*
@@ -32,6 +33,17 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!/.env.example
+
+# Local SQLite databases, sidecars, Payload uploads and private backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+/media/
+/.local-backups/
 
 # vercel
 .vercel
@@ -47,3 +59,15 @@ next-env.d.ts
 # Impeccable local consent and detector cache
 /.impeccable/config.local.json
 /.impeccable/hook.cache.json
+
+# Firebase local
+.firebase-data/
+.firebase/
+*-debug.log
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

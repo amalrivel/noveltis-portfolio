@@ -1,10 +1,7 @@
 import { withPayload } from "@payloadcms/next/withPayload";
-import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Static export for hosting without a Node.js backend (Plan 03).
-  output: "export",
   trailingSlash: true,
   images: {
     unoptimized: true,
@@ -20,4 +17,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPayload(withPayload(nextConfig));
+export default withPayload(nextConfig);

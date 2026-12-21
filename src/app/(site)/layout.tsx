@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import "./globals.css";
+import "../globals.css";
 import { cn } from "@/lib/utils";
 import { getValidatedPortfolio } from "@/lib/academic-works";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -9,12 +9,12 @@ import { SiteFooter } from "@/components/layout/site-footer";
 const sourceSerif = localFont({
   src: [
     {
-      path: "../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2",
+      path: "../../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2",
       weight: "200 900",
       style: "normal",
     },
     {
-      path: "../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-italic.woff2",
+      path: "../../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-italic.woff2",
       weight: "200 900",
       style: "italic",
     },
@@ -26,12 +26,12 @@ const sourceSerif = localFont({
 const sourceSans = localFont({
   src: [
     {
-      path: "../../node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2",
+      path: "../../../node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2",
       weight: "200 900",
       style: "normal",
     },
     {
-      path: "../../node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-italic.woff2",
+      path: "../../../node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-italic.woff2",
       weight: "200 900",
       style: "italic",
     },
