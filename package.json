@@ -4,11 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
     "firebase": "firebase emulators:start --project demo-local-app --import=./.firebase-data --export-on-exit=./.firebase-data",
     "firebase:fresh": "firebase emulators:start --project demo-local-app --export-on-exit=./.firebase-data",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint src scripts tests playwright.config.ts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "bun run lint && bun run typecheck && bun test src",
+    "test:e2e": "playwright test",
     "cms:grant": "bun scripts/provision-cms-user.ts",
     "firebase:init": "firebase emulators:start --only auth --project demo-local-app --export-on-exit=./.firebase-data",
     "firebase:auth": "firebase emulators:start --only auth --project demo-local-app --import=./.firebase-data --export-on-exit=./.firebase-data"
