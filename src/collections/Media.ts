@@ -1,9 +1,13 @@
 import type { CollectionConfig } from 'payload'
+import { isAdmin, isEditor } from './Users'
 
 export const Media: CollectionConfig = {
   slug: 'media',
   access: {
     read: () => true,
+    create: isEditor,
+    update: isEditor,
+    delete: isAdmin,
   },
   fields: [
     {

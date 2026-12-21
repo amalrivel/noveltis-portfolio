@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "firebase": "firebase emulators:start --project demo-local-app --import=./.firebase-data --export-on-exit=./.firebase-data",
+    "firebase:fresh": "firebase emulators:start --project demo-local-app --export-on-exit=./.firebase-data",
+    "cms:grant": "bun scripts/provision-cms-user.ts",
+    "firebase:init": "firebase emulators:start --only auth --project demo-local-app --export-on-exit=./.firebase-data",
+    "firebase:auth": "firebase emulators:start --only auth --project demo-local-app --import=./.firebase-data --export-on-exit=./.firebase-data"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
