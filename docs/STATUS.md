@@ -1,9 +1,17 @@
-# Status proyek · 13 Desember 2026
+# Status proyek · 21 Desember 2026
 
-**Sudah tersedia** — [Payload dan SQLite lokal](../README.md) mengelola Kontak, Tulisan, Media dan Pengguna. Data akademik tetap di JSON. Situs perlu server Next.js. Ekspor statis lama tidak berlaku.
+**CMS lokal** — Next.js menggunakan Payload dan SQLite. Dashboard memiliki login Google melalui Firebase Auth Emulator. Akses diberikan melalui UID dan peran Administrator atau Penulis. Petunjuk menyiapkan akun ada di [README](../README.md).
 
-**Terverifikasi** — Lint sumber, TypeScript, tiga uji akademik, uji CMS dan build lulus. Build lokal memakai `NEXT_LOCAL_WORKERS=1` karena koneksi Turbopack diblokir. Chrome memeriksa draf, artikel, gambar, sitemap dan fokus Kontak pada 320/390/768/1440 px.
+**Tulisan** — Administrator dan Penulis dapat membuat draf dan menerbitkan tulisan. Halaman Tulisan dan Beranda membaca versi terbit melalui Payload Local API.
 
-**Akun pertama** — Patch Bun untuk `@payloadcms/next@3.96.0` mencegah permintaan `form-state` mendahului cookie login. Uji Chrome di SQLite sementara lulus tanpa 401 meski respons ditunda. Konfirmasi sandi salah dan pendaftaran kedua ditolak. Uji ulang kebutuhan patch saat memperbarui Payload.
+**Verifikasi CMS sebelumnya** — Salinan database lama berhasil diperbarui tanpa mengubah database proyek. Uji integrasi CMS mencakup penerbitan, penyembunyian draf, dan pembatasan izin Penulis. Build, lint, dan pemeriksaan tipe lulus. Playwright memverifikasi penolakan akun tanpa izin, login dan logout kedua peran, serta tulisan yang muncul di halaman detail, daftar Tulisan, dan Beranda setelah terbit. Pengujian memakai akun simulasi serta salinan SQLite.
 
-**Berikutnya** — Amal membuat administrator pertama, menambahkan Ibu sebagai Penulis, lalu mengisi kontak yang disetujui. Sebelum rilis, tinjau izin isi dan foto, pengiriman email, hosting gratis dengan penyimpanan persisten, uji pembaca, pembaca layar dan Lighthouse.
+## Fase 01 · Fondasi pengembangan
+
+SQLite dan unggahan tetap lokal. [Alur pemeriksaan](../README.md#pemeriksaan-dan-kriteria-selesai) memakai Bun 1.4.5, satu lockfile, pembuatan tipe rute, tes integrasi CMS dan build produksi. Playwright menguji empat halaman publik serta fokus tautan karya pada SQLite sementara. CI dikonfigurasi untuk push dan pull request.
+
+**Batasan** — [Audit](AUDIT.md) menemukan HTTP 500 di Beranda dan Tulisan jika SQLite belum memiliki tabel tulisan. Untuk pengembangan, buka Beranda melalui server dev agar Payload membuat tabel. Migrasi produksi masuk Fase 02.
+
+Tahap B memberi Ibu kendali atas tulisan, penelitian, publikasi, buku dan penghargaan. Tahap C mencakup hampir seluruh konten.
+
+**Verifikasi lokal Fase 01** — Pada salinan bersih tanpa database proyek, instalasi terkunci dari cache, lint, tipe, 4 tes dan build lulus. Sebanyak 10 tes Chromium lulus setelah penyiapan skema sementara. Tanpa skema, pemeriksaan HTTP mendeteksi kegagalan Beranda dan Tulisan. Workflow belum dijalankan di GitHub.
