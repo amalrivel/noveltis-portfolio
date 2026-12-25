@@ -1,6 +1,6 @@
 # MVP situs pribadi Dr. Novelti
 
-Rancangan untuk ditinjau Amal · 26 Desember 2026
+Disetujui Amal · [Rencana implementasi](../plans/2026-12-26-mvp-profil-karya.md)
 
 ## Tujuan dan batas
 
@@ -21,7 +21,7 @@ Untuk dashboard, Amal memilih menyederhanakan Payload. Dashboard bawaan tanpa pe
 3. Buka Karya untuk menambah, menyunting atau menghapus penelitian, publikasi ilmiah, buku, hak cipta dan penghargaan. Tautan eksternal bersifat opsional. Ibu dapat memilih dan mengurutkan karya untuk Beranda.
 4. Simpan untuk menerbitkan langsung. Tampilkan kesalahan di dekat kolom terkait dan pertahankan masukan bila gagal. Minta konfirmasi sebelum menghapus. Halaman publik harus mencerminkan penyimpanan yang berhasil pada permintaan berikutnya.
 
-## Usulan teknis untuk persetujuan
+## Keputusan teknis yang disetujui
 
 - Karya pilihan tetap mengarah ke entri di halaman Karya. Jika Ibu memilih penghargaan, tautkan langsung ke entri di `/profil/#…` dengan fokus dan sorotan yang sama. Uji keduanya pada ponsel dan desktop.
 - Gunakan satu profil global di Payload dengan daftar yang bisa disusun ulang dan satu koleksi Karya dengan kolom sesuai jenis. Profil kosong tetap dapat diisi kembali. Sembunyikan bagian kosong, gunakan inisial bila foto kosong dan nama situs bila nama kosong. Jangan menampilkan kontak atau tautan kosong.
