@@ -1,5 +1,5 @@
 import { slugField, type CollectionConfig } from "payload";
-import { isAdmin, isEditor } from "./Users";
+import { isAdmin } from "./Users";
 
 export const Posts: CollectionConfig = {
   slug: "posts",
@@ -7,13 +7,14 @@ export const Posts: CollectionConfig = {
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "_status", "publishedAt"],
+    hidden: true,
   },
   access: {
-    create: isEditor,
-    update: isEditor,
+    create: isAdmin,
+    update: isAdmin,
     delete: isAdmin,
-    read: (args) => isEditor(args) || { _status: { equals: "published" } },
-    readVersions: isEditor,
+    read: isAdmin,
+    readVersions: isAdmin,
   },
   versions: { drafts: true },
   hooks: {

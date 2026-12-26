@@ -1,4 +1,4 @@
-# Status proyek · 21 Desember 2026
+# Status proyek · 26 Desember 2026
 
 **CMS lokal** — Next.js menggunakan Payload dan SQLite. Dashboard memiliki login Google melalui Firebase Auth Emulator. Akses diberikan melalui UID dan peran Administrator atau Penulis. Petunjuk menyiapkan akun ada di [README](../README.md).
 
@@ -14,7 +14,11 @@ SQLite dan unggahan tetap lokal. [Alur pemeriksaan](../README.md#pemeriksaan-dan
 
 **Prioritas MVP · 26 Desember 2026** — Amal menyetujui [rancangan](superpowers/specs/2026-12-26-mvp-profil-karya-design.md). Ibu mengelola profil dan karya melalui Payload dengan login Google terbatas. Perubahan langsung terbit. Pertahankan desain publik dan sembunyikan Tulisan hingga setelah MVP. Login masih terbatas pada emulator lokal.
 
-**Alur kerja MVP** — [Rencana tujuh paket](superpowers/plans/2026-12-26-mvp-profil-karya.md) disetujui. Pengembangan dilanjutkan di `dev`. Paket 01–04 siap diserahkan ke satu worker untuk dikerjakan berurutan dan ditinjau bersama sebelum paket 05. Amal memilih dan mengarahkan worker secara manual serta menjalankan verifikasi. Pendamping menyusun dokumen dan meninjau hasil. Gunakan [pesan dan format laporan](superpowers/plans/serah-terima-mvp.md).
+**Alur kerja MVP** — Amal mengizinkan pengembangan [paket 05](superpowers/plans/2026-12-26-mvp-profil-karya.md#05--impor-dan-pembaca-cms) di `dev` sambil menunda perbaikan 11 kegagalan paket sebelumnya. Siapkan kode impor dan pembaca CMS saja. Impor nyata serta integrasi publik belum dijalankan. Amal mendelegasikan dan memverifikasi secara manual. Gunakan [format laporan](superpowers/plans/serah-terima-mvp.md).
+
+**Implementasi paket 01–04** — Tulisan disembunyikan selama MVP. Peran Pemilik, global Profil, koleksi Karya dan pilihan Beranda sudah tersedia di Payload. Situs publik tetap membaca JSON sampai paket 06.
+
+**Verifikasi 01–04** — Menurut hasil Amal, `bun run build` dan `bun run test:e2e` lulus, sedangkan `bun run check` masih mencatat 11 kegagalan. Penyebabnya belum diperiksa. Jangan menyamakannya dengan 11 diagnostik dari [revisi TypeScript](superpowers/plans/revisi-typecheck-mvp-01-04.md). Hasil uji manual dashboard belum dilaporkan.
 
 **Verifikasi lokal Fase 01** — Pada salinan bersih tanpa database proyek, instalasi terkunci dari cache, lint, tipe, 4 tes dan build lulus. Sebanyak 10 tes Chromium lulus setelah penyiapan skema sementara. Tanpa skema, pemeriksaan HTTP mendeteksi kegagalan Beranda dan Tulisan.
 

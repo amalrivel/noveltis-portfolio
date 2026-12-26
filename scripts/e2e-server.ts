@@ -28,6 +28,26 @@ try {
   const schema = await config;
   schema.typescript.autoGenerate = false;
   const payload = await getPayload({ config: schema, disableOnInit: true });
+  // Seed one published article in the temporary database to prove routes and APIs stay closed.
+  await payload.create({
+    collection: "posts",
+    draft: false,
+    data: {
+      title: "Judul arsip uji",
+      slug: "arsip-uji",
+      _status: "published",
+      publishedAt: new Date().toISOString(),
+      body: {
+        root: {
+          type: "root", format: "", indent: 0, direction: null, version: 1,
+          children: [{
+            type: "paragraph", version: 1,
+            children: [{ type: "text", version: 1, text: "Isi arsip uji" }],
+          }],
+        },
+      },
+    },
+  });
   await payload.destroy();
 
   // If Playwright stopped during setup, clean up without starting Next.

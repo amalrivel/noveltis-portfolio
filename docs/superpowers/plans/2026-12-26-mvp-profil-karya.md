@@ -34,7 +34,7 @@ Amal menyerahkan [01 → 02 → 03 → 04](serah-terima-mvp.md) kepada satu work
 
 **Pemeriksaan oleh Amal** dari root proyek dengan lingkungan uji README. Untuk 01–04 kumpulkan pemeriksaan per paket dan jalankan pemeriksaan umum sekali setelah 04. Gunakan perintah khusus di bawah, lalu `bun run check`. Untuk perubahan halaman jalankan `bun run build` lalu `bun run test:e2e` setelah build berhasil. Harapkan status keluar 0, tanpa kegagalan. Playwright menyiapkan SQLite sementara melalui scripts/e2e-server.ts. Gunakan lingkungan terpisah juga saat build. Jangan gunakan akun atau basis data produksi.
 
-**Konvensi berkas** — Jalur relatif terhadap root. Tanda + berarti berkas baru. Setiap perubahan skema juga mencakup src/payload.config.ts, regenerasi src/payload-types.ts melalui `bunx --bun payload generate:types` oleh Amal dan petunjuk penyiapan skema uji. Gunakan Local API dengan `overrideAccess: false` pada pengujian izin dan pembacaan publik. Buat data uji dalam basis data sementara.
+**Konvensi berkas** — Jalur relatif terhadap root. Tanda + berarti berkas baru. Setiap perubahan skema juga mencakup src/payload.config.ts, regenerasi src/payload-types.ts melalui `bun node_modules/payload/bin.js generate:types --disable-transpile` oleh Amal dan petunjuk penyiapan skema uji. Ikuti README untuk import map. Jika generator gagal, hentikan pemeriksaan tipe sampai berkas hasilnya sesuai skema. Gunakan Local API dengan `overrideAccess: false` pada pengujian izin dan pembacaan publik. Buat data uji dalam basis data sementara.
 
 ### 01 · Tutup Tulisan selama MVP
 

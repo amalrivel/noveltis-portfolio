@@ -1,5 +1,6 @@
 import rawPortfolio from "@/data/portfolio.json";
 import type {
+  AwardEntry,
   BookEntry,
   CareerEntry,
   CopyrightEntry,
@@ -55,12 +56,19 @@ export function getValidatedPortfolio(data: PortfolioData = rawPortfolio): Portf
   registerWorkIds("research", data.research);
   registerWorkIds("books", data.books);
   registerWorkIds("copyrights", data.copyrights);
+  registerWorkIds("awards", data.awards ?? []);
 
   for (const { id, cvYear, publicationYear } of data.research) {
     for (const [field, year] of Object.entries({ cvYear, publicationYear })) {
       if (year != null && (!Number.isInteger(year) || year < 1000 || year > 9999)) {
         throw new Error(`Invalid ${field} for "${id}". Expected a four-digit year.`);
       }
+    }
+  }
+
+  for (const { id, year } of (data.awards ?? []) as AwardEntry[]) {
+    if (year != null && (!Number.isInteger(year) || year < 1000 || year > 9999)) {
+      throw new Error(`Invalid year for "${id}". Expected a four-digit year.`);
     }
   }
 
@@ -190,7 +198,7 @@ export function getFeaturedWorks(data: PortfolioData): FeaturedWorkItem[] {
     lookup.set(item.id, {
       id: item.id,
       category: "penelitian",
-      categoryLabel: "Penelitian",
+      categoryLabel: item.isSelfPublication ? "Publikasi mandiri" : "Penelitian",
       title: item.title,
       periodLabel: formatSingleYear(item.publicationYear ?? item.cvYear),
       subtitle: item.venue ?? item.note,
@@ -219,7 +227,19 @@ export function getFeaturedWorks(data: PortfolioData): FeaturedWorkItem[] {
     });
   }
 
-  return data.featuredWorkIds
+  for (const item of data.awards ?? []) {
+    lookup.set(item.id, {
+      id: item.id,
+      category: "penghargaan",
+      categoryLabel: "Penghargaan",
+      title: item.title,
+      periodLabel: formatSingleYear(item.year),
+      subtitle: [item.giver, item.description].filter(Boolean).join(" · ") || undefined,
+    });
+  }
+
+  const uniqueFeaturedIds = [...new Set(data.featuredWorkIds)];
+  return uniqueFeaturedIds
     .slice(0, 3)
     .map((id) => lookup.get(id))
     .filter((item): item is FeaturedWorkItem => Boolean(item));

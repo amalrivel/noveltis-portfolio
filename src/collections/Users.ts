@@ -1,13 +1,18 @@
 import { APIError, type Access, type CollectionConfig } from "payload";
-import { firebaseStrategy } from "../lib/firebase-cms-auth";
+import { firebaseStrategy, isMvpRole } from "../lib/firebase-cms-auth";
+
+export { isMvpRole };
 
 export const isAdmin: Access = ({ req }) => req.user?.role === "admin";
-export const isEditor: Access = ({ req }) =>
-  req.user?.role === "admin" || req.user?.role === "author";
+export const canManagePortfolio: Access = ({ req }) => isMvpRole(req.user?.role);
 
 export const Users: CollectionConfig = {
   slug: "users",
-  admin: { useAsTitle: "email" },
+  labels: { singular: "Akun", plural: "Akun" },
+  admin: {
+    useAsTitle: "email",
+    hidden: ({ user }) => (user as { role?: unknown } | null)?.role !== "admin",
+  },
   auth: {
     disableLocalStrategy: { enableFields: true },
     cookies: { sameSite: "Strict" },
@@ -15,7 +20,7 @@ export const Users: CollectionConfig = {
     strategies: [firebaseStrategy],
   },
   access: {
-    admin: ({ req }) => req.user?.role === "admin" || req.user?.role === "author",
+    admin: ({ req }) => isMvpRole(req.user?.role),
     create: isAdmin,
     delete: isAdmin,
     read: ({ req }) => req.user?.role === "admin" || (req.user ? { id: { equals: req.user.id } } : false),
@@ -40,8 +45,12 @@ export const Users: CollectionConfig = {
       defaultValue: "author",
       options: [
         { label: "Administrator", value: "admin" },
+        { label: "Pemilik", value: "owner" },
         { label: "Penulis", value: "author" },
       ],
+      admin: {
+        description: "Administrator mengelola seluruh konten dan akun. Pemilik mengelola profil, karya, dan foto profil.",
+      },
     },
   ],
 };

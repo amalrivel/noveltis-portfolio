@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    works: Work;
     posts: Post;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -79,6 +80,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    works: WorksSelect<false> | WorksSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -89,8 +91,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    profile: Profile;
+  };
+  globalsSelect: {
+    profile: ProfileSelect<false> | ProfileSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -126,7 +132,10 @@ export interface UserAuthOperations {
 export interface User {
   id: number;
   firebaseUid?: string | null;
-  role?: ('admin' | 'author') | null;
+  /**
+   * Administrator mengelola seluruh konten dan akun. Pemilik mengelola profil, karya, dan foto profil.
+   */
+  role?: ('admin' | 'owner' | 'author') | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -153,7 +162,14 @@ export interface User {
  */
 export interface Media {
   id: number;
+  /**
+   * Uraian singkat isi gambar untuk pembaca layar.
+   */
   alt: string;
+  /**
+   * Diisi otomatis untuk unggahan baru Pemilik. Media lama tidak ditandai otomatis.
+   */
+  purpose?: 'profile' | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -165,6 +181,56 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * Perubahan disimpan langsung ke CMS tanpa draf.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "works".
+ */
+export interface Work {
+  id: number;
+  /**
+   * Kosongkan agar dibuat otomatis dari judul. ID publik tidak berubah saat judul diubah.
+   */
+  publicId?: string | null;
+  /**
+   * Pilih jenis agar kolom yang sesuai ditampilkan.
+   */
+  kind: 'research' | 'publication' | 'book' | 'copyright' | 'award';
+  title: string;
+  authors?: string | null;
+  /**
+   * Tahun kegiatan menurut CV. Boleh kosong bila belum diketahui.
+   */
+  cvYear?: number | null;
+  publicationYear?: number | null;
+  publicationDate?: string | null;
+  venue?: string | null;
+  publisher?: string | null;
+  series?: string | null;
+  volume?: string | null;
+  issue?: string | null;
+  pages?: string | null;
+  issn?: string | null;
+  electronicIssn?: string | null;
+  printIssn?: string | null;
+  isbn?: string | null;
+  doi?: string | null;
+  city?: string | null;
+  registrationNumber?: string | null;
+  registrationDate?: string | null;
+  documentType?: string | null;
+  giver?: string | null;
+  year?: number | null;
+  description?: string | null;
+  /**
+   * Opsional. Harus berupa URL HTTP atau HTTPS.
+   */
+  url?: string | null;
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -229,6 +295,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'works';
+        value: number | Work;
       } | null)
     | ({
         relationTo: 'posts';
@@ -307,6 +377,7 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  purpose?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -318,6 +389,41 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "works_select".
+ */
+export interface WorksSelect<T extends boolean = true> {
+  publicId?: T;
+  kind?: T;
+  title?: T;
+  authors?: T;
+  cvYear?: T;
+  publicationYear?: T;
+  publicationDate?: T;
+  venue?: T;
+  publisher?: T;
+  series?: T;
+  volume?: T;
+  issue?: T;
+  pages?: T;
+  issn?: T;
+  electronicIssn?: T;
+  printIssn?: T;
+  isbn?: T;
+  doi?: T;
+  city?: T;
+  registrationNumber?: T;
+  registrationDate?: T;
+  documentType?: T;
+  giver?: T;
+  year?: T;
+  description?: T;
+  url?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -372,6 +478,178 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Perubahan disimpan langsung ke CMS tanpa draf.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "profile".
+ */
+export interface Profile {
+  id: number;
+  profile?: {
+    fullName?: string | null;
+    role?: string | null;
+    affiliation?: string | null;
+    shortBio?: string | null;
+    fullBio?: string | null;
+    academicRank?: string | null;
+    rankEffectiveDate?: string | null;
+    occupation?: string | null;
+    studyProgram?: string | null;
+    concentration?: string | null;
+    /**
+     * Tambah, ubah, hapus, dan seret baris untuk mengatur urutan tampil.
+     */
+    expertise?:
+      | {
+          label: string;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Batasi pada gambar. Isi teks alternatif pada media foto profil.
+     */
+    photo?: (number | null) | Media;
+  };
+  contact?: {
+    /**
+     * Kosongkan bila email belum ingin ditampilkan.
+     */
+    email?: string | null;
+    /**
+     * Tautan ditampilkan di Kontak Beranda dan footer. Seret baris untuk mengatur urutan.
+     */
+    academicLinks?:
+      | {
+          label: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Tambah, ubah, hapus, dan seret baris untuk mengatur urutan.
+   */
+  education?:
+    | {
+        degree: string;
+        institution: string;
+        field?: string | null;
+        thesis?: string | null;
+        advisors?: string[] | null;
+        startYear?: number | null;
+        endYear?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Tambah, ubah, hapus, dan seret baris untuk mengatur urutan.
+   */
+  career?:
+    | {
+        role: string;
+        institution?: string | null;
+        startYear?: number | null;
+        endYear?: number | null;
+        isCurrent?: boolean | null;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Tambah, ubah, hapus, dan seret baris untuk mengatur urutan.
+   */
+  training?:
+    | {
+        title: string;
+        organizer?: string | null;
+        year?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Pilih hingga tiga karya. Seret baris untuk mengatur urutan tampil di Beranda.
+   */
+  featuredWorks?: (number | Work)[] | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "profile_select".
+ */
+export interface ProfileSelect<T extends boolean = true> {
+  profile?:
+    | T
+    | {
+        fullName?: T;
+        role?: T;
+        affiliation?: T;
+        shortBio?: T;
+        fullBio?: T;
+        academicRank?: T;
+        rankEffectiveDate?: T;
+        occupation?: T;
+        studyProgram?: T;
+        concentration?: T;
+        expertise?:
+          | T
+          | {
+              label?: T;
+              description?: T;
+              id?: T;
+            };
+        photo?: T;
+      };
+  contact?:
+    | T
+    | {
+        email?: T;
+        academicLinks?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+      };
+  education?:
+    | T
+    | {
+        degree?: T;
+        institution?: T;
+        field?: T;
+        thesis?: T;
+        advisors?: T;
+        startYear?: T;
+        endYear?: T;
+        id?: T;
+      };
+  career?:
+    | T
+    | {
+        role?: T;
+        institution?: T;
+        startYear?: T;
+        endYear?: T;
+        isCurrent?: T;
+        note?: T;
+        id?: T;
+      };
+  training?:
+    | T
+    | {
+        title?: T;
+        organizer?: T;
+        year?: T;
+        id?: T;
+      };
+  featuredWorks?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

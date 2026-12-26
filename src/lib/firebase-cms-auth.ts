@@ -5,6 +5,33 @@ import { parseCookies } from "payload/shared";
 
 const projectId = "demo-local-app";
 
+export function isMvpRole(role: unknown): boolean {
+  return role === "admin" || role === "owner";
+}
+
+interface GoogleClaims {
+  uid?: string;
+  email?: string;
+  email_verified?: boolean;
+  exp?: number;
+  firebase?: { sign_in_provider?: string };
+}
+
+export async function authenticateGoogleClaims(payload: Payload, claims: GoogleClaims | null | undefined) {
+  if (!claims?.uid || claims.firebase?.sign_in_provider !== "google.com" || !claims.email_verified) {
+    return null;
+  }
+
+  // Re-read the stored account on every request so role changes take effect without a new login.
+  const { docs: [user] } = await payload.find({
+    collection: "users",
+    where: { firebaseUid: { equals: claims.uid } },
+    limit: 1,
+  });
+  if (!isMvpRole(user?.role)) return null;
+  return { user: { ...user, collection: "users" as const }, expiresAt: claims.exp ?? 0 };
+}
+
 export function isEmulatorAuthEnabled() {
   return process.env.NODE_ENV !== "production"
     && /^127\.0\.0\.1:\d+$/.test(process.env.FIREBASE_AUTH_EMULATOR_HOST ?? "");
@@ -23,17 +50,7 @@ export function getEmulatorAuth() {
 export async function authenticateGoogleToken(payload: Payload, token: string) {
   const auth = getEmulatorAuth();
   const claims = await auth.verifyIdToken(token, true).catch(() => null);
-  if (!claims || claims.firebase.sign_in_provider !== "google.com" || !claims.email_verified) {
-    return null;
-  }
-
-  const { docs: [user] } = await payload.find({
-    collection: "users",
-    where: { firebaseUid: { equals: claims.uid } },
-    limit: 1,
-  });
-  if (user?.role !== "admin" && user?.role !== "author") return null;
-  return { user: { ...user, collection: "users" as const }, expiresAt: claims.exp };
+  return authenticateGoogleClaims(payload, claims);
 }
 
 export const firebaseStrategy: AuthStrategy = {

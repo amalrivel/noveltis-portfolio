@@ -3,8 +3,8 @@ import { BasePayload } from "payload";
 import { getEmulatorAuth } from "../src/lib/firebase-cms-auth";
 
 const [uid, role] = process.argv.slice(2);
-if (!uid || (role !== "admin" && role !== "author")) {
-  throw new Error("Usage: bun run cms:grant <firebase-uid> <admin|author>");
+if (!uid || (role !== "admin" && role !== "owner")) {
+  throw new Error("Usage: bun run cms:grant <firebase-uid> <admin|owner>");
 }
 
 const auth = getEmulatorAuth();

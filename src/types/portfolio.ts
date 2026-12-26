@@ -65,6 +65,7 @@ export interface TrainingEntry {
 export interface ResearchEntry {
   id: string;
   title: string;
+  isSelfPublication?: boolean;
   cvYear?: number | null;
   publicationYear?: number | null;
   publicationDate?: string;
@@ -105,6 +106,15 @@ export interface CopyrightEntry {
   url?: string | null;
 }
 
+export interface AwardEntry {
+  id: string;
+  title: string;
+  giver?: string;
+  year?: number | null;
+  description?: string;
+  url?: string | null;
+}
+
 export interface PortfolioData {
   profile: ProfileData;
   contact: ContactData;
@@ -115,11 +125,12 @@ export interface PortfolioData {
   research: ResearchEntry[];
   books: BookEntry[];
   copyrights: CopyrightEntry[];
+  awards?: AwardEntry[];
 }
 
 export interface FeaturedWorkItem {
   id: string;
-  category: "penelitian" | "buku" | "hak-cipta";
+  category: "penelitian" | "buku" | "hak-cipta" | "penghargaan";
   categoryLabel: string;
   title: string;
   periodLabel: string;
