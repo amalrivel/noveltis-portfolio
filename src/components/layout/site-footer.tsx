@@ -1,5 +1,5 @@
 import type { ContactData } from "@/types/portfolio";
-import { getSafeExternalUrl } from "@/lib/academic-works";
+import { getVisibleContact } from "@/lib/academic-works";
 import { CopyEmailButton } from "./copy-email-button";
 
 interface SiteFooterProps {
@@ -8,13 +8,7 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ fullName, contact }: SiteFooterProps) {
-  const email = contact.email?.trim() || null;
-  const academicLinks = (contact.academicLinks ?? [])
-    .map((item) => ({
-      label: item.label,
-      url: getSafeExternalUrl(item.url),
-    }))
-    .filter((item): item is { label: string; url: string } => Boolean(item.url));
+  const { email, academicLinks } = getVisibleContact(contact);
 
   return (
     <footer className="mt-auto border-t border-border">

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "../globals.css";
 import { cn } from "@/lib/utils";
-import { getValidatedPortfolio } from "@/lib/academic-works";
+import { getSiteDisplayName, getSiteTitle, getVisibleContact } from "@/lib/academic-works";
+import { getPortfolio } from "@/lib/portfolio";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 
@@ -42,15 +43,27 @@ const sourceSans = localFont({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://novelti.example";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Dr. Novelti, M.Hum. · Dosen Bahasa Indonesia",
-  description:
-    "Portofolio akademik Dr. Novelti, M.Hum., dosen Bahasa Indonesia di Universitas Muhammadiyah Sumatera Barat.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { profile } = await getPortfolio();
+  const name = getSiteDisplayName(profile);
+  const role = profile.role.trim();
+  const affiliation = profile.affiliation.trim();
+  return {
+    metadataBase: new URL(siteUrl),
+    title: getSiteTitle(profile),
+    description: [
+      `Portofolio akademik ${name}`,
+      role,
+      affiliation,
+    ].filter(Boolean).join(" · "),
+  };
+}
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  const { profile, contact } = getValidatedPortfolio();
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { profile, contact } = await getPortfolio();
+  const fullName = getSiteDisplayName(profile);
+  const { email, academicLinks } = getVisibleContact(contact);
+  const showContact = Boolean(email || academicLinks.length > 0);
 
   return (
     <html
@@ -63,9 +76,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
-        <SiteHeader fullName={profile.fullName} />
+        <SiteHeader fullName={fullName} showContact={showContact} />
         <div className="flex flex-1 flex-col print:block">{children}</div>
-        <SiteFooter fullName={profile.fullName} contact={contact} />
+        <SiteFooter fullName={fullName} contact={contact} />
       </body>
     </html>
   );

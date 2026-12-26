@@ -3,9 +3,10 @@ import { SiteNav } from "./site-nav";
 
 interface SiteHeaderProps {
   fullName: string;
+  showContact: boolean;
 }
 
-export function SiteHeader({ fullName }: SiteHeaderProps) {
+export function SiteHeader({ fullName, showContact }: SiteHeaderProps) {
   return (
     <>
       <a
@@ -22,7 +23,7 @@ export function SiteHeader({ fullName }: SiteHeaderProps) {
           >
             {fullName}
           </Link>
-          <SiteNav />
+          <SiteNav showContact={showContact} />
         </div>
       </header>
     </>

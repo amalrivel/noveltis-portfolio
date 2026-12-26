@@ -9,33 +9,49 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getFeaturedWorks, getValidatedPortfolio } from "@/lib/academic-works";
+import { CopyEmailButton } from "@/components/layout/copy-email-button";
+import {
+  getFeaturedWorkHref,
+  getFeaturedWorks,
+  getSiteDisplayName,
+  getSiteTitle,
+  getVisibleContact,
+} from "@/lib/academic-works";
+import { getPortfolio } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Dr. Novelti, M.Hum. · Dosen Bahasa Indonesia",
-  description:
-    "Beranda akademik Dr. Novelti, M.Hum.: bidang kepakaran, biografi singkat, dan karya pilihan.",
-  alternates: {
-    canonical: "/",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { profile } = await getPortfolio();
+  const name = getSiteDisplayName(profile);
+  return {
+    title: getSiteTitle(profile),
+    description:
+      profile.shortBio.trim()
+      || `Beranda akademik ${name}: bidang kepakaran, biografi singkat, dan karya pilihan.`,
+    alternates: {
+      canonical: "/",
+    },
+  };
+}
 
 export default async function HomePage() {
-  const data = getValidatedPortfolio();
-  const { profile, contact } = data;
+  const data = await getPortfolio();
+  const { profile } = data;
   const featuredWorks = getFeaturedWorks(data);
+  const { email, academicLinks } = getVisibleContact(data.contact);
+  const fullName = getSiteDisplayName(profile);
+  const role = profile.role.trim();
+  const affiliation = profile.affiliation.trim();
+  const shortBio = profile.shortBio.trim();
+  const hasContact = Boolean(email || academicLinks.length > 0);
 
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: profile.fullName,
-    jobTitle: profile.role,
-    affiliation: {
-      "@type": "Organization",
-      name: profile.affiliation,
-    },
-    ...(contact.email ? { email: `mailto:${contact.email}` } : {}),
+    name: fullName,
+    ...(role ? { jobTitle: role } : {}),
+    ...(affiliation ? { affiliation: { "@type": "Organization", name: affiliation } } : {}),
+    ...(email ? { email: `mailto:${email}` } : {}),
   };
 
   return (
@@ -61,20 +77,26 @@ export default async function HomePage() {
             profile.photo ? "col-start-1 row-start-1 self-end md:self-start" : "col-span-2",
           )}
         >
-          {profile.fullName}
+          {fullName}
         </h1>
         <div className="row-start-2 mt-3 md:col-start-1">
-          <p className="font-serif text-lg leading-snug text-primary italic sm:text-xl md:text-2xl">
-            {profile.role}
-          </p>
-          <p className="mt-1 text-[0.9375rem] leading-snug text-balance text-muted-foreground sm:text-base md:text-lg">
-            {profile.affiliation}
-          </p>
+          {role ? (
+            <p className="font-serif text-lg leading-snug text-primary italic sm:text-xl md:text-2xl">
+              {role}
+            </p>
+          ) : null}
+          {affiliation ? (
+            <p className="mt-1 text-[0.9375rem] leading-snug text-balance text-muted-foreground sm:text-base md:text-lg">
+              {affiliation}
+            </p>
+          ) : null}
         </div>
         <div className="col-span-2 row-start-3 md:col-span-1">
-          <p className="mt-5 max-w-[68ch] text-[1.0625rem] leading-relaxed md:text-lg">
-            {profile.shortBio}
-          </p>
+          {shortBio ? (
+            <p className="mt-5 max-w-[68ch] text-[1.0625rem] leading-relaxed md:text-lg">
+              {shortBio}
+            </p>
+          ) : null}
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 md:mt-7">
             <Link
               href="/karya/"
@@ -116,22 +138,22 @@ export default async function HomePage() {
         )}
       </section>
 
-      <Card role="region" aria-labelledby="karya-pilihan" className="mt-10 gap-3 rounded-[0.875rem] border border-border bg-card py-5 shadow-none ring-0 md:mt-14 md:gap-4 md:py-6">
-        <CardHeader className="flex flex-wrap items-center justify-between gap-x-4 gap-y-0 px-4 md:px-7">
-          <CardTitle>
-            <h2 id="karya-pilihan" className="section-title">Karya pilihan</h2>
-          </CardTitle>
-          <Link
-            href="/karya/"
-            className="entry-link inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium whitespace-nowrap sm:gap-2 sm:text-base"
-          >
-            Semua karya
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </Link>
-        </CardHeader>
+      {featuredWorks.length > 0 ? (
+        <Card role="region" aria-labelledby="karya-pilihan" className="mt-10 gap-3 rounded-[0.875rem] border border-border bg-card py-5 shadow-none ring-0 md:mt-14 md:gap-4 md:py-6">
+          <CardHeader className="flex flex-wrap items-center justify-between gap-x-4 gap-y-0 px-4 md:px-7">
+            <CardTitle>
+              <h2 id="karya-pilihan" className="section-title">Karya pilihan</h2>
+            </CardTitle>
+            <Link
+              href="/karya/"
+              className="entry-link inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium whitespace-nowrap sm:gap-2 sm:text-base"
+            >
+              Semua karya
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          </CardHeader>
 
-        <CardContent className="px-4 md:px-7">
-          {featuredWorks.length > 0 ? (
+          <CardContent className="px-4 md:px-7">
             <ul className="entry-list mt-0 border-b-0">
               {featuredWorks.map((work) => (
                 <li
@@ -143,9 +165,9 @@ export default async function HomePage() {
                   </span>
                   <div>
                     <h3 className="entry-title">
-                      {/* Native navigation gives the archive entry focus and activates :target. */}
+                      {/* Native navigation gives the target entry focus and activates :target. */}
                       <a
-                        href={`/karya/#${work.id}`}
+                        href={getFeaturedWorkHref(work)}
                         className="entry-link"
                       >
                         {work.title}
@@ -160,33 +182,67 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="text-muted-foreground">
-              Daftar karya dapat ditelusuri pada halaman{" "}
-              <Link href="/karya/" className="text-primary underline underline-offset-4">
-                Penelitian &amp; Karya
-              </Link>
-              .
-            </p>
-          )}
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      ) : null}
 
-      <section className="mt-10 grid gap-4 border-t border-border pt-6 md:mt-14 md:grid-cols-[minmax(0,15.5rem)_minmax(0,1fr)] md:gap-10 md:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)]">
-        <h2 className="section-title">Bidang kepakaran</h2>
-        <ul className="divide-y divide-border">
-          {profile.expertise.map((item) => (
-            <li key={item.id} className="grid gap-1 py-3 first:pt-0 last:pb-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-6">
-              <h3 className="font-serif text-lg leading-snug font-semibold md:text-xl">{item.label}</h3>
-              {item.description ? (
-                <p className="text-base leading-snug text-muted-foreground">
-                  {item.description}
-                </p>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      </section>
+      {profile.expertise.length > 0 ? (
+        <section className="mt-10 grid gap-4 border-t border-border pt-6 md:mt-14 md:grid-cols-[minmax(0,15.5rem)_minmax(0,1fr)] md:gap-10 md:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)]">
+          <h2 className="section-title">Bidang kepakaran</h2>
+          <ul className="divide-y divide-border">
+            {profile.expertise.map((item) => (
+              <li key={item.id} className="grid gap-1 py-3 first:pt-0 last:pb-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-6">
+                <h3 className="font-serif text-lg leading-snug font-semibold md:text-xl">{item.label}</h3>
+                {item.description ? (
+                  <p className="text-base leading-snug text-muted-foreground">
+                    {item.description}
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {hasContact ? (
+        <section
+          id="kontak"
+          aria-labelledby="judul-kontak"
+          tabIndex={-1}
+          className="mt-10 scroll-mt-8 grid gap-4 border-t border-border pt-6 md:mt-14 md:grid-cols-[minmax(0,15.5rem)_minmax(0,1fr)] md:gap-10 md:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)]"
+        >
+          <h2 id="judul-kontak" className="section-title">Kontak</h2>
+          <div className="grid content-start gap-4">
+            {email ? (
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${email}`}
+                  className="entry-link inline-flex min-h-11 items-center break-all"
+                >
+                  {email}
+                </a>
+                <CopyEmailButton email={email} />
+              </div>
+            ) : null}
+            {academicLinks.length > 0 ? (
+              <ul className="grid gap-2">
+                {academicLinks.map((link) => (
+                  <li key={link.url}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="entry-link inline-flex min-h-11 items-center"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }

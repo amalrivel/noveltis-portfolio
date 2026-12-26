@@ -9,6 +9,7 @@ import { BasePayload, buildConfig, type CollectionConfig, type DataFromCollectio
 import { Media } from "./Media";
 import { Posts } from "./Posts";
 import { Users } from "./Users";
+import { withForcedSchemaPush } from "../lib/test-schema-push";
 
 const assertForbidden = (promise: Promise<unknown>) => assert.rejects(promise, (error: unknown) => {
   const candidate = error as { name?: string; status?: number };
@@ -35,7 +36,7 @@ async function setupPayload() {
   } satisfies CollectionConfig;
   const payload = new BasePayload();
   try {
-    await payload.init({
+    await withForcedSchemaPush(() => payload.init({
       config: buildConfig({
         secret: "local-posts-test",
         db: sqliteAdapter({ client: { url: ":memory:" } }),
@@ -43,7 +44,7 @@ async function setupPayload() {
         collections: [Users, TestMedia, Posts],
         typescript: { autoGenerate: false },
       }),
-    });
+    }));
     return {
       payload,
       cleanup: async () => {

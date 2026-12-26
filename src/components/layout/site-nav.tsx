@@ -12,12 +12,17 @@ const NAV_ITEMS = [
   { href: "/karya/", label: "Penelitian & Karya" },
 ] as const;
 
+interface SiteNavProps {
+  showContact: boolean;
+}
+
 function isRouteActive(pathname: string, href: string): boolean {
   return pathname.replace(/\/+$/, "") === href.replace(/\/+$/, "");
 }
 
-export function SiteNav() {
+export function SiteNav({ showContact }: SiteNavProps) {
   const pathname = usePathname() ?? "/";
+  const isHome = isRouteActive(pathname, "/");
   const mobileMenu = useRef<HTMLDetailsElement>(null);
   const menuTrigger = useRef<HTMLElement>(null);
 
@@ -70,6 +75,23 @@ export function SiteNav() {
             </Link>
           );
         })}
+        {showContact ? (
+          isHome ? (
+            <a
+              href="#kontak"
+              className="inline-flex min-h-11 items-center border-b-2 border-transparent text-base text-foreground transition-colors hover:text-primary motion-reduce:transition-none"
+            >
+              Kontak
+            </a>
+          ) : (
+            <Link
+              href="/#kontak"
+              className="inline-flex min-h-11 items-center border-b-2 border-transparent text-base text-foreground transition-colors hover:text-primary motion-reduce:transition-none"
+            >
+              Kontak
+            </Link>
+          )
+        ) : null}
       </nav>
 
       <details
@@ -115,6 +137,25 @@ export function SiteNav() {
               </Link>
             );
           })}
+          {showContact ? (
+            isHome ? (
+              <a
+                href="#kontak"
+                onClick={closeMobileMenu}
+                className="flex min-h-11 items-center rounded-md px-3 text-base text-foreground hover:bg-card hover:text-primary motion-safe:transition-colors"
+              >
+                Kontak
+              </a>
+            ) : (
+              <Link
+                href="/#kontak"
+                onNavigate={closeMobileMenu}
+                className="flex min-h-11 items-center rounded-md px-3 text-base text-foreground hover:bg-card hover:text-primary motion-safe:transition-colors"
+              >
+                Kontak
+              </Link>
+            )
+          ) : null}
         </nav>
       </details>
     </>

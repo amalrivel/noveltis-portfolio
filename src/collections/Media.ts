@@ -1,6 +1,9 @@
 import { APIError, type CollectionConfig, type Payload, type Where } from "payload";
 import { canManagePortfolio, isMvpRole } from "./Users";
 
+/** Request context key used by the one-time import to track filenames written before commit. */
+export const TRACK_IMPORTED_MEDIA_CONTEXT_KEY = "noveltis:track-imported-media-files";
+
 const relationId = (value: unknown): string | null => {
   if (typeof value === "number" || typeof value === "string") return String(value);
   if (value && typeof value === "object" && "id" in value) {
@@ -226,6 +229,10 @@ export const Media: CollectionConfig = {
     beforeChange: [
       async ({ data, operation, originalDoc, req }) => {
         if (operation === "create") {
+          if (typeof data.filename === "string") {
+            const tracked = req.context?.[TRACK_IMPORTED_MEDIA_CONTEXT_KEY];
+            if (tracked instanceof Set) tracked.add(data.filename);
+          }
           if (req.user?.role === "owner") {
             if (typeof data.mimeType !== "string" || !data.mimeType.startsWith("image/")) {
               throw new APIError("Foto profil harus berupa gambar.", 400);

@@ -39,6 +39,7 @@ const validatePublicId: TextFieldSingleValidation = async (value, { id, req }) =
     limit: 1,
     depth: 0,
     overrideAccess: true,
+    req,
   });
   const conflict = existing.docs.some((doc) => String(doc.id) !== String(id));
   return conflict ? "ID publik sudah digunakan." : true;
@@ -93,6 +94,7 @@ export const Works: CollectionConfig = {
               limit: 1,
               depth: 0,
               overrideAccess: true,
+              req,
             });
             if (existing.totalDocs === 0) break;
             candidate = `${base}-${suffix}`;

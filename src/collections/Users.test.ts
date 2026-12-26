@@ -10,6 +10,7 @@ import { Media } from "./Media";
 import { Posts } from "./Posts";
 import { Users, canManagePortfolio } from "./Users";
 import { authenticateGoogleClaims, isMvpRole } from "../lib/firebase-cms-auth";
+import { withForcedSchemaPush } from "../lib/test-schema-push";
 
 const png = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
@@ -41,7 +42,7 @@ async function setupPayload() {
   } satisfies CollectionConfig;
   const payload = new BasePayload();
   try {
-    await payload.init({
+    await withForcedSchemaPush(() => payload.init({
       config: buildConfig({
         secret: "local-users-access-test",
         db: sqliteAdapter({ client: { url: ":memory:" } }),
@@ -49,7 +50,7 @@ async function setupPayload() {
         collections: [Users, TestMedia, Posts],
         typescript: { autoGenerate: false },
       }),
-    });
+    }));
     return {
       payload,
       cleanup: async () => {
@@ -71,6 +72,32 @@ async function setupPayload() {
     throw error;
   }
 }
+
+test("separate in-memory databases each receive the users schema after sequential setup", async () => {
+  const first = await setupPayload();
+  try {
+    await first.payload.create({
+      collection: "users",
+      data: { email: "admin@example.test", role: "admin", firebaseUid: "uid-schema-regression" },
+    });
+  } finally {
+    await first.cleanup();
+  }
+
+  const second = await setupPayload();
+  try {
+    const existing = await second.payload.find({ collection: "users", overrideAccess: true });
+    assert.equal(existing.totalDocs, 0);
+    const created = await second.payload.create({
+      collection: "users",
+      data: { email: "admin@example.test", role: "admin", firebaseUid: "uid-schema-regression" },
+    });
+    assert.equal(created.email, "admin@example.test");
+    assert.equal(created.firebaseUid, "uid-schema-regression");
+  } finally {
+    await second.cleanup();
+  }
+});
 
 test("isMvpRole accepts only admin and owner", () => {
   assert.deepEqual(["admin", "owner", "author", "editor", "", null, undefined].filter(isMvpRole), ["admin", "owner"]);

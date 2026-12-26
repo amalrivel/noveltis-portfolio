@@ -18,6 +18,7 @@ import { Posts } from "./Posts";
 import { Users } from "./Users";
 import { Works } from "./Works";
 import { Profile } from "../globals/Profile";
+import { withForcedSchemaPush } from "../lib/test-schema-push";
 
 type Work = DataFromCollectionSlug<"works">;
 type WorkCreateData = RequiredDataFromCollectionSlug<"works">;
@@ -57,7 +58,7 @@ async function setupPayload() {
   } satisfies CollectionConfig;
   const payload = new BasePayload();
   try {
-    await payload.init({
+    await withForcedSchemaPush(() => payload.init({
       config: buildConfig({
         secret: "local-works-test",
         db: sqliteAdapter({ client: { url: ":memory:" } }),
@@ -66,7 +67,7 @@ async function setupPayload() {
         globals: [Profile],
         typescript: { autoGenerate: false },
       }),
-    });
+    }));
     return {
       payload,
       cleanup: async () => {

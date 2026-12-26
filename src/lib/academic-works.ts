@@ -3,15 +3,18 @@ import type {
   AwardEntry,
   BookEntry,
   CareerEntry,
+  ContactData,
   CopyrightEntry,
   EducationEntry,
   FeaturedWorkItem,
   PortfolioData,
+  ProfileData,
   ResearchEntry,
   TrainingEntry,
 } from "@/types/portfolio";
 
 const UNKNOWN_TIME_LABEL = "Tahun belum dikonfirmasi";
+export const SITE_NAME = "Dr. Novelti, M.Hum.";
 
 function assertValidEntries<T extends { id: string }>(
   groupName: string,
@@ -36,7 +39,7 @@ function assertValidEntries<T extends { id: string }>(
 }
 
 /**
- * Validates required fields, unique IDs, and featured references at build time.
+ * Validates required fields, unique IDs, and featured references for JSON imports and tests.
  */
 export function getValidatedPortfolio(data: PortfolioData = rawPortfolio): PortfolioData {
   const seenIds = new Set<string>();
@@ -163,6 +166,33 @@ export function getSafeExternalUrl(rawUrl?: string | null): string | null {
   }
 }
 
+/** Uses the site name when the CMS profile has no name yet. */
+export function getSiteDisplayName(profile: Pick<ProfileData, "fullName">): string {
+  return profile.fullName.trim() || SITE_NAME;
+}
+
+export function getSiteTitle(profile: Pick<ProfileData, "fullName" | "role">): string {
+  const name = getSiteDisplayName(profile);
+  const role = profile.role.trim();
+  return role ? `${name} · ${role}` : name;
+}
+
+export interface VisibleContact {
+  email: string | null;
+  academicLinks: Array<{ label: string; url: string }>;
+}
+
+/** Keeps only contact channels that are safe to render for visitors. */
+export function getVisibleContact(contact: ContactData): VisibleContact {
+  const email = contact.email?.trim() || null;
+  const academicLinks = (contact.academicLinks ?? []).flatMap((link) => {
+    const label = link.label.trim();
+    const url = getSafeExternalUrl(link.url);
+    return label && url ? [{ label, url }] : [];
+  });
+  return { email, academicLinks };
+}
+
 export function getSortedEducation(entries: EducationEntry[]): EducationEntry[] {
   return sortByNewest(entries, (item) => item.endYear ?? item.startYear ?? null);
 }
@@ -188,15 +218,63 @@ export function getSortedCopyrights(entries: CopyrightEntry[]): CopyrightEntry[]
   return sortByNewest(entries, (item) => parseDateTimestamp(item.registrationDate));
 }
 
+export function getSortedAwards(entries: AwardEntry[]): AwardEntry[] {
+  return sortByNewest(entries, (item) => item.year ?? null);
+}
+
+// Fixed DOM targets present on the works archive and profile pages.
+const FIXED_PAGE_IDS = new Set([
+  "awal-halaman",
+  "konten-utama",
+  "daftar-isi-karya",
+  "judul-penelitian",
+  "judul-buku",
+  "judul-hak-cipta",
+  "penelitian",
+  "buku",
+  "hak-cipta",
+]);
+
+const FRAGMENT_NAMESPACE = "karya-";
+
+/**
+ * Maps public IDs to DOM IDs with a stable per-ID rule, so shared fragments never change when
+ * other works are added, removed, or reordered. IDs that collide with fixed page targets or
+ * already use the namespace prefix are prefixed, keeping every mapped ID unique.
+ */
+export function getArchiveWorkAnchors(publicIds: string[]): Map<string, string> {
+  const anchors = new Map<string, string>();
+  for (const publicId of publicIds) {
+    const anchor =
+      FIXED_PAGE_IDS.has(publicId) || publicId.startsWith(FRAGMENT_NAMESPACE)
+        ? `${FRAGMENT_NAMESPACE}${publicId}`
+        : publicId;
+    anchors.set(publicId, anchor);
+  }
+  return anchors;
+}
+
+/** Awards live on the profile page; other featured works link into the works archive. */
+export function getFeaturedWorkHref(
+  item: Pick<FeaturedWorkItem, "id" | "category" | "anchorId">,
+): string {
+  const anchor = item.anchorId ?? getArchiveWorkAnchors([item.id]).get(item.id) ?? item.id;
+  return item.category === "penghargaan" ? `/profil/#${anchor}` : `/karya/#${anchor}`;
+}
+
 /**
  * Resolves up to 3 featured work items in editorial order by stable ID.
  */
 export function getFeaturedWorks(data: PortfolioData): FeaturedWorkItem[] {
   const lookup = new Map<string, FeaturedWorkItem>();
+  const anchors = getArchiveWorkAnchors(
+    [...data.research, ...data.books, ...data.copyrights, ...(data.awards ?? [])].map((item) => item.id),
+  );
 
   for (const item of data.research) {
     lookup.set(item.id, {
       id: item.id,
+      anchorId: anchors.get(item.id) ?? item.id,
       category: "penelitian",
       categoryLabel: item.isSelfPublication ? "Publikasi mandiri" : "Penelitian",
       title: item.title,
@@ -208,6 +286,7 @@ export function getFeaturedWorks(data: PortfolioData): FeaturedWorkItem[] {
   for (const item of data.books) {
     lookup.set(item.id, {
       id: item.id,
+      anchorId: anchors.get(item.id) ?? item.id,
       category: "buku",
       categoryLabel: "Buku",
       title: item.title,
@@ -219,6 +298,7 @@ export function getFeaturedWorks(data: PortfolioData): FeaturedWorkItem[] {
   for (const item of data.copyrights) {
     lookup.set(item.id, {
       id: item.id,
+      anchorId: anchors.get(item.id) ?? item.id,
       category: "hak-cipta",
       categoryLabel: "Hak cipta",
       title: item.title,
@@ -230,6 +310,7 @@ export function getFeaturedWorks(data: PortfolioData): FeaturedWorkItem[] {
   for (const item of data.awards ?? []) {
     lookup.set(item.id, {
       id: item.id,
+      anchorId: anchors.get(item.id) ?? item.id,
       category: "penghargaan",
       categoryLabel: "Penghargaan",
       title: item.title,

@@ -17,6 +17,7 @@ import { Posts } from "../collections/Posts";
 import { Users } from "../collections/Users";
 import { Works } from "../collections/Works";
 import { Profile } from "./Profile";
+import { withForcedSchemaPush } from "../lib/test-schema-push";
 
 type PostBody = DataFromCollectionSlug<"posts">["body"];
 
@@ -105,7 +106,7 @@ async function setupPayload() {
   const TestMedia = { ...Media, upload: { staticDir: dir } } satisfies CollectionConfig;
   const payload = new BasePayload();
   try {
-    await payload.init({
+    await withForcedSchemaPush(() => payload.init({
       config: buildConfig({
         secret: "local-profile-test",
         db: sqliteAdapter({ client: { url: ":memory:" } }),
@@ -114,7 +115,7 @@ async function setupPayload() {
         globals: [Profile],
         typescript: { autoGenerate: false },
       }),
-    });
+    }));
     return {
       payload,
       dir,

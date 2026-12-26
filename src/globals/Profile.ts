@@ -33,6 +33,7 @@ const validateProfilePhoto: UploadFieldSingleValidation = async (value, { req })
     id,
     depth: 0,
     overrideAccess: true,
+    req,
   }).catch(() => null) as { mimeType?: string | null; alt?: string | null } | null;
   if (!media) return "Media foto profil tidak ditemukan.";
   if (!media.mimeType?.startsWith("image/")) return "Foto profil harus berupa gambar.";
@@ -243,6 +244,7 @@ export const Profile: GlobalConfig = {
                   limit: ids.length,
                   depth: 0,
                   overrideAccess: true,
+                  req,
                 });
                 return found.totalDocs === ids.length ? true : "Karya pilihan tidak ditemukan.";
               },

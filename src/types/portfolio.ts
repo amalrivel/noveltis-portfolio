@@ -130,6 +130,7 @@ export interface PortfolioData {
 
 export interface FeaturedWorkItem {
   id: string;
+  anchorId?: string;
   category: "penelitian" | "buku" | "hak-cipta" | "penghargaan";
   categoryLabel: string;
   title: string;

@@ -13,6 +13,20 @@ import { Profile } from "./globals/Profile";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
+const projectRoot = path.resolve(dirname, "..");
+
+// The one-time import script opts into adapter transactions; dev server requests keep the default no-op.
+const portfolioImportTransactions = process.env.PORTFOLIO_IMPORT_TRANSACTIONS === "1";
+const mediaDir = process.env.PAYLOAD_MEDIA_DIR;
+const mediaCollection = mediaDir
+  ? {
+      ...Media,
+      upload: {
+        ...(typeof Media.upload === "object" && Media.upload !== null ? Media.upload : {}),
+        staticDir: path.resolve(projectRoot, mediaDir),
+      },
+    }
+  : Media;
 
 export default buildConfig({
   admin: {
@@ -24,7 +38,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Works, Posts],
+  collections: [Users, mediaCollection, Works, Posts],
   globals: [Profile],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [
@@ -41,6 +55,7 @@ export default buildConfig({
     client: {
       url: process.env.DATABASE_URL || "",
     },
+    ...(portfolioImportTransactions ? { transactionOptions: { behavior: "immediate" as const } } : {}),
   }),
   sharp,
   plugins: [],

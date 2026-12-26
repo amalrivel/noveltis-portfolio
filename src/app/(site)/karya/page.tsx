@@ -2,42 +2,40 @@ import type { Metadata } from "next";
 import {
   formatIndonesianDate,
   formatSingleYear,
+  getArchiveWorkAnchors,
   getSafeExternalUrl,
+  getSiteDisplayName,
   getSortedBooks,
   getSortedCopyrights,
   getSortedResearch,
-  getValidatedPortfolio,
 } from "@/lib/academic-works";
+import { getPortfolio } from "@/lib/portfolio";
 
-export const metadata: Metadata = {
-  title: "Penelitian & Karya · Dr. Novelti, M.Hum.",
-  description:
-    "Arsip pengalaman penelitian, buku, dan pencatatan hak cipta Dr. Novelti, M.Hum.",
-  alternates: {
-    canonical: "/karya/",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { profile } = await getPortfolio();
+  const name = getSiteDisplayName(profile);
+  return {
+    title: `Penelitian & Karya · ${name}`,
+    description: `Arsip pengalaman penelitian, buku, dan pencatatan hak cipta ${name}`,
+    alternates: {
+      canonical: "/karya/",
+    },
+  };
+}
 
-export default function KaryaPage() {
-  const data = getValidatedPortfolio();
+export default async function KaryaPage() {
+  const data = await getPortfolio();
   const research = getSortedResearch(data.research);
   const books = getSortedBooks(data.books);
   const copyrights = getSortedCopyrights(data.copyrights);
+  const archiveAnchors = getArchiveWorkAnchors(
+    [...research, ...books, ...copyrights].map((item) => item.id),
+  );
   const archiveSections = [
     { id: "penelitian", label: "Penelitian", count: research.length },
     { id: "buku", label: "Buku", count: books.length },
     { id: "hak-cipta", label: "Hak cipta", count: copyrights.length },
-  ];
-  const availableSection = archiveSections.find(({ count }) => count > 0);
-  const availableLink = availableSection && (
-    <>
-      {" "}
-      <a href={`#${availableSection.id}`} className="entry-link">
-        Lihat kategori {availableSection.label}
-      </a>
-      .
-    </>
-  );
+  ].filter(({ count }) => count > 0);
 
   return (
     <main
@@ -51,29 +49,30 @@ export default function KaryaPage() {
           Arsip ini memuat pengalaman penelitian, buku, dan pencatatan hak cipta. Tahun pada kolom penelitian mengikuti catatan CV. Rincian penerbitan dicantumkan jika tersedia.
         </p>
 
-        <nav
-          aria-labelledby="daftar-isi-karya"
-          className="mt-6 flex w-fit max-w-full flex-wrap items-center gap-x-5 rounded-xl border border-border bg-card px-4 py-2 print:hidden"
-        >
-          <p id="daftar-isi-karya" className="text-sm font-semibold text-muted-foreground">
-            Daftar isi
-          </p>
-          <ul className="flex flex-wrap gap-x-4">
-            {archiveSections.map(({ id, label, count }) => (
-              <li key={id}>
-                <a href={`#${id}`} className="entry-link inline-flex min-h-11 min-w-11 items-center justify-center font-medium">
-                  {label}
-                  {count === 0 ? <span className="ml-1 text-sm font-normal text-muted-foreground"> (belum ada)</span> : null}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {archiveSections.length > 0 ? (
+          <nav
+            aria-labelledby="daftar-isi-karya"
+            className="mt-6 flex w-fit max-w-full flex-wrap items-center gap-x-5 rounded-xl border border-border bg-card px-4 py-2 print:hidden"
+          >
+            <p id="daftar-isi-karya" className="text-sm font-semibold text-muted-foreground">
+              Daftar isi
+            </p>
+            <ul className="flex flex-wrap gap-x-4">
+              {archiveSections.map(({ id, label }) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="entry-link inline-flex min-h-11 min-w-11 items-center justify-center font-medium">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
       </section>
 
-      <section id="penelitian" aria-labelledby="judul-penelitian" tabIndex={-1} className="mt-10 scroll-mt-8">
-        <h2 id="judul-penelitian" className="section-title">Pengalaman penelitian</h2>
-        {research.length > 0 ? (
+      {research.length > 0 ? (
+        <section id="penelitian" aria-labelledby="judul-penelitian" tabIndex={-1} className="mt-10 scroll-mt-8">
+          <h2 id="judul-penelitian" className="section-title">Pengalaman penelitian</h2>
           <ul className="entry-list">
             {research.map((item) => {
               const safeUrl = getSafeExternalUrl(item.url);
@@ -99,12 +98,13 @@ export default function KaryaPage() {
               return (
                 <li
                   key={item.id}
-                  id={item.id}
+                  id={archiveAnchors.get(item.id) ?? item.id}
                   className="entry-row scroll-mt-8"
                   tabIndex={-1}
                 >
                   <span className="entry-meta">
                     {formatSingleYear(item.cvYear ?? item.publicationYear)}
+                    {item.isSelfPublication ? " · Publikasi mandiri" : null}
                   </span>
                   <div>
                     <h3 className="entry-title">
@@ -131,17 +131,12 @@ export default function KaryaPage() {
               );
             })}
           </ul>
-        ) : (
-          <p className="mt-4 text-muted-foreground">
-            Belum ada entri penelitian yang dapat ditampilkan.
-            {availableLink}
-          </p>
-        )}
-      </section>
+        </section>
+      ) : null}
 
-      <section id="buku" aria-labelledby="judul-buku" tabIndex={-1} className="mt-10 scroll-mt-8 md:mt-14">
-        <h2 id="judul-buku" className="section-title">Buku</h2>
-        {books.length > 0 ? (
+      {books.length > 0 ? (
+        <section id="buku" aria-labelledby="judul-buku" tabIndex={-1} className="mt-10 scroll-mt-8 md:mt-14">
+          <h2 id="judul-buku" className="section-title">Buku</h2>
           <ul className="entry-list">
             {books.map((item) => {
               const safeUrl = getSafeExternalUrl(item.url);
@@ -157,7 +152,7 @@ export default function KaryaPage() {
               return (
                 <li
                   key={item.id}
-                  id={item.id}
+                  id={archiveAnchors.get(item.id) ?? item.id}
                   className="entry-row scroll-mt-8"
                   tabIndex={-1}
                 >
@@ -188,7 +183,7 @@ export default function KaryaPage() {
                       </p>
                     ) : null}
                     <a
-                      href={`#${item.id}`}
+                      href={`#${archiveAnchors.get(item.id) ?? item.id}`}
                       aria-label={`Tautan entri: ${item.title}`}
                       className="entry-link inline-flex min-h-11 items-center text-sm print:hidden"
                     >
@@ -199,25 +194,21 @@ export default function KaryaPage() {
               );
             })}
           </ul>
-        ) : (
-          <p className="mt-4 text-muted-foreground">
-            Belum ada buku yang dapat ditampilkan.
-            {availableLink}
-          </p>
-        )}
-      </section>
+        </section>
+      ) : null}
 
-      <section id="hak-cipta" aria-labelledby="judul-hak-cipta" tabIndex={-1} className="mt-10 scroll-mt-8 md:mt-14">
-        <h2 id="judul-hak-cipta" className="section-title">Pencatatan hak cipta</h2>
-        {copyrights.length > 0 ? (
+      {copyrights.length > 0 ? (
+        <section id="hak-cipta" aria-labelledby="judul-hak-cipta" tabIndex={-1} className="mt-10 scroll-mt-8 md:mt-14">
+          <h2 id="judul-hak-cipta" className="section-title">Pencatatan hak cipta</h2>
           <ul className="entry-list">
             {copyrights.map((item) => {
               const safeUrl = getSafeExternalUrl(item.url);
               return (
                 <li
                   key={item.id}
-                  id={item.id}
+                  id={archiveAnchors.get(item.id) ?? item.id}
                   className="entry-row scroll-mt-8"
+                  tabIndex={-1}
                 >
                   <span className="entry-meta">
                     {formatIndonesianDate(item.registrationDate)}
@@ -250,13 +241,8 @@ export default function KaryaPage() {
               );
             })}
           </ul>
-        ) : (
-          <p className="mt-4 text-muted-foreground">
-            Belum ada entri hak cipta yang dapat ditampilkan.
-            {availableLink}
-          </p>
-        )}
-      </section>
+        </section>
+      ) : null}
     </main>
   );
 }
