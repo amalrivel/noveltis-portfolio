@@ -1,3 +1,4 @@
+import { AdminOnlyTextField as AdminOnlyTextField_f6b9ab32eb1820e12293035a4ac0815f } from '../../../app/(payload)/admin/form-helpers'
 import { SlugField as SlugField_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -22,11 +23,19 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { FieldRowLabel as FieldRowLabel_f6b9ab32eb1820e12293035a4ac0815f } from '../../../app/(payload)/admin/form-helpers'
+import { MediaManagementLink as MediaManagementLink_f6b9ab32eb1820e12293035a4ac0815f } from '../../../app/(payload)/admin/form-helpers'
+import { AdminNav as AdminNav_413d7c0be3db21694be618065862811a } from '../../../app/(payload)/admin/admin-header'
+import { AdminHeader as AdminHeader_413d7c0be3db21694be618065862811a } from '../../../app/(payload)/admin/admin-header'
+import { AdminLogo as AdminLogo_11d44611edc8282a59c16154fb0d5cbe } from '../../../app/(payload)/admin/admin-login'
 import { GoogleLogin as GoogleLogin_a3258d8116ef3e8a474a99c3e9be0c29 } from '../../../app/(payload)/admin/google-login'
+import { AdminLoginIntro as AdminLoginIntro_11d44611edc8282a59c16154fb0d5cbe } from '../../../app/(payload)/admin/admin-login'
+import { AdminDashboard as AdminDashboard_e1829f626b260f476f2f96bd0f47ccfd } from '../../../app/(payload)/admin/admin-dashboard'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/app/(payload)/admin/form-helpers#AdminOnlyTextField": AdminOnlyTextField_f6b9ab32eb1820e12293035a4ac0815f,
   "@payloadcms/next/client#SlugField": SlugField_2b8867833a34864a02ddf429b0728a40,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -51,6 +60,13 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "/app/(payload)/admin/form-helpers#FieldRowLabel": FieldRowLabel_f6b9ab32eb1820e12293035a4ac0815f,
+  "/app/(payload)/admin/form-helpers#MediaManagementLink": MediaManagementLink_f6b9ab32eb1820e12293035a4ac0815f,
+  "/app/(payload)/admin/admin-header#AdminNav": AdminNav_413d7c0be3db21694be618065862811a,
+  "/app/(payload)/admin/admin-header#AdminHeader": AdminHeader_413d7c0be3db21694be618065862811a,
+  "/app/(payload)/admin/admin-login#AdminLogo": AdminLogo_11d44611edc8282a59c16154fb0d5cbe,
   "/app/(payload)/admin/google-login#GoogleLogin": GoogleLogin_a3258d8116ef3e8a474a99c3e9be0c29,
+  "/app/(payload)/admin/admin-login#AdminLoginIntro": AdminLoginIntro_11d44611edc8282a59c16154fb0d5cbe,
+  "/app/(payload)/admin/admin-dashboard#AdminDashboard": AdminDashboard_e1829f626b260f476f2f96bd0f47ccfd,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

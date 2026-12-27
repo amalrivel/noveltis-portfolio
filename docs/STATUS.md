@@ -1,4 +1,4 @@
-# Status proyek · 26 Desember 2026
+# Status proyek · 27 Desember 2026
 
 **CMS lokal** — Next.js menggunakan Payload dan SQLite. Dashboard memiliki login Google melalui Firebase Auth Emulator. Akses diberikan melalui UID dan peran Administrator atau Penulis. Petunjuk menyiapkan akun ada di [README](../README.md).
 
@@ -14,7 +14,15 @@ SQLite dan unggahan tetap lokal. [Alur pemeriksaan](../README.md#pemeriksaan-dan
 
 **Prioritas MVP · 26 Desember 2026** — Amal menyetujui [rancangan](superpowers/specs/2026-12-26-mvp-profil-karya-design.md). Ibu mengelola profil dan karya melalui Payload dengan login Google terbatas. Perubahan langsung terbit. Pertahankan desain publik dan sembunyikan Tulisan hingga setelah MVP. Login masih terbatas pada emulator lokal.
 
-**Alur kerja MVP** — Setelah paket 06, Amal akan [mencoba dashboard sebagai Pemilik](UJI-MANUAL-MVP.md) di `dev` dengan SQLite dan media latihan sebelum paket 07. Amal mendelegasikan dan memverifikasi secara manual. Impor nyata dan deployment tetap di luar penugasan.
+**Uji manual MVP** — Saat [mencoba dashboard](UJI-MANUAL-MVP.md), Amal langsung bingung harus mulai dari mana. Perbedaan visual dengan situs publik membuat perpindahan ke dashboard terasa asing bahkan sebelum membuka formulir.
+
+**Prioritas 06.5 · 27 Desember** — Amal menyetujui [penyesuaian Payload Admin](superpowers/specs/penyesuaian-payload-admin.md) dengan navigasi horizontal mengikuti [arah desain situs](../DESIGN.md). Halaman publik tetap untuk pengunjung, tanpa mode edit. [Rencana 06.5A–D](superpowers/plans/2026-12-27-payload-admin.md) dan [empat prompt](superpowers/plans/serah-terima-mvp-06.5.md) tersedia. Paket 06.5C menunggu verifikasi Amal. Paket 06.5D belum dikerjakan. Amal mendelegasikan dan memverifikasi setiap paket secara manual. Paket 07 menunggu evaluasi dashboard.
+
+**06.5A selesai** — Amal melaporkan seluruh verifikasi berhasil setelah [revisi pertama](superpowers/plans/revisi-mvp-06.5A.md). Admin memakai bahasa Indonesia, tema terang dan font lokal Source Serif 4 serta Source Sans 3. Panduan pemeriksaan tersedia di [bagian A](UJI-MANUAL-MVP.md#a-bahasa-dan-identitas-visual-065a).
+
+**06.5B selesai** — Amal melaporkan seluruh verifikasi layar masuk, navigasi horizontal dan Dasbor berhasil setelah [revisi pertama B2](superpowers/plans/revisi-mvp-06.5B.md). Skenario pemeriksaan tersedia di [bagian B](UJI-MANUAL-MVP.md#b-login-navigasi-horizontal-dan-dasbor-065b).
+
+**06.5C siap diverifikasi Amal** — Tinjauan statis [revisi kedua](superpowers/plans/revisi-2-mvp-06.5C.md) selesai. Asersi Pembimbing serta petunjuk Kontak dan foto sudah selaras dengan konfigurasi. Buat ulang tipe dan peta impor sebelum pemeriksaan otomatis. Uji [bagian C](UJI-MANUAL-MVP.md#c-formulir-profil-karya-dan-foto-065c) dengan data latihan, termasuk akses Media setelah foto dilepas. Hasil eksekusi belum tersedia.
 
 **Implementasi paket 01–04** — Tulisan disembunyikan selama MVP. Peran Pemilik, global Profil, koleksi Karya dan pilihan Beranda sudah tersedia di Payload. Situs publik kemudian dialihkan ke CMS pada paket 06.
 

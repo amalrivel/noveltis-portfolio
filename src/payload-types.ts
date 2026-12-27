@@ -157,17 +157,19 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Kumpulan foto dan berkas situs. Melepas foto dari Profil tidak menghapus berkas di sini; menghapus berkas permanen hanya dapat dilakukan bila tidak sedang dipakai.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
   /**
-   * Uraian singkat isi gambar untuk pembaca layar.
+   * Wajib diisi. Jelaskan isi gambar dalam satu kalimat untuk pembaca layar.
    */
   alt: string;
   /**
-   * Diisi otomatis untuk unggahan baru Pemilik. Media lama tidak ditandai otomatis.
+   * Diisi otomatis untuk unggahan baru Pemilik. Media lama tidak ditandai otomatis. Pemilik hanya dapat mengubah atau menghapus media dengan Tujuan Foto profil sesuai perlindungan yang berlaku; Administrator memiliki kewenangan berbeda.
    */
   purpose?: 'profile' | null;
   updatedAt: string;
@@ -183,7 +185,7 @@ export interface Media {
   focalY?: number | null;
 }
 /**
- * Perubahan disimpan langsung ke CMS tanpa draf.
+ * Perubahan yang disimpan langsung tampil di situs publik.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "works".
@@ -191,23 +193,52 @@ export interface Media {
 export interface Work {
   id: number;
   /**
+   * Pilih jenis agar kolom yang sesuai ditampilkan.
+   */
+  kind: 'research' | 'publication' | 'book' | 'copyright' | 'award';
+  /**
+   * Judul karya. Wajib diisi.
+   */
+  title: string;
+  /**
    * Kosongkan agar dibuat otomatis dari judul. ID publik tidak berubah saat judul diubah.
    */
   publicId?: string | null;
   /**
-   * Pilih jenis agar kolom yang sesuai ditampilkan.
+   * Opsional. Nama penulis buku.
    */
-  kind: 'research' | 'publication' | 'book' | 'copyright' | 'award';
-  title: string;
   authors?: string | null;
   /**
-   * Tahun kegiatan menurut CV. Boleh kosong bila belum diketahui.
+   * Tahun kegiatan menurut CV, misalnya tahun penelitian atau penulisan. Boleh kosong.
    */
   cvYear?: number | null;
+  /**
+   * Tahun terbit atau publikasi. Boleh kosong. Berbeda dari tahun kegiatan.
+   */
   publicationYear?: number | null;
-  publicationDate?: string | null;
+  /**
+   * Opsional. Nama jurnal, prosiding, atau forum publikasi.
+   */
   venue?: string | null;
+  /**
+   * Opsional. Tanggal publikasi bila diketahui.
+   */
+  publicationDate?: string | null;
+  /**
+   * Opsional. Nama penerbit buku atau publikasi.
+   */
   publisher?: string | null;
+  /**
+   * Opsional. Kota penerbitan buku.
+   */
+  city?: string | null;
+  /**
+   * Opsional. Nomor ISBN bila ada.
+   */
+  isbn?: string | null;
+  /**
+   * Opsional. Nama seri terbitan.
+   */
   series?: string | null;
   volume?: string | null;
   issue?: string | null;
@@ -215,19 +246,38 @@ export interface Work {
   issn?: string | null;
   electronicIssn?: string | null;
   printIssn?: string | null;
-  isbn?: string | null;
   doi?: string | null;
-  city?: string | null;
+  /**
+   * Opsional. Nomor pencatatan hak cipta.
+   */
   registrationNumber?: string | null;
+  /**
+   * Opsional. Tanggal pencatatan hak cipta.
+   */
   registrationDate?: string | null;
+  /**
+   * Opsional. Contoh: Surat Pencatatan Ciptaan.
+   */
   documentType?: string | null;
+  /**
+   * Opsional. Nama lembaga atau orang yang memberi penghargaan.
+   */
   giver?: string | null;
+  /**
+   * Opsional. Tahun penghargaan diterima.
+   */
   year?: number | null;
+  /**
+   * Opsional. Penjelasan singkat tentang penghargaan.
+   */
   description?: string | null;
   /**
-   * Opsional. Harus berupa URL HTTP atau HTTPS.
+   * Opsional. Tempel alamat lengkap yang diawali http:// atau https://.
    */
   url?: string | null;
+  /**
+   * Opsional. Catatan tambahan untuk karya ini.
+   */
   note?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -395,15 +445,17 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "works_select".
  */
 export interface WorksSelect<T extends boolean = true> {
-  publicId?: T;
   kind?: T;
   title?: T;
+  publicId?: T;
   authors?: T;
   cvYear?: T;
   publicationYear?: T;
-  publicationDate?: T;
   venue?: T;
+  publicationDate?: T;
   publisher?: T;
+  city?: T;
+  isbn?: T;
   series?: T;
   volume?: T;
   issue?: T;
@@ -411,9 +463,7 @@ export interface WorksSelect<T extends boolean = true> {
   issn?: T;
   electronicIssn?: T;
   printIssn?: T;
-  isbn?: T;
   doi?: T;
-  city?: T;
   registrationNumber?: T;
   registrationDate?: T;
   documentType?: T;
@@ -480,97 +530,193 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Perubahan disimpan langsung ke CMS tanpa draf.
+ * Perubahan yang disimpan langsung tampil di situs publik.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "profile".
  */
 export interface Profile {
   id: number;
+  /**
+   * Isi data yang ingin ditampilkan. Kolom yang dikosongkan tidak ditampilkan di situs publik.
+   */
   profile?: {
+    /**
+     * Kosongkan bila ingin memakai nama situs.
+     */
     fullName?: string | null;
+    /**
+     * Opsional. Contoh: Dosen.
+     */
     role?: string | null;
+    /**
+     * Opsional. Instansi atau universitas tempat Anda bekerja.
+     */
     affiliation?: string | null;
+    /**
+     * Opsional. Tampil di Beranda. Kosongkan bila belum ingin ditampilkan.
+     */
     shortBio?: string | null;
+    /**
+     * Opsional. Tampil di halaman Profil. Kosongkan bila belum ingin ditampilkan.
+     */
     fullBio?: string | null;
+    /**
+     * Opsional. Contoh: Lektor Kepala.
+     */
     academicRank?: string | null;
+    /**
+     * Opsional. Tanggal mulai berlaku jabatan akademik.
+     */
     rankEffectiveDate?: string | null;
+    /**
+     * Opsional. Pekerjaan atau kegiatan utama.
+     */
     occupation?: string | null;
+    /**
+     * Opsional. Program studi.
+     */
     studyProgram?: string | null;
+    /**
+     * Opsional. Konsentrasi keilmuan.
+     */
     concentration?: string | null;
     /**
-     * Tambah, ubah, hapus, dan seret baris untuk mengatur urutan tampil.
+     * Tambahkan bidang kepakaran. Ubah atau hapus melalui tombol pada baris. Seret baris untuk mengatur urutan tampil di Beranda. Kosongkan daftar bila belum ada.
      */
     expertise?:
       | {
+          /**
+           * Wajib diisi. Contoh: Linguistik.
+           */
           label: string;
+          /**
+           * Opsional. Penjelasan singkat bidang.
+           */
           description?: string | null;
           id?: string | null;
         }[]
       | null;
     /**
-     * Batasi pada gambar. Isi teks alternatif pada media foto profil.
+     * Pilih gambar lama melalui "Pilih dari yang sudah ada" atau unggah gambar baru melalui "Buat Baru"/seret berkas. Untuk mengganti foto, lepas foto lama dengan ikon ×, pilih atau unggah gambar pengganti, lalu simpan Profil. Ikon pensil membuka data media. Melepas foto tidak menghapus berkas media. Teks alternatif wajib diisi. Pemilik hanya dapat mengubah atau menghapus media dengan Tujuan Foto profil sesuai perlindungan yang berlaku; Administrator memiliki kewenangan berbeda.
      */
     photo?: (number | null) | Media;
   };
+  /**
+   * Kosongkan email atau hapus baris tautan yang ingin disembunyikan. Kontak di Beranda akan hilang jika keduanya kosong.
+   */
   contact?: {
     /**
-     * Kosongkan bila email belum ingin ditampilkan.
+     * Kosongkan bila email belum ingin ditampilkan di Beranda.
      */
     email?: string | null;
     /**
-     * Tautan ditampilkan di Kontak Beranda dan footer. Seret baris untuk mengatur urutan.
+     * Tambahkan tautan profil akademik seperti Google Scholar, SINTA, atau LinkedIn. Ubah atau hapus melalui tombol pada baris. Untuk menghilangkan tautan, hapus baris tautan tersebut; Nama tautan dan Tautan wajib diisi selama baris masih ada. Seret baris untuk mengatur urutan.
      */
     academicLinks?:
       | {
+          /**
+           * Wajib diisi. Contoh: Google Scholar.
+           */
           label: string;
+          /**
+           * Wajib diisi. Harus diawali http:// atau https://.
+           */
           url: string;
           id?: string | null;
         }[]
       | null;
   };
   /**
-   * Tambah, ubah, hapus, dan seret baris untuk mengatur urutan.
+   * Tambahkan riwayat pendidikan. Ubah atau hapus melalui tombol pada baris. Seret baris untuk mengatur urutan. Kosongkan daftar bila belum ada.
    */
   education?:
     | {
+        /**
+         * Wajib diisi. Contoh: S1, S2, S3.
+         */
         degree: string;
+        /**
+         * Wajib diisi. Nama universitas atau institusi.
+         */
         institution: string;
+        /**
+         * Opsional. Bidang studi.
+         */
         field?: string | null;
+        /**
+         * Opsional. Judul skripsi, tesis, atau disertasi.
+         */
         thesis?: string | null;
+        /**
+         * Opsional. Ketik satu nama, lalu tekan Enter atau Tab untuk menambahkannya. Ulangi untuk pembimbing lain. Koma boleh menjadi bagian dari nama atau gelar.
+         */
         advisors?: string[] | null;
+        /**
+         * Opsional. Empat digit angka.
+         */
         startYear?: number | null;
+        /**
+         * Opsional. Empat digit angka.
+         */
         endYear?: number | null;
         id?: string | null;
       }[]
     | null;
   /**
-   * Tambah, ubah, hapus, dan seret baris untuk mengatur urutan.
+   * Tambahkan riwayat karier. Ubah atau hapus melalui tombol pada baris. Seret baris untuk mengatur urutan. Kosongkan daftar bila belum ada.
    */
   career?:
     | {
+        /**
+         * Wajib diisi. Contoh: Dosen atau Rektor.
+         */
         role: string;
+        /**
+         * Opsional. Nama institusi.
+         */
         institution?: string | null;
+        /**
+         * Opsional. Empat digit angka.
+         */
         startYear?: number | null;
+        /**
+         * Opsional. Empat digit angka.
+         */
         endYear?: number | null;
+        /**
+         * Centang bila posisi ini masih berjalan.
+         */
         isCurrent?: boolean | null;
+        /**
+         * Opsional. Catatan tambahan.
+         */
         note?: string | null;
         id?: string | null;
       }[]
     | null;
   /**
-   * Tambah, ubah, hapus, dan seret baris untuk mengatur urutan.
+   * Tambahkan riwayat pelatihan. Ubah atau hapus melalui tombol pada baris. Seret baris untuk mengatur urutan. Kosongkan daftar bila belum ada.
    */
   training?:
     | {
+        /**
+         * Wajib diisi. Nama pelatihan yang diikuti.
+         */
         title: string;
+        /**
+         * Opsional. Nama penyelenggara.
+         */
         organizer?: string | null;
+        /**
+         * Opsional. Empat digit angka.
+         */
         year?: number | null;
         id?: string | null;
       }[]
     | null;
   /**
-   * Pilih hingga tiga karya. Seret baris untuk mengatur urutan tampil di Beranda.
+   * Pilih hingga tiga karya untuk ditampilkan di Beranda. Seret baris untuk mengatur urutan. Untuk mengeluarkan karya dari Beranda, hapus barisnya di sini; karya tetap tersimpan di daftar Karya. Kosongkan daftar bila tidak ingin menampilkan karya pilihan.
    */
   featuredWorks?: (number | Work)[] | null;
   updatedAt?: string | null;

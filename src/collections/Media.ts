@@ -201,7 +201,11 @@ async function validateMediaTargets({
 export const Media: CollectionConfig = {
   slug: "media",
   labels: { singular: "Media", plural: "Media" },
-  admin: { group: "Konten", useAsTitle: "alt" },
+  admin: {
+    group: "Konten",
+    useAsTitle: "alt",
+    description: "Kumpulan foto dan berkas situs. Melepas foto dari Profil tidak menghapus berkas di sini; menghapus berkas permanen hanya dapat dilakukan bila tidak sedang dipakai.",
+  },
   access: {
     read: () => true,
     create: canManagePortfolio,
@@ -285,7 +289,7 @@ export const Media: CollectionConfig = {
       label: "Teks alternatif",
       type: "text",
       required: true,
-      admin: { description: "Uraian singkat isi gambar untuk pembaca layar." },
+      admin: { description: "Wajib diisi. Jelaskan isi gambar dalam satu kalimat untuk pembaca layar." },
     },
     {
       name: "purpose",
@@ -294,7 +298,7 @@ export const Media: CollectionConfig = {
       options: [{ label: "Foto profil", value: "profile" }],
       admin: {
         readOnly: true,
-        description: "Diisi otomatis untuk unggahan baru Pemilik. Media lama tidak ditandai otomatis.",
+        description: "Diisi otomatis untuk unggahan baru Pemilik. Media lama tidak ditandai otomatis. Pemilik hanya dapat mengubah atau menghapus media dengan Tujuan Foto profil sesuai perlindungan yang berlaku; Administrator memiliki kewenangan berbeda.",
       },
     },
   ],

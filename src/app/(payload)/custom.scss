@@ -1,0 +1,1005 @@
+/* Package 06.5A: admin palette, typography and control states from DESIGN.md. */
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("./fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("./fonts/source-serif-4-latin-wght-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("./fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("./fonts/source-sans-3-latin-wght-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/*
+ * Every rule is scoped to `html[data-theme='light']`. Payload's admin theme is
+ * locked to light, while public pages do not set `data-theme`, so admin styles
+ * cannot leak into the site.
+ */
+html[data-theme='light'] {
+  color-scheme: light;
+
+  --admin-bg: #FAF8F3;
+  --admin-surface: #F3EFE6;
+  --admin-text: #252522;
+  --admin-primary: #792E38;
+  --admin-primary-hover: #63242D;
+  --admin-border: #DCD6CC;
+  /* Control borders need at least 3:1 against both #FAF8F3 and #F3EFE6. */
+  --admin-control-border: #8F8476;
+  --admin-control-border-hover: #7D7265;
+  --admin-surface-disabled: #EAE4D8;
+  --admin-muted: #625E58;
+  --admin-error: #9E2A2B;
+  --admin-error-surface: #FBEDEC;
+
+  --theme-bg: var(--admin-bg);
+  --theme-bg-color: var(--admin-bg);
+  --theme-input-bg: var(--admin-surface);
+  --theme-text: var(--admin-text);
+  --theme-border-color: var(--admin-border);
+  --theme-overlay: rgba(37, 37, 34, 0.5);
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --accessibility-outline: 2px solid var(--admin-primary);
+  --accessibility-outline-offset: 2px;
+  /* Payload uses success-400 for checkbox and radio focus rings. */
+  --theme-success-400: var(--admin-primary);
+  --style-radius-s: 4px;
+  --style-radius-m: 6px;
+  --style-radius-l: 8px;
+
+  /* Warm neutral ramp replacing Payload's cool grey scale. */
+  --color-base-0: #FAF8F3;
+  --color-base-50: #F3EFE6;
+  --color-base-100: #EAE4D8;
+  --color-base-150: #DCD6CC;
+  --color-base-200: #CFC7BA;
+  --color-base-250: #BFB6A8;
+  --color-base-300: #A99F90;
+  --color-base-350: #948A7C;
+  --color-base-400: #6F675C;
+  --color-base-450: #665E54;
+  --color-base-500: #625E58;
+  --color-base-550: #56524C;
+  --color-base-600: #4B4842;
+  --color-base-650: #403D38;
+  --color-base-700: #36342F;
+  --color-base-750: #2D2C28;
+  --color-base-800: #252522;
+  --color-base-850: #1F1F1D;
+  --color-base-900: #1A1A18;
+  --color-base-950: #141413;
+  --color-base-1000: #0E0E0D;
+
+  --color-success-50: #F2F7EE;
+  --color-success-100: #E4EFDC;
+  --color-success-150: #D4E5C7;
+  --color-success-200: #C1DAAE;
+  --color-success-250: #AECD97;
+  --color-success-300: #9ABF80;
+  --color-success-350: #84AF69;
+  --color-success-400: #6F9E55;
+  --color-success-450: #5D8E46;
+  --color-success-500: #4F7D3C;
+  --color-success-550: #456E34;
+  --color-success-600: #3C612E;
+  --color-success-650: #345428;
+  --color-success-700: #2D4924;
+  --color-success-750: #26401F;
+  --color-success-800: #21381C;
+  --color-success-850: #1B2F18;
+  --color-success-900: #162614;
+  --color-success-950: #101B0F;
+
+  --color-warning-50: #FCF5E8;
+  --color-warning-100: #F8EBD3;
+  --color-warning-150: #F2DCB5;
+  --color-warning-200: #EBCB93;
+  --color-warning-250: #E3B96F;
+  --color-warning-300: #DAA74D;
+  --color-warning-350: #D09634;
+  --color-warning-400: #C28622;
+  --color-warning-450: #B07718;
+  --color-warning-500: #9D6814;
+  --color-warning-550: #8A5B12;
+  --color-warning-600: #7A5010;
+  --color-warning-650: #69450F;
+  --color-warning-700: #593B0D;
+  --color-warning-750: #4A310C;
+  --color-warning-800: #3D280B;
+  --color-warning-850: #302009;
+  --color-warning-900: #241807;
+  --color-warning-950: #181004;
+
+  --color-error-50: #FBEDEC;
+  --color-error-100: #F7E1DF;
+  --color-error-150: #F2D2CF;
+  --color-error-200: #EDC2BE;
+  --color-error-250: #E7B2AD;
+  --color-error-300: #DE9C97;
+  --color-error-350: #D68580;
+  --color-error-400: #CC6E69;
+  --color-error-450: #BE5551;
+  --color-error-500: #AD3E3A;
+  --color-error-550: #A0332F;
+  --color-error-600: #9E2A2B;
+  --color-error-650: #8C2729;
+  --color-error-700: #7B2427;
+  --color-error-750: #6B2024;
+  --color-error-800: #5C1D21;
+  --color-error-850: #4C1A1D;
+  --color-error-900: #3F171A;
+  --color-error-950: #2F1114;
+}
+
+html[data-theme='light'],
+html[data-theme='light'] body {
+  background-color: var(--admin-bg);
+  color: var(--admin-text);
+}
+
+html[data-theme='light'] body {
+  font-family: var(--font-body);
+}
+
+html[data-theme='light'] h1,
+html[data-theme='light'] h2,
+html[data-theme='light'] h3,
+html[data-theme='light'] h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+html[data-theme='light'] ::selection {
+  background-color: var(--admin-primary);
+  color: #FFFFFF;
+}
+
+/* Links and focus */
+html[data-theme='light'] a:not(.btn):not(.nav__link) {
+  color: var(--admin-primary);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+html[data-theme='light'] a:not(.btn):not(.nav__link):hover {
+  color: var(--admin-primary-hover);
+  text-decoration-thickness: 2px;
+}
+
+html[data-theme='light'] :focus-visible {
+  outline: 2px solid var(--admin-primary);
+  outline-offset: 2px;
+}
+
+/* Buttons */
+html[data-theme='light'] .btn--style-primary {
+  --color: #FFFFFF;
+  --bg-color: var(--admin-primary);
+  --hover-bg: var(--admin-primary-hover);
+  --hover-color: #FFFFFF;
+  font-weight: 600;
+}
+
+html[data-theme='light'] .btn--style-primary.btn--disabled {
+  --bg-color: var(--theme-elevation-200);
+  --color: var(--theme-elevation-700);
+  --hover-bg: var(--bg-color);
+  --hover-color: var(--color);
+}
+
+html[data-theme='light'] .btn--style-secondary {
+  --color: var(--admin-primary);
+  --btn-border: 1px solid var(--admin-primary);
+  --hover-bg: var(--admin-surface);
+  --hover-color: var(--admin-primary-hover);
+  --hover-btn-border: 1px solid var(--admin-primary-hover);
+  font-weight: 500;
+}
+
+html[data-theme='light'] .btn--style-secondary.btn--disabled {
+  --color: var(--admin-muted);
+  --btn-border: 1px solid var(--admin-border);
+  --hover-color: var(--admin-muted);
+  --hover-btn-border: 1px solid var(--admin-border);
+}
+
+/* Active navigation and tabs */
+html[data-theme='light'] .nav__link {
+  color: var(--admin-text);
+}
+
+html[data-theme='light'] .nav__link:hover,
+html[data-theme='light'] .nav__link:focus-visible,
+html[data-theme='light'] .nav__link.active,
+html[data-theme='light'] .nav__link:has(.nav__link-indicator) {
+  color: var(--admin-primary);
+}
+
+html[data-theme='light'] .nav__link-indicator {
+  background-color: var(--admin-primary);
+}
+
+html[data-theme='light'] .tabs-field__tab-button {
+  opacity: 1;
+  color: var(--admin-muted);
+}
+
+html[data-theme='light'] .tabs-field__tab-button:hover,
+html[data-theme='light'] .tabs-field__tab-button--active {
+  color: var(--admin-primary);
+}
+
+html[data-theme='light'] .tabs-field__tab-button--active:not(.tabs-field__tab-button--has-error)::after {
+  background-color: var(--admin-primary);
+}
+
+html[data-theme='light'] .tabs-field__tab-button--has-error,
+html[data-theme='light'] .tabs-field__tab-button--has-error:hover,
+html[data-theme='light'] .tabs-field__tab-button--has-error.tabs-field__tab-button--active {
+  color: var(--theme-error-750);
+}
+
+html[data-theme='light'] .tabs-field__tab-button--has-error::after {
+  background-color: var(--theme-error-500);
+}
+
+/* Inputs, textareas and dropdowns */
+html[data-theme='light'] .field-type input:not([type='checkbox']):not([type='radio']):not([type='file']):not(.rs__input),
+html[data-theme='light'] .field-type textarea,
+html[data-theme='light'] .field-type .rs__control {
+  background-color: var(--admin-surface);
+  border: 1px solid var(--admin-control-border);
+  color: var(--admin-text);
+  box-shadow: none;
+}
+
+html[data-theme='light'] .field-type input:not([type='checkbox']):not([type='radio']):not([type='file']):not(.rs__input):hover,
+html[data-theme='light'] .field-type textarea:hover,
+html[data-theme='light'] .field-type .rs__control:hover {
+  border-color: var(--admin-control-border-hover);
+}
+
+html[data-theme='light'] .field-type input:not([type='checkbox']):not([type='radio']):not([type='file']):not(.rs__input):focus,
+html[data-theme='light'] .field-type textarea:focus,
+html[data-theme='light'] .field-type .rs__control:focus,
+html[data-theme='light'] .field-type .rs__control:focus-within {
+  border-color: var(--admin-primary);
+  outline: 2px solid var(--admin-primary);
+  outline-offset: 1px;
+}
+
+/* React Select's internal search input must not draw a second control frame. */
+html[data-theme='light'] .react-select .rs__input:focus,
+html[data-theme='light'] .react-select .rs__input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+html[data-theme='light'] .checkbox-input__input,
+html[data-theme='light'] .radio-input__styled-radio {
+  background-color: var(--admin-surface);
+  border-color: var(--admin-control-border);
+}
+
+/* Disabled and read-only controls stay visibly muted but readable. */
+html[data-theme='light'] .field-type.read-only input:not([type='checkbox']):not([type='radio']):not([type='file']):not(.rs__input),
+html[data-theme='light'] .field-type.read-only textarea,
+html[data-theme='light'] .field-type input:disabled:not([type='checkbox']):not([type='radio']):not([type='file']):not(.rs__input),
+html[data-theme='light'] .field-type textarea:disabled,
+html[data-theme='light'] .field-type.read-only .textarea-outer,
+html[data-theme='light'] .field-type.read-only .rs__control,
+html[data-theme='light'] .react-select.rs--is-disabled .rs__control,
+html[data-theme='light'] .checkbox-input--read-only .checkbox-input__input,
+html[data-theme='light'] .radio-group--read-only .radio-input__styled-radio {
+  background-color: var(--admin-surface-disabled);
+  border-color: var(--admin-border);
+  color: var(--admin-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+html[data-theme='light'] .field-type.read-only input:not([type='checkbox']):not([type='radio']):not([type='file']):not(.rs__input):hover,
+html[data-theme='light'] .field-type.read-only textarea:hover,
+html[data-theme='light'] .field-type input:disabled:not([type='checkbox']):not([type='radio']):not([type='file']):not(.rs__input):hover,
+html[data-theme='light'] .field-type textarea:disabled:hover,
+html[data-theme='light'] .field-type.read-only .rs__control:hover,
+html[data-theme='light'] .react-select.rs--is-disabled .rs__control:hover {
+  border-color: var(--admin-border);
+}
+
+html[data-theme='light'] .field-type.read-only .field-label,
+html[data-theme='light'] .field-type.read-only .rs__single-value,
+html[data-theme='light'] .field-type.read-only .rs__placeholder,
+html[data-theme='light'] .react-select.rs--is-disabled .rs__single-value,
+html[data-theme='light'] .react-select.rs--is-disabled .rs__placeholder {
+  color: var(--admin-muted);
+}
+
+html[data-theme='light'] .field-type.error input:not([type='checkbox']):not([type='radio']):not([type='file']):not(.rs__input),
+html[data-theme='light'] .field-type.error textarea,
+html[data-theme='light'] .field-type.error .rs__control,
+html[data-theme='light'] .react-select--error .rs__control {
+  background-color: var(--admin-error-surface);
+  border: 1px solid var(--admin-error);
+}
+
+html[data-theme='light'] .checkbox.error .checkbox-input__input {
+  background-color: var(--admin-error-surface);
+  border: 1px solid var(--admin-error);
+}
+
+html[data-theme='light'] .react-select .rs__menu {
+  background-color: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--style-radius-m);
+  box-shadow: 0 12px 30px rgba(37, 37, 34, 0.14);
+}
+
+html[data-theme='light'] .react-select .rs__option {
+  color: var(--admin-text);
+}
+
+html[data-theme='light'] .react-select .rs__option--is-focused {
+  background-color: var(--theme-elevation-100);
+}
+
+html[data-theme='light'] .react-select .rs__option--is-selected {
+  background-color: var(--admin-primary);
+  color: #FFFFFF;
+}
+
+html[data-theme='light'] .checkbox-input:focus-within .checkbox-input__input {
+  outline: 2px solid var(--admin-primary);
+  outline-offset: 2px;
+}
+
+html[data-theme='light'] .radio-input input[type='radio']:focus + .radio-input__styled-radio {
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 2px var(--admin-primary);
+}
+
+html[data-theme='light'] .radio-input__styled-radio::before {
+  background-color: var(--admin-primary);
+  border-color: var(--admin-surface);
+}
+
+/* Tables */
+html[data-theme='light'] .table thead {
+  color: var(--admin-muted);
+}
+
+html[data-theme='light'] .table thead th {
+  font-weight: 600;
+}
+
+html[data-theme='light'] .table tbody tr {
+  border-bottom: 1px solid var(--admin-border);
+}
+
+html[data-theme='light'] .table tbody tr:nth-child(odd) {
+  background-color: var(--admin-surface);
+}
+
+/* Dialogs, drawers and toasts */
+html[data-theme='light'] .payload__modal-item {
+  color: var(--admin-text);
+}
+
+html[data-theme='light'] .confirmation-modal__wrapper {
+  background-color: var(--admin-bg);
+  border: 1px solid var(--admin-border);
+  border-top: 3px solid var(--admin-primary);
+  border-radius: var(--style-radius-l);
+  box-shadow: 0 18px 48px rgba(37, 37, 34, 0.2);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+html[data-theme='light'] .confirmation-modal__controls {
+  flex-wrap: wrap;
+}
+
+/* Minimal template (login and account feedback) */
+html[data-theme='light'] .template-minimal {
+  background-color: var(--admin-bg);
+  color: var(--admin-text);
+  border-top: 3px solid var(--admin-primary);
+}
+
+html[data-theme='light'] .template-minimal [data-slot='button'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--admin-primary);
+  border-radius: var(--style-radius-m);
+  background-color: var(--admin-primary);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+html[data-theme='light'] .template-minimal [data-slot='button']:hover {
+  background-color: var(--admin-primary-hover);
+  border-color: var(--admin-primary-hover);
+}
+
+html[data-theme='light'] .template-minimal [data-slot='button']:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+html[data-theme='light'] .template-minimal [role='alert'] {
+  margin-top: 1rem;
+  color: var(--admin-error);
+  font-family: var(--font-body);
+}
+
+/* Package 06.5B: login identity, horizontal navigation and task dashboard. */
+
+html[data-theme='light'] .login__brand {
+  margin-bottom: 1.25rem;
+}
+
+html[data-theme='light'] .admin-login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+html[data-theme='light'] .admin-login-brand__eyebrow {
+  margin: 0;
+  color: var(--admin-muted);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+html[data-theme='light'] .admin-login-brand__name {
+  margin: 0;
+  color: var(--admin-text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+html[data-theme='light'] .admin-login-intro {
+  max-width: 30rem;
+  margin: 0 auto 1.25rem;
+  color: var(--admin-muted);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* Remove the default sidebar, its toggler and the empty grid column. */
+html[data-theme='light'] .template-default {
+  display: block;
+  min-height: 0;
+}
+
+html[data-theme='light'] .template-default__nav-toggler-wrapper,
+html[data-theme='light'] .template-default .nav,
+html[data-theme='light'] .app-header__mobile-nav-toggler,
+html[data-theme='light'] .app-header__account {
+  display: none;
+}
+
+html[data-theme='light'] .template-default__wrap {
+  width: 100%;
+}
+
+html[data-theme='light'] .app-header {
+  border-bottom: 1px solid var(--admin-border);
+}
+
+html[data-theme='light'] .app-header__actions-wrapper {
+  margin-right: 0;
+}
+
+html[data-theme='light'] .app-header .step-nav {
+  color: var(--admin-muted);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+
+html[data-theme='light'] .app-header .step-nav a {
+  color: var(--admin-muted);
+  text-decoration: none;
+}
+
+html[data-theme='light'] .app-header .step-nav a:hover,
+html[data-theme='light'] .app-header .step-nav a:focus-visible {
+  color: var(--admin-primary);
+  text-decoration: underline;
+}
+
+html[data-theme='light'] .app-header .step-nav__home svg path {
+  fill: var(--admin-primary);
+}
+
+html[data-theme='light'] .admin-header {
+  width: 100%;
+  border-top: 3px solid var(--admin-primary);
+  border-bottom: 1px solid var(--admin-border);
+  background-color: var(--admin-bg);
+  color: var(--admin-text);
+  font-family: var(--font-body);
+}
+
+html[data-theme='light'] .admin-header__inner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0.625rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  html[data-theme='light'] .admin-header__inner {
+    padding: 0.75rem 2.5rem;
+  }
+}
+
+html[data-theme='light'] .admin-header a.admin-header__brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--admin-text);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+html[data-theme='light'] .admin-header a.admin-header__brand:hover,
+html[data-theme='light'] .admin-header a.admin-header__brand:focus-visible {
+  color: var(--admin-primary);
+  text-decoration: none;
+}
+
+html[data-theme='light'] .admin-header__name {
+  display: block;
+  min-width: 0;
+}
+
+html[data-theme='light'] .admin-header__measure {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html[data-theme='light'] .admin-header__name-measure {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+html[data-theme='light'] .admin-header__desktop {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-left: auto;
+}
+
+html[data-theme='light'] .admin-header a.admin-header__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.125rem;
+  border-bottom: 2px solid transparent;
+  color: var(--admin-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+html[data-theme='light'] .admin-header a.admin-header__link:hover,
+html[data-theme='light'] .admin-header a.admin-header__link:focus-visible {
+  color: var(--admin-primary);
+  text-decoration: none;
+}
+
+html[data-theme='light'] .admin-header a.admin-header__link--active,
+html[data-theme='light'] .admin-header a.admin-header__link--active:hover,
+html[data-theme='light'] .admin-header a.admin-header__link--active:focus-visible {
+  border-bottom-color: var(--admin-primary);
+  color: var(--admin-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+html[data-theme='light'] .admin-header__menu-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 5rem;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 0.875rem;
+  border: 1px solid var(--admin-control-border);
+  border-radius: var(--style-radius-m);
+  background-color: var(--admin-bg);
+  color: var(--admin-text);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+html[data-theme='light'] .admin-header__menu-toggle:hover,
+html[data-theme='light'] .admin-header__menu-toggle:focus-visible,
+html[data-theme='light'] .admin-header__menu-toggle[aria-expanded='true'] {
+  border-color: var(--admin-primary);
+  background-color: var(--admin-surface);
+  color: var(--admin-primary);
+}
+
+html[data-theme='light'] .admin-header__menu-icon {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.15s ease;
+}
+
+html[data-theme='light'] .admin-header__menu-toggle[aria-expanded='true'] .admin-header__menu-icon {
+  transform: rotate(180deg);
+}
+
+html[data-theme='light'] .admin-header--compact .admin-header__inner {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+html[data-theme='light'] .admin-header--compact a.admin-header__brand {
+  flex: 1 1 auto;
+  align-items: flex-start;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme='light'] .admin-header__mobile {
+  display: grid;
+  gap: 0.125rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.375rem 1.25rem 1rem;
+  border-top: 1px solid var(--admin-border);
+  background-color: var(--admin-bg);
+}
+
+@media (min-width: 768px) {
+  html[data-theme='light'] .admin-header__mobile {
+    padding-right: 2.5rem;
+    padding-left: 2.5rem;
+  }
+}
+
+html[data-theme='light'] .admin-header a.admin-header__mobile-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: var(--style-radius-m);
+  color: var(--admin-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+html[data-theme='light'] .admin-header a.admin-header__mobile-link:hover,
+html[data-theme='light'] .admin-header a.admin-header__mobile-link:focus-visible {
+  background-color: var(--admin-surface);
+  color: var(--admin-primary);
+  text-decoration: none;
+}
+
+html[data-theme='light'] .admin-header a.admin-header__mobile-link--active,
+html[data-theme='light'] .admin-header a.admin-header__mobile-link--active:hover,
+html[data-theme='light'] .admin-header a.admin-header__mobile-link--active:focus-visible {
+  background-color: var(--admin-surface);
+  color: var(--admin-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+html[data-theme='light'] .admin-dashboard {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  color: var(--admin-text);
+  font-family: var(--font-body);
+}
+
+@media (min-width: 768px) {
+  html[data-theme='light'] .admin-dashboard {
+    padding: 3rem 2.5rem 4rem;
+  }
+}
+
+html[data-theme='light'] .admin-dashboard__header {
+  max-width: 42rem;
+  margin-bottom: 2rem;
+}
+
+html[data-theme='light'] .admin-dashboard__title {
+  margin: 0 0 0.5rem;
+  color: var(--admin-text);
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+html[data-theme='light'] .admin-dashboard__lead {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+html[data-theme='light'] .admin-dashboard__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  html[data-theme='light'] .admin-dashboard__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+html[data-theme='light'] .admin-dashboard__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--admin-border);
+  border-top: 3px solid var(--admin-primary);
+  border-radius: var(--style-radius-l);
+  background-color: var(--admin-surface);
+}
+
+html[data-theme='light'] .admin-dashboard__card h2 {
+  margin: 0;
+  color: var(--admin-text);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+html[data-theme='light'] .admin-dashboard__description {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+html[data-theme='light'] .admin-dashboard__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+html[data-theme='light'] .admin-dashboard a.admin-dashboard__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--admin-primary);
+  border-radius: var(--style-radius-m);
+  background-color: transparent;
+  color: var(--admin-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+html[data-theme='light'] .admin-dashboard a.admin-dashboard__action:hover,
+html[data-theme='light'] .admin-dashboard a.admin-dashboard__action:focus-visible {
+  border-color: var(--admin-primary-hover);
+  background-color: var(--admin-bg);
+  color: var(--admin-primary-hover);
+  text-decoration: none;
+}
+
+html[data-theme='light'] .admin-dashboard a.admin-dashboard__action--primary {
+  background-color: var(--admin-primary);
+  color: #FFFFFF;
+}
+
+html[data-theme='light'] .admin-dashboard a.admin-dashboard__action--primary:hover,
+html[data-theme='light'] .admin-dashboard a.admin-dashboard__action--primary:focus-visible {
+  border-color: var(--admin-primary-hover);
+  background-color: var(--admin-primary-hover);
+  color: #FFFFFF;
+}
+
+html[data-theme='light'] .admin-dashboard__shortcuts {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--admin-border);
+}
+
+html[data-theme='light'] .admin-dashboard__shortcuts h2 {
+  margin: 0 0 0.75rem;
+  color: var(--admin-muted);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+html[data-theme='light'] .admin-dashboard__shortcut-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-theme='light'] .admin-dashboard__shortcut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.375rem 0.625rem;
+  min-width: 0;
+}
+
+html[data-theme='light'] .admin-dashboard a.admin-dashboard__shortcut-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--admin-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+html[data-theme='light'] .admin-dashboard a.admin-dashboard__shortcut-link:hover,
+html[data-theme='light'] .admin-dashboard a.admin-dashboard__shortcut-link:focus-visible {
+  color: var(--admin-primary-hover);
+  text-decoration-thickness: 2px;
+}
+
+html[data-theme='light'] .admin-dashboard__shortcut-hint {
+  color: var(--admin-muted);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+html[data-theme='light'] .admin-dashboard__note {
+  margin: 1.5rem 0 0;
+  color: var(--admin-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='light'] .admin-header a.admin-header__link,
+  html[data-theme='light'] .admin-header__menu-icon {
+    transition: none;
+  }
+}
+
+/* Package 06.5C: readable field guidance and array row labels in admin forms. */
+html[data-theme='light'] .field-description {
+  max-width: 72ch;
+  color: var(--admin-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+html[data-theme='light'] .collapsible-field .row-label {
+  color: var(--admin-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+html[data-theme='light'] .admin-row-label {
+  color: var(--admin-text);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+html[data-theme='light'] .admin-media-link {
+  margin: 0.5rem 0 0;
+  color: var(--admin-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}

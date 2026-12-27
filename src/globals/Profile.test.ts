@@ -944,3 +944,160 @@ test("bulk media updates and deletes enforce owner and shared-file limits before
     await cleanup();
   }
 });
+
+type AdminFieldShape = {
+  name?: string;
+  label?: unknown;
+  type?: string;
+  maxRows?: number;
+  admin?: {
+    description?: unknown;
+    components?: { RowLabel?: unknown; afterInput?: unknown };
+  };
+  fields?: AdminFieldShape[];
+  tabs?: Array<{ label?: string; fields: AdminFieldShape[] }>;
+};
+
+const stringDescription = (description: unknown): string => {
+  assert.equal(typeof description, "string");
+  return description as string;
+};
+
+const profileFieldTree = Profile.fields as unknown as AdminFieldShape[];
+const profileTabFields = profileFieldTree[0].tabs ?? [];
+const flattenProfileFields = (fields: AdminFieldShape[]): AdminFieldShape[] =>
+  fields.flatMap((field) => [field, ...flattenProfileFields(field.fields ?? [])]);
+const allProfileFields = flattenProfileFields(profileTabFields.flatMap((tab) => tab.fields));
+const profileField = (name: string) => allProfileFields.find((field) => field.name === name);
+
+test("profile admin configuration keeps six tabs, meaningful row labels, emptyable lists and photo guidance", () => {
+  assert.deepEqual(profileTabFields.map((tab) => tab.label), ["Identitas", "Kontak", "Pendidikan", "Karier", "Pelatihan", "Karya pilihan"]);
+  const profileAdminDescription = stringDescription(Profile.admin?.description);
+  assert.equal(profileAdminDescription.includes("CMS"), false);
+
+  const profileGroupDescription = stringDescription(profileField("profile")?.admin?.description);
+  assert.ok(profileGroupDescription.includes("dikosongkan") || profileGroupDescription.includes("tidak ditampilkan"));
+  const contactGroupDescription = stringDescription(profileField("contact")?.admin?.description);
+  assert.ok(contactGroupDescription.includes("Kosongkan"));
+  assert.ok(contactGroupDescription.includes("hapus baris"));
+  assert.ok(contactGroupDescription.includes("Beranda"));
+  assert.ok(stringDescription(profileField("email")?.admin?.description).includes("Kosongkan"));
+
+  const expertiseDescription = stringDescription(profileField("expertise")?.admin?.description);
+  assert.ok(expertiseDescription.includes("Beranda"));
+  assert.equal(expertiseDescription.includes("Profil"), false);
+  const academicLinksDescription = stringDescription(profileField("academicLinks")?.admin?.description);
+  assert.ok(academicLinksDescription.includes("hapus baris"));
+  const advisorsDescription = stringDescription(profileField("advisors")?.admin?.description);
+  assert.ok(advisorsDescription.includes("Enter"));
+  assert.ok(advisorsDescription.includes("Tab"));
+  assert.match(advisorsDescription, /koma/i);
+
+  for (const name of ["expertise", "academicLinks", "education", "career", "training"]) {
+    const field = profileField(name);
+    assert.ok(stringDescription(field?.admin?.description).includes("urutan"), `${name} should explain ordering`);
+    assert.ok(String(field?.admin?.components?.RowLabel).includes("form-helpers#FieldRowLabel"), `${name} should use meaningful row labels`);
+  }
+
+  const photo = profileField("photo");
+  const photoDescription = stringDescription(photo?.admin?.description);
+  assert.ok(photoDescription.includes("tidak menghapus"));
+  assert.ok(photoDescription.toLowerCase().includes("teks alternatif"));
+  assert.match(photoDescription, /ikon ×/);
+  assert.match(photoDescription, /ikon pensil/i);
+  assert.ok(photoDescription.includes("Tujuan Foto profil"));
+  assert.ok(photoDescription.includes("Administrator"));
+  assert.ok(String(photo?.admin?.components?.afterInput).includes("form-helpers#MediaManagementLink"));
+
+  const featured = profileField("featuredWorks");
+  assert.equal(featured?.maxRows, 3);
+  const featuredDescription = stringDescription(featured?.admin?.description);
+  assert.ok(featuredDescription.includes("tiga"));
+  assert.ok(featuredDescription.includes("tetap tersimpan"));
+});
+
+test("profile lists can be refilled after clearing and featured works can be emptied or reordered", async () => {
+  const { payload, cleanup } = await setupPayload();
+  try {
+    const { owner } = await createAccounts(payload);
+    const works: DataFromCollectionSlug<"works">[] = [];
+    for (const title of ["Pilihan satu", "Pilihan dua"]) {
+      works.push(await payload.create({
+        collection: "works",
+        data: { kind: "book", title },
+        user: owner,
+        overrideAccess: false,
+      }));
+    }
+    const readIds = (profile: { featuredWorks?: Array<number | { id: number }> | null }) =>
+      (profile.featuredWorks ?? []).map((item) => (typeof item === "object" && item !== null ? item.id : item));
+
+    await payload.updateGlobal({
+      slug: "profile",
+      depth: 0,
+      user: owner,
+      overrideAccess: false,
+      data: {
+        ...initialData,
+        profile: { ...initialData.profile, expertise: [], photo: null },
+        contact: { email: null, academicLinks: [] },
+        education: [],
+        career: [],
+        training: [],
+        featuredWorks: [works[0].id, works[1].id],
+      },
+    });
+    const cleared = await payload.findGlobal({ slug: "profile", depth: 0 });
+    assert.equal(cleared.education?.length ?? 0, 0);
+    assert.equal(cleared.career?.length ?? 0, 0);
+    assert.equal(cleared.training?.length ?? 0, 0);
+    assert.equal(cleared.profile?.expertise?.length ?? 0, 0);
+    assert.deepEqual(readIds(cleared), [works[0].id, works[1].id]);
+
+    const refilled = await payload.updateGlobal({
+      slug: "profile",
+      depth: 0,
+      user: owner,
+      overrideAccess: false,
+      data: {
+        profile: {
+          ...cleared.profile,
+          fullName: "Dr. Isi Ulang",
+          expertise: [{ label: "Bidang baru" }],
+        },
+        contact: { email: "isi@example.test", academicLinks: [{ label: "Profil", url: "https://example.test/profil" }] },
+        education: [{ degree: "S3", institution: "Universitas C" }],
+        career: [{ role: "Guru", institution: "Sekolah Latihan" }],
+        training: [{ title: "Pelatihan baru", year: 2021 }],
+      },
+    });
+    assert.deepEqual((refilled.profile?.expertise ?? []).map((item) => item.label), ["Bidang baru"]);
+    assert.equal(refilled.contact?.email, "isi@example.test");
+    assert.deepEqual((refilled.contact?.academicLinks ?? []).map((item) => item.label), ["Profil"]);
+    assert.deepEqual((refilled.education ?? []).map((item) => item.institution), ["Universitas C"]);
+    assert.deepEqual((refilled.career ?? []).map((item) => item.role), ["Guru"]);
+    assert.deepEqual((refilled.training ?? []).map((item) => item.title), ["Pelatihan baru"]);
+
+    const reordered = await payload.updateGlobal({
+      slug: "profile",
+      depth: 0,
+      user: owner,
+      overrideAccess: false,
+      data: { featuredWorks: [works[1].id, works[0].id] },
+    });
+    assert.deepEqual(readIds(reordered), [works[1].id, works[0].id]);
+
+    const emptied = await payload.updateGlobal({
+      slug: "profile",
+      depth: 0,
+      user: owner,
+      overrideAccess: false,
+      data: { featuredWorks: [] },
+    });
+    assert.deepEqual(readIds(emptied), []);
+    const publicRead = await payload.findGlobal({ slug: "profile", depth: 0, overrideAccess: false });
+    assert.deepEqual(readIds(publicRead), []);
+  } finally {
+    await cleanup();
+  }
+});

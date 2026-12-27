@@ -26,10 +26,24 @@ const optionalHttpUrl = (value: unknown) => {
   return getSafeExternalUrl(String(value)) ? true : "Tautan harus berupa URL HTTP atau HTTPS yang valid.";
 };
 
-const bibliographic = (_data: unknown, siblingData: unknown) => {
-  const kind = (siblingData as { kind?: string } | null)?.kind;
-  return kind === "research" || kind === "publication";
-};
+const workKind = (siblingData: unknown) =>
+  (siblingData as { kind?: string } | null)?.kind;
+
+const isBook = (kind?: string) => kind === "book";
+const isResearchOrPublication = (kind?: string) => kind === "research" || kind === "publication";
+const isResearchPublicationOrBook = (kind?: string) =>
+  isResearchOrPublication(kind) || isBook(kind);
+
+const bibliographic = (_data: unknown, siblingData: unknown) =>
+  isResearchOrPublication(workKind(siblingData));
+const forBook = (_data: unknown, siblingData: unknown) =>
+  isBook(workKind(siblingData));
+const forResearchPublicationOrBook = (_data: unknown, siblingData: unknown) =>
+  isResearchPublicationOrBook(workKind(siblingData));
+const forCopyright = (_data: unknown, siblingData: unknown) =>
+  workKind(siblingData) === "copyright";
+const forAward = (_data: unknown, siblingData: unknown) =>
+  workKind(siblingData) === "award";
 
 const validatePublicId: TextFieldSingleValidation = async (value, { id, req }) => {
   if (!value) return true;
@@ -54,8 +68,9 @@ export const Works: CollectionConfig = {
   admin: {
     group: "Konten",
     useAsTitle: "title",
-    defaultColumns: ["title", "kind", "publicationYear", "updatedAt"],
-    description: "Perubahan disimpan langsung ke CMS tanpa draf.",
+    defaultColumns: ["title", "kind", "updatedAt"],
+    listSearchableFields: ["title"],
+    description: "Perubahan yang disimpan langsung tampil di situs publik.",
   },
   access: {
     read: () => true,
@@ -128,17 +143,6 @@ export const Works: CollectionConfig = {
   },
   fields: [
     {
-      name: "publicId",
-      label: "ID publik",
-      type: "text",
-      unique: true,
-      index: true,
-      admin: {
-        description: "Kosongkan agar dibuat otomatis dari judul. ID publik tidak berubah saat judul diubah.",
-      },
-      validate: validatePublicId,
-    },
-    {
       name: "kind",
       label: "Jenis karya",
       type: "select",
@@ -158,160 +162,245 @@ export const Works: CollectionConfig = {
       type: "text",
       required: true,
       validate: validateTitle,
+      admin: { description: "Judul karya. Wajib diisi." },
+    },
+    {
+      name: "publicId",
+      label: "ID publik",
+      type: "text",
+      unique: true,
+      index: true,
+      admin: {
+        components: {
+          Field: "/app/(payload)/admin/form-helpers#AdminOnlyTextField",
+        },
+        description: "Kosongkan agar dibuat otomatis dari judul. ID publik tidak berubah saat judul diubah.",
+      },
+      validate: validatePublicId,
     },
     {
       name: "authors",
       label: "Penulis",
       type: "text",
-      admin: { condition: (_data, siblingData) => (siblingData as { kind?: string } | null)?.kind === "book" },
-    },
-    {
-      name: "cvYear",
-      label: "Tahun kegiatan (CV)",
-      type: "number",
-      validate: optionalFourDigitYear,
       admin: {
-        condition: (_data, siblingData) => {
-          const kind = (siblingData as { kind?: string } | null)?.kind;
-          return kind === "research" || kind === "publication" || kind === "book";
-        },
-        description: "Tahun kegiatan menurut CV. Boleh kosong bila belum diketahui.",
+        condition: forBook,
+        description: "Opsional. Nama penulis buku.",
       },
     },
     {
-      name: "publicationYear",
-      label: "Tahun terbit",
-      type: "number",
-      validate: optionalFourDigitYear,
+      type: "collapsible",
+      label: "Tahun kegiatan dan terbit",
       admin: {
-        condition: (_data, siblingData) => {
-          const kind = (siblingData as { kind?: string } | null)?.kind;
-          return kind === "research" || kind === "publication" || kind === "book";
-        },
+        condition: forResearchPublicationOrBook,
+        description: "Tahun kegiatan dan tahun terbit dapat berbeda. Keduanya boleh kosong.",
       },
+      fields: [
+        {
+          type: "row",
+          fields: [
+            {
+              name: "cvYear",
+              label: "Tahun kegiatan",
+              type: "number",
+              validate: optionalFourDigitYear,
+              admin: {
+                condition: forResearchPublicationOrBook,
+                description: "Tahun kegiatan menurut CV, misalnya tahun penelitian atau penulisan. Boleh kosong.",
+              },
+            },
+            {
+              name: "publicationYear",
+              label: "Tahun terbit",
+              type: "number",
+              validate: optionalFourDigitYear,
+              admin: {
+                condition: forResearchPublicationOrBook,
+                description: "Tahun terbit atau publikasi. Boleh kosong. Berbeda dari tahun kegiatan.",
+              },
+            },
+          ],
+        },
+      ],
     },
     {
-      name: "publicationDate",
-      label: "Tanggal terbit",
-      type: "date",
-      admin: { condition: bibliographic },
-    },
-    {
-      name: "venue",
-      label: "Jurnal atau forum",
-      type: "text",
-      admin: { condition: bibliographic },
-    },
-    {
-      name: "publisher",
-      label: "Penerbit",
-      type: "text",
+      type: "collapsible",
+      label: "Penerbitan",
       admin: {
-        condition: (_data, siblingData) => {
-          const kind = (siblingData as { kind?: string } | null)?.kind;
-          return kind === "research" || kind === "publication" || kind === "book";
-        },
+        condition: forResearchPublicationOrBook,
+        description: "Opsional. Isi informasi penerbitan bila sudah ada.",
       },
+      fields: [
+        {
+          name: "venue",
+          label: "Jurnal atau forum",
+          type: "text",
+          admin: {
+            condition: bibliographic,
+            description: "Opsional. Nama jurnal, prosiding, atau forum publikasi.",
+          },
+        },
+        {
+          name: "publicationDate",
+          label: "Tanggal terbit",
+          type: "date",
+          admin: {
+            condition: bibliographic,
+            description: "Opsional. Tanggal publikasi bila diketahui.",
+          },
+        },
+        {
+          name: "publisher",
+          label: "Penerbit",
+          type: "text",
+          admin: {
+            condition: forResearchPublicationOrBook,
+            description: "Opsional. Nama penerbit buku atau publikasi.",
+          },
+        },
+        {
+          name: "city",
+          label: "Kota penerbit",
+          type: "text",
+          admin: {
+            condition: forBook,
+            description: "Opsional. Kota penerbitan buku.",
+          },
+        },
+        {
+          name: "isbn",
+          label: "ISBN",
+          type: "text",
+          admin: {
+            condition: forResearchPublicationOrBook,
+            description: "Opsional. Nomor ISBN bila ada.",
+          },
+        },
+      ],
     },
     {
-      name: "series",
-      label: "Seri",
-      type: "text",
-      admin: { condition: bibliographic },
-    },
-    {
-      name: "volume",
-      label: "Volume",
-      type: "text",
-      admin: { condition: bibliographic },
-    },
-    {
-      name: "issue",
-      label: "Nomor",
-      type: "text",
-      admin: { condition: bibliographic },
-    },
-    {
-      name: "pages",
-      label: "Halaman",
-      type: "text",
-      admin: { condition: bibliographic },
-    },
-    {
-      name: "issn",
-      label: "ISSN",
-      type: "text",
-      admin: { condition: bibliographic },
-    },
-    {
-      name: "electronicIssn",
-      label: "e-ISSN",
-      type: "text",
-      admin: { condition: bibliographic },
-    },
-    {
-      name: "printIssn",
-      label: "p-ISSN",
-      type: "text",
-      admin: { condition: bibliographic },
-    },
-    {
-      name: "isbn",
-      label: "ISBN",
-      type: "text",
+      type: "collapsible",
+      label: "Rincian terbitan",
       admin: {
-        condition: (_data, siblingData) => {
-          const kind = (siblingData as { kind?: string } | null)?.kind;
-          return kind === "research" || kind === "publication" || kind === "book";
-        },
+        condition: bibliographic,
+        initCollapsed: true,
+        description: "Opsional. Buka bila ingin mengisi seri, nomor, halaman, ISSN, atau DOI.",
       },
-    },
-    { name: "doi", label: "DOI", type: "text", admin: { condition: bibliographic } },
-    { name: "city", label: "Kota penerbit", type: "text", admin: { condition: (_data, siblingData) => (siblingData as { kind?: string } | null)?.kind === "book" } },
-    {
-      name: "registrationNumber",
-      label: "Nomor pencatatan",
-      type: "text",
-      admin: { condition: (_data, siblingData) => (siblingData as { kind?: string } | null)?.kind === "copyright" },
-    },
-    {
-      name: "registrationDate",
-      label: "Tanggal pencatatan",
-      type: "date",
-      admin: { condition: (_data, siblingData) => (siblingData as { kind?: string } | null)?.kind === "copyright" },
-    },
-    {
-      name: "documentType",
-      label: "Jenis dokumen",
-      type: "text",
-      admin: { condition: (_data, siblingData) => (siblingData as { kind?: string } | null)?.kind === "copyright" },
-    },
-    {
-      name: "giver",
-      label: "Pemberi penghargaan",
-      type: "text",
-      admin: { condition: (_data, siblingData) => (siblingData as { kind?: string } | null)?.kind === "award" },
-    },
-    {
-      name: "year",
-      label: "Tahun penghargaan",
-      type: "number",
-      validate: optionalFourDigitYear,
-      admin: { condition: (_data, siblingData) => (siblingData as { kind?: string } | null)?.kind === "award" },
+      fields: [
+        {
+          name: "series",
+          label: "Seri",
+          type: "text",
+          admin: {
+            condition: bibliographic,
+            description: "Opsional. Nama seri terbitan.",
+          },
+        },
+        {
+          type: "row",
+          fields: [
+            { name: "volume", label: "Volume", type: "text", admin: { condition: bibliographic } },
+            { name: "issue", label: "Nomor", type: "text", admin: { condition: bibliographic } },
+            { name: "pages", label: "Halaman", type: "text", admin: { condition: bibliographic } },
+          ],
+        },
+        {
+          type: "row",
+          fields: [
+            { name: "issn", label: "ISSN", type: "text", admin: { condition: bibliographic } },
+            { name: "electronicIssn", label: "e-ISSN", type: "text", admin: { condition: bibliographic } },
+            { name: "printIssn", label: "p-ISSN", type: "text", admin: { condition: bibliographic } },
+          ],
+        },
+        { name: "doi", label: "DOI", type: "text", admin: { condition: bibliographic } },
+      ],
     },
     {
-      name: "description",
-      label: "Keterangan penghargaan",
-      type: "textarea",
-      admin: { condition: (_data, siblingData) => (siblingData as { kind?: string } | null)?.kind === "award" },
+      type: "collapsible",
+      label: "Pencatatan hak cipta",
+      admin: {
+        condition: forCopyright,
+        description: "Opsional. Isi nomor, tanggal, dan jenis dokumen pencatatan.",
+      },
+      fields: [
+        {
+          name: "registrationNumber",
+          label: "Nomor pencatatan",
+          type: "text",
+          admin: {
+            condition: forCopyright,
+            description: "Opsional. Nomor pencatatan hak cipta.",
+          },
+        },
+        {
+          name: "registrationDate",
+          label: "Tanggal pencatatan",
+          type: "date",
+          admin: {
+            condition: forCopyright,
+            description: "Opsional. Tanggal pencatatan hak cipta.",
+          },
+        },
+        {
+          name: "documentType",
+          label: "Jenis dokumen",
+          type: "text",
+          admin: {
+            condition: forCopyright,
+            description: "Opsional. Contoh: Surat Pencatatan Ciptaan.",
+          },
+        },
+      ],
+    },
+    {
+      type: "collapsible",
+      label: "Penghargaan",
+      admin: {
+        condition: forAward,
+        description: "Opsional. Isi pemberi, tahun, dan keterangan penghargaan.",
+      },
+      fields: [
+        {
+          name: "giver",
+          label: "Pemberi penghargaan",
+          type: "text",
+          admin: {
+            condition: forAward,
+            description: "Opsional. Nama lembaga atau orang yang memberi penghargaan.",
+          },
+        },
+        {
+          name: "year",
+          label: "Tahun penghargaan",
+          type: "number",
+          validate: optionalFourDigitYear,
+          admin: {
+            condition: forAward,
+            description: "Opsional. Tahun penghargaan diterima.",
+          },
+        },
+        {
+          name: "description",
+          label: "Keterangan penghargaan",
+          type: "textarea",
+          admin: {
+            condition: forAward,
+            description: "Opsional. Penjelasan singkat tentang penghargaan.",
+          },
+        },
+      ],
     },
     {
       name: "url",
       label: "Tautan eksternal",
       type: "text",
       validate: optionalHttpUrl,
-      admin: { description: "Opsional. Harus berupa URL HTTP atau HTTPS." },
+      admin: { description: "Opsional. Tempel alamat lengkap yang diawali http:// atau https://." },
     },
-    { name: "note", label: "Catatan", type: "textarea" },
+    {
+      name: "note",
+      label: "Catatan",
+      type: "textarea",
+      admin: { description: "Opsional. Catatan tambahan untuk karya ini." },
+    },
   ],
 };

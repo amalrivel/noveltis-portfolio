@@ -10,6 +10,7 @@ import {
   buildConfig,
   type CollectionConfig,
   type DataFromCollectionSlug,
+  type Field,
   type Payload,
   type RequiredDataFromCollectionSlug,
 } from "payload";
@@ -48,6 +49,11 @@ const assertApiError = (promise: Promise<unknown>, status: number, message?: Reg
   if (message) assert.match(candidate.message ?? "", message);
   return true;
 });
+
+const stringDescription = (description: unknown): string => {
+  assert.equal(typeof description, "string");
+  return description as string;
+};
 
 async function setupPayload() {
   const dir = await mkdtemp(join(tmpdir(), "noveltis-works-test-"));
@@ -335,4 +341,171 @@ test("featured works stay ordered, enforce three entries, reject duplicates and 
   } finally {
     await cleanup();
   }
+});
+
+const flattenWorkFields = (fields: Field[]): Field[] =>
+  fields.flatMap((field) => {
+    const nested = "fields" in field && Array.isArray(field.fields) ? field.fields as Field[] : [];
+    return nested.length > 0 ? [field, ...flattenWorkFields(nested)] : [field];
+  });
+
+test("minimal book creation keeps public links stable after rename and preserves hidden fields across kind changes", async () => {
+  const { payload, cleanup } = await setupPayload();
+  try {
+    const { owner } = await createAccounts(payload);
+    const book = await payload.create({
+      collection: "works",
+      data: { kind: "book", title: "Buku Latihan" },
+      user: owner,
+      overrideAccess: false,
+    });
+    assert.ok(book.publicId);
+    assert.equal(book.kind, "book");
+    assert.equal(book.authors ?? null, null);
+    assert.equal(book.publisher ?? null, null);
+    assert.equal(book.city ?? null, null);
+    assert.equal(book.isbn ?? null, null);
+
+    const readByPublicId = (publicId: string) => payload.find({
+      collection: "works",
+      where: { publicId: { equals: publicId } },
+      depth: 0,
+      overrideAccess: false,
+    });
+    const oldPublicId = book.publicId as string;
+    assert.equal((await readByPublicId(oldPublicId)).docs[0]?.id, book.id);
+
+    const renamed = await payload.update({
+      collection: "works",
+      id: book.id,
+      data: { title: "Buku Latihan Baru" },
+      user: owner,
+      overrideAccess: false,
+    });
+    assert.equal(renamed.publicId, oldPublicId);
+    const oldLink = await readByPublicId(oldPublicId);
+    assert.equal(oldLink.totalDocs, 1);
+    assert.equal(oldLink.docs[0]?.id, book.id);
+    assert.equal(oldLink.docs[0]?.title, "Buku Latihan Baru");
+
+    const publicationDate = "2024-02-03T00:00:00.000Z";
+    const research = await payload.create({
+      collection: "works",
+      data: {
+        kind: "research",
+        title: "Penelitian tersimpan",
+        venue: "Jurnal Latihan",
+        series: "Seri Latihan",
+        volume: "7",
+        issue: "2",
+        pages: "10–20",
+        issn: "1234-5678",
+        electronicIssn: "8765-4321",
+        printIssn: "1111-2222",
+        isbn: "978-000-00-0000-0",
+        publisher: "Penerbit Latihan",
+        publicationDate,
+        doi: "10.0000/latihan",
+        cvYear: 2023,
+        publicationYear: 2024,
+      },
+      user: owner,
+      overrideAccess: false,
+    });
+    assert.equal(research.publicationDate, publicationDate);
+    const changedKind = await payload.update({
+      collection: "works",
+      id: research.id,
+      data: { kind: "book" },
+      user: owner,
+      overrideAccess: false,
+    });
+    assert.equal(changedKind.kind, "book");
+    assert.equal(changedKind.venue, "Jurnal Latihan");
+    assert.equal(changedKind.series, "Seri Latihan");
+    assert.equal(changedKind.volume, "7");
+    assert.equal(changedKind.issue, "2");
+    assert.equal(changedKind.pages, "10–20");
+    assert.equal(changedKind.issn, "1234-5678");
+    assert.equal(changedKind.electronicIssn, "8765-4321");
+    assert.equal(changedKind.printIssn, "1111-2222");
+    assert.equal(changedKind.isbn, "978-000-00-0000-0");
+    assert.equal(changedKind.publisher, "Penerbit Latihan");
+    assert.equal(changedKind.publicationDate, publicationDate);
+    assert.equal(changedKind.doi, "10.0000/latihan");
+    assert.equal(changedKind.cvYear, 2023);
+    assert.equal(changedKind.publicationYear, 2024);
+
+    const changedToAward = await payload.update({
+      collection: "works",
+      id: research.id,
+      data: { kind: "award" },
+      user: owner,
+      overrideAccess: false,
+    });
+    assert.equal(changedToAward.kind, "award");
+    assert.equal(changedToAward.venue, "Jurnal Latihan");
+    assert.equal(changedToAward.publicationDate, publicationDate);
+    assert.equal(changedToAward.doi, "10.0000/latihan");
+  } finally {
+    await cleanup();
+  }
+});
+
+test("works admin configuration keeps kind and title first, exposes public ID only through the admin-only field component, and scopes fields by kind", () => {
+  const fields = flattenWorkFields(Works.fields);
+  const byName = (name: string) => fields.find((field) => "name" in field && field.name === name) as
+    | (Field & { admin?: Record<string, unknown>; validate?: unknown; options?: Array<string | { value?: string }> })
+    | undefined;
+  const condition = (name: string) => {
+    const admin = byName(name)?.admin as { condition?: (data: unknown, siblingData: unknown) => boolean } | undefined;
+    assert.equal(typeof admin?.condition, "function", `${name} should have an admin condition`);
+    return admin!.condition!;
+  };
+
+  assert.deepEqual(Works.fields.slice(0, 3).map((field) => ("name" in field ? field.name : null)), ["kind", "title", "publicId"]);
+  assert.equal(Works.admin?.defaultColumns?.slice(0, 2).join(","), "title,kind");
+  assert.ok(Works.admin?.listSearchableFields?.includes("title"));
+
+  const publicIdField = byName("publicId");
+  assert.ok(publicIdField);
+  assert.equal(publicIdField?.type, "text");
+  assert.ok(String((publicIdField?.admin?.components as { Field?: unknown } | undefined)?.Field).includes("form-helpers#AdminOnlyTextField"));
+  assert.equal(typeof publicIdField?.validate, "function");
+  const kindOptions = byName("kind")?.options;
+  assert.ok(kindOptions);
+  assert.deepEqual(
+    kindOptions.map((option) => (typeof option === "string" ? option : option.value)),
+    ["research", "publication", "book", "copyright", "award"],
+  );
+
+  const cvYear = byName("cvYear");
+  const publicationYear = byName("publicationYear");
+  assert.equal(cvYear && "label" in cvYear ? cvYear.label : null, "Tahun kegiatan");
+  assert.equal(publicationYear && "label" in publicationYear ? publicationYear.label : null, "Tahun terbit");
+  const cvDescription = stringDescription((cvYear?.admin as { description?: unknown } | undefined)?.description);
+  const publicationDescription = stringDescription((publicationYear?.admin as { description?: unknown } | undefined)?.description);
+  assert.notEqual(cvDescription, publicationDescription);
+
+  const isKind = (name: string, kind: string) => condition(name)({}, { kind });
+  assert.equal(isKind("authors", "book"), true);
+  assert.equal(isKind("authors", "research"), false);
+  assert.equal(isKind("venue", "research"), true);
+  assert.equal(isKind("venue", "publication"), true);
+  assert.equal(isKind("venue", "book"), false);
+  assert.equal(isKind("series", "book"), false);
+  assert.equal(isKind("registrationNumber", "copyright"), true);
+  assert.equal(isKind("registrationNumber", "award"), false);
+  assert.equal(isKind("giver", "award"), true);
+  assert.equal(isKind("giver", "copyright"), false);
+  assert.equal(isKind("publicationYear", "book"), true);
+  assert.equal(isKind("publicationYear", "copyright"), false);
+  assert.equal(isKind("cvYear", "award"), false);
+
+  const details = fields.find((field) => "label" in field && field.label === "Rincian terbitan") as
+    | (Field & { admin?: { initCollapsed?: boolean } })
+    | undefined;
+  assert.equal(details?.admin?.initCollapsed, true);
+  const worksDescription = stringDescription(Works.admin?.description);
+  assert.equal(worksDescription.includes("CMS"), false);
 });

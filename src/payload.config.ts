@@ -10,6 +10,7 @@ import { Posts } from "./collections/Posts";
 import { Media } from "./collections/Media";
 import { Works } from "./collections/Works";
 import { Profile } from "./globals/Profile";
+import { adminI18n } from "./lib/admin-language";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -31,8 +32,20 @@ const mediaCollection = mediaDir
 export default buildConfig({
   admin: {
     user: Users.slug,
+    theme: "light",
     components: {
+      beforeLogin: ["/app/(payload)/admin/admin-login#AdminLoginIntro"],
       afterLogin: ["/app/(payload)/admin/google-login#GoogleLogin"],
+      graphics: {
+        Logo: "/app/(payload)/admin/admin-login#AdminLogo",
+      },
+      header: ["/app/(payload)/admin/admin-header#AdminHeader"],
+      Nav: "/app/(payload)/admin/admin-header#AdminNav",
+      views: {
+        dashboard: {
+          Component: "/app/(payload)/admin/admin-dashboard#AdminDashboard",
+        },
+      },
     },
     importMap: {
       baseDir: path.resolve(dirname),
@@ -40,6 +53,7 @@ export default buildConfig({
   },
   collections: [Users, mediaCollection, Works, Posts],
   globals: [Profile],
+  i18n: adminI18n,
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [
       ...defaultFeatures.filter(({ key }) => key !== "link"),
